@@ -2309,6 +2309,167 @@
     }
   }
 
+
+  /* ==================== V6.0.2 STABILITY & POLISH PATCH ==================== */
+
+  /* 1. Smooth Modal / Bottom-Sheet Enter & Exit Transitions + Body Scroll Lock */
+  body.modal-open {
+    overflow: hidden !important;
+    overscroll-behavior: contain;
+  }
+  .modal-backdrop {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overscroll-behavior: contain;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .modal-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.2s ease, visibility 0s linear 0s;
+    animation: none !important;
+  }
+  .modal-backdrop .modal-box {
+    transform: scale(0.96) translateY(8px);
+    opacity: 0;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    animation: none !important;
+  }
+  .modal-backdrop.open .modal-box {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    animation: none !important;
+  }
+  @media (max-width: 768px) {
+    .modal-backdrop {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      background: rgba(15, 23, 42, 0.5) !important;
+    }
+    .modal-backdrop .modal-box {
+      transform: translate3d(0, 32px, 0);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .modal-backdrop.open .modal-box {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  }
+
+  /* 2. Smooth Grid Accordion Transitions (Account Groups, Checkin Groups, Breakdown/Formula/Guide Drawers) */
+  .acc-group-body {
+    display: grid !important;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.24s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.18s ease;
+  }
+  .acc-group.collapsed .acc-group-body {
+    display: grid !important;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .acc-group-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .hero-breakdown-drawer {
+    display: grid !important;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top-color: transparent !important;
+    animation: none !important;
+    transition: grid-template-rows 0.24s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.18s ease, margin-top 0.22s ease, padding-top 0.22s ease, border-color 0.2s ease;
+  }
+  .hero-breakdown-drawer.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 9px !important;
+    padding-top: 9px !important;
+    border-top-color: rgba(var(--theme-rgb), 0.25) !important;
+  }
+  .exp-formula-drawer {
+    display: grid !important;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0 !important;
+    padding: 0 13px !important;
+    border-color: transparent !important;
+    animation: none !important;
+    transition: grid-template-rows 0.24s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.18s ease, margin-top 0.22s ease, padding 0.22s ease, border-color 0.2s ease;
+  }
+  .exp-formula-drawer.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 8px !important;
+    padding: 9px 13px !important;
+    border-color: var(--border) !important;
+  }
+  .drawer-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* 3. Checkin Category Groups */
+  .batch-groups-wrap { margin-bottom: 14px; }
+  .batch-cat-inner-grid { padding: 10px 12px; margin-bottom: 0 !important; }
+  .batch-cat-prog {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .batch-cat-prog.done {
+    background: var(--green-soft); border-color: rgba(var(--pos-rgb), 0.4); color: var(--green);
+  }
+
+  /* 4. Forecast Subscription Reference Hint */
+  .fc-sub-ref-hint {
+    display: none;
+    font-size: 11px; color: var(--text-muted); margin-top: 4px;
+    padding: 4px 8px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 5. Invest Guide Default Collapsed Drawer */
+  #invCardGuide.collapsed .card-header { margin-bottom: 0; }
+  .guide-toggle-head { cursor: pointer; user-select: none; }
+  .guide-toggle-hint { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  #invCardGuide.collapsed .guide-chev { transform: rotate(-90deg); }
+  .guide-drawer-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.24s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.18s ease;
+  }
+  #invCardGuide.collapsed .guide-drawer-body {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  @media (max-width: 768px) {
+    #view-invest[data-mtab="guide"] #invCardGuide .guide-drawer-body {
+      grid-template-rows: 1fr !important;
+      opacity: 1 !important;
+    }
+    #view-invest[data-mtab="guide"] #invCardGuide .card-header { margin-bottom: 12px; }
+    #view-invest[data-mtab="guide"] #invCardGuide .guide-chev,
+    #view-invest[data-mtab="guide"] #invCardGuide .guide-toggle-hint { display: none; }
+  }
+
+  /* 6. Expanded Touch Hitbox for Info-Tip (35x35px invisible target, zero visual bloat) */
+  .info-tip { position: relative; }
+  .info-tip::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+
 </style>
 </head>
 <body>
@@ -2483,7 +2644,7 @@
               </button>
             </div>
           </div>
-          <button onclick="undoLastAction()" id="undoBtn" title="撤销上一步记账操作（跨刷新保留）">撤销上一步</button>
+          <button onclick="undoLastAction()" id="undoBtn" title="撤销上一步记账操作（当前会话内存保留，最多8步）">撤销上一步</button>
           <button onclick="togglePrivacy()" id="privacyBtn" title="快捷键 Alt+P">隐私打码</button>
           <button onclick="toggleTheme()" id="themeBtn">浅色模式</button>
         </div>
@@ -2503,7 +2664,7 @@
               <div class="kpi-sub" id="kpiCoreSub" style="margin-top:0;padding-top:0;">随时可动净资产 · 已扣负债</div>
               <button class="hero-breakdown-btn" id="heroBreakdownBtn" onclick="toggleHeroBreakdown()">看构成 ▾</button>
             </div>
-            <div class="hero-breakdown-drawer" id="heroBreakdownDrawer"></div>
+            <div class="hero-breakdown-drawer" id="heroBreakdownDrawer"><div class="drawer-inner" id="heroBreakdownInner"></div></div>
           </div>
           <div class="kpi-card" id="kpiRunwayCard">
             <div class="kpi-label">
@@ -2643,7 +2804,7 @@
           </div>
 
           <div class="batch-banner" id="batchBanner"></div>
-          <div class="batch-grid" id="batchAccountGrid"></div>
+          <div class="batch-groups-wrap" id="batchAccountGrid"></div>
           <div id="batchFilterEmpty" style="display:none; text-align:center; padding:22px; color:var(--text-muted); font-size:12.5px; background:var(--surface-2); border-radius:10px; margin-bottom:14px;">
             当前没有余额变动的账户，关闭「仅看变动」筛选即可编辑全部账户。
           </div>
@@ -2670,7 +2831,7 @@
           </div>
 
           <div class="live-preview-strip" id="batchLivePreview"></div>
-          <div class="exp-formula-drawer" id="batchFormulaDrawer"></div>
+          <div class="exp-formula-drawer" id="batchFormulaDrawer"><div class="drawer-inner" id="batchFormulaInner"></div></div>
         </div>
 
         <div class="kpi-grid cols-3">
@@ -2770,12 +2931,18 @@
               <button class="fs-btn" onclick="openFullscreenViewer('svg', 'dcaSvg', '定投复利试算曲线')">⤢ 全屏</button>
             </div>
             <div class="slider-group">
-              <div class="slider-head"><span>每月定投金额</span><span class="slider-val sensitive" id="dcaValAmt"></span></div>
+              <div class="slider-head">
+                <span>每月定投金额</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <span style="font-size:11px;color:var(--text-muted);">¥</span>
+                  <input type="number" id="inpDcaAmt" class="inline-input text-primary sensitive" style="width:80px;font-weight:700;" min="0" step="100" value="1000" oninput="onDcaDirectInput(this.value, false)" onchange="onDcaDirectInput(this.value, true)">
+                </span>
+              </div>
               <label class="toggle-label" style="width:100%; justify-content:space-between; margin-bottom:6px;">
                 <span>自动同步右侧定投清单总额</span>
                 <input type="checkbox" id="dcaSyncToggle" checked onchange="onDcaInput()">
               </label>
-              <input type="range" id="dcaSlAmt" min="200" max="5000" step="100" value="1000" oninput="onDcaInput(false)" onchange="onDcaInput(true)">
+              <input type="range" id="dcaSlAmt" min="0" max="5000" step="100" value="1000" oninput="onDcaInput(false)" onchange="onDcaInput(true)">
             </div>
             <div class="slider-group">
               <div class="slider-head"><span>定投年限</span><span class="slider-val" id="dcaValYears"></span></div>
@@ -2821,13 +2988,16 @@
               </div>
             </div>
 
-            <div class="card" id="invCardGuide">
-              <div class="card-header">
-                <div>
+            <div class="card collapsed" id="invCardGuide">
+              <div class="card-header guide-toggle-head" onclick="toggleInvestGuide()">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="acc-group-chevron guide-chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
                   <div class="card-title">主流指数渠道门槛速查</div>
+                  <span class="guide-toggle-hint" id="invGuideToggleHint">点击展开参考</span>
                 </div>
-                <button class="fs-btn" onclick="openFullscreenViewer('table', 'invGuideTableWrap', '主流指数渠道门槛速查')">⤢ 全屏看表</button>
+                <button class="fs-btn" onclick="event.stopPropagation(); openFullscreenViewer('table', 'invGuideTableWrap', '主流指数渠道门槛速查')">⤢ 全屏看表</button>
               </div>
+              <div class="guide-drawer-body"><div class="acc-group-inner">
               <div class="table-wrap" id="invGuideTableWrap">
                 <table>
                   <thead>
@@ -2842,6 +3012,7 @@
                   </tbody>
                 </table>
               </div>
+              </div></div>
             </div>
           </div>
         </div>
@@ -3011,17 +3182,29 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-head"><span>起点核心净资产</span><span class="slider-val sensitive" id="valInitial"></span></div>
+              <div class="slider-head">
+                <span>起点核心净资产</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <span style="font-size:11px;color:var(--text-muted);">¥</span>
+                  <input type="number" id="inpInitial" class="inline-input text-primary sensitive" style="width:88px;font-weight:700;" step="500" value="0" oninput="onForecastDirectInput('initial', this.value, 'slInitial', 200000, 10000)" onchange="commitForecastChange()">
+                </span>
+              </div>
               <label class="toggle-label" style="width:100%; justify-content:space-between; margin-bottom:5px;">
                 <span>自动衔接最新实账净资产</span>
-                <input type="checkbox" id="syncInitialToggle" checked onchange="onForecastInput(); commitForecastChange();">
+                <input type="checkbox" id="syncInitialToggle" checked onchange="onForecastSyncToggle(); commitForecastChange();">
               </label>
-              <input type="range" id="slInitial" min="0" max="200000" step="500" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
+              <input type="range" id="slInitial" min="0" max="200000" step="500" value="0" oninput="onForecastSliderInput('initial', this.value, 'inpInitial')" onchange="commitForecastChange()">
             </div>
 
             <div class="slider-group">
-              <div class="slider-head"><span>当前月均入账</span><span class="slider-val sensitive" id="valBaseNow"></span></div>
-              <input type="range" id="slBaseNow" min="0" max="15000" step="100" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
+              <div class="slider-head">
+                <span>当前月均入账</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <span style="font-size:11px;color:var(--text-muted);">¥</span>
+                  <input type="number" id="inpBaseNow" class="inline-input text-primary sensitive" style="width:80px;font-weight:700;" min="0" step="100" value="0" oninput="onForecastDirectInput('baseNow', this.value, 'slBaseNow', 15000, 1000)" onchange="commitForecastChange()">
+                </span>
+              </div>
+              <input type="range" id="slBaseNow" min="0" max="15000" step="100" value="0" oninput="onForecastSliderInput('baseNow', this.value, 'inpBaseNow')" onchange="commitForecastChange()">
             </div>
 
             <div class="slider-group">
@@ -3042,13 +3225,26 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-head"><span>月均日常开销</span><span class="slider-val sensitive" id="valExpense"></span></div>
-              <input type="range" id="slExpense" min="2000" max="8000" step="100" value="3900" oninput="onForecastInput()" onchange="commitForecastChange()">
+              <div class="slider-head">
+                <span>月均日常开销</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <span style="font-size:11px;color:var(--text-muted);">¥</span>
+                  <input type="number" id="inpExpense" class="inline-input text-primary sensitive" style="width:80px;font-weight:700;" min="0" step="100" value="3900" oninput="onForecastDirectInput('expense', this.value, 'slExpense', 8000, 500)" onchange="commitForecastChange()">
+                </span>
+              </div>
+              <input type="range" id="slExpense" min="1000" max="8000" step="100" value="3900" oninput="onForecastSliderInput('expense', this.value, 'inpExpense')" onchange="commitForecastChange()">
+              <div class="fc-sub-ref-hint" id="fcSubRefHint"></div>
             </div>
 
             <div class="slider-group">
-              <div class="slider-head"><span>预计奖金/提成总额</span><span class="slider-val sensitive" id="valBonus"></span></div>
-              <input type="range" id="slBonus" min="0" max="50000" step="1000" value="15000" oninput="onForecastInput()" onchange="commitForecastChange()">
+              <div class="slider-head">
+                <span>预计奖金/提成总额</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <span style="font-size:11px;color:var(--text-muted);">¥</span>
+                  <input type="number" id="inpBonus" class="inline-input text-primary sensitive" style="width:84px;font-weight:700;" min="0" step="500" value="15000" oninput="onForecastDirectInput('bonus', this.value, 'slBonus', 50000, 5000)" onchange="commitForecastChange()">
+                </span>
+              </div>
+              <input type="range" id="slBonus" min="0" max="50000" step="1000" value="15000" oninput="onForecastSliderInput('bonus', this.value, 'inpBonus')" onchange="commitForecastChange()">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-top:6px; padding:6px 8px; background:var(--surface-2); border:1px solid var(--border); border-radius:7px; font-size:11.5px;">
                 <span style="color:var(--text-muted);">第 <input type="number" id="inpBonusMonth" class="inline-input" style="width:44px; margin:0 2px;" min="1" max="36" step="1" value="4" onchange="onBonusMonthManual(this.value)"> 月到账</span>
                 <span style="color:var(--text-muted);">已收 <input type="number" id="inpBonusReceived" class="inline-input sensitive" style="width:66px; margin:0 2px;" min="0" step="500" value="0" onchange="onBonusReceivedManual(this.value)"></span>
@@ -3057,8 +3253,14 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-head"><span>计划大额消费</span><span class="slider-val text-red sensitive" id="valBigSpend"></span></div>
-              <input type="range" id="slBigSpend" min="0" max="30000" step="1000" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
+              <div class="slider-head">
+                <span>计划大额消费</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;">
+                  <span style="font-size:11px;color:var(--text-muted);">¥</span>
+                  <input type="number" id="inpBigSpend" class="inline-input text-red sensitive" style="width:84px;font-weight:700;" min="0" step="500" value="0" oninput="onForecastDirectInput('bigSpend', this.value, 'slBigSpend', 30000, 5000)" onchange="commitForecastChange()">
+                </span>
+              </div>
+              <input type="range" id="slBigSpend" min="0" max="30000" step="1000" value="0" oninput="onForecastSliderInput('bigSpend', this.value, 'inpBigSpend')" onchange="commitForecastChange()">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-top:5px; font-size:11.5px; color:var(--text-muted);">
                 <span>发生节点：第 <input type="number" id="inpBigSpendMonth" class="inline-input" style="width:44px; margin:0 2px;" min="1" max="36" step="1" value="8" onchange="onBigSpendMonthManual(this.value)"> 月</span>
                 <span id="bigSpendOutHint"></span>
@@ -3648,7 +3850,7 @@
       <button class="modal-tab" id="mTabCalib" onclick="switchModalTab('calib')">更新市值</button>
     </div>
     <div class="modal-body">
-      <div class="modal-pane active" id="mPaneTransfer">
+      <div class="modal-pane" id="mPaneTransfer">
         <div class="form-field" style="margin-bottom:9px;">
           <label>转出账户</label>
           <select id="tFromAcc" class="field-select" onchange="updateTransferCurrencyUI()"></select>
@@ -3675,7 +3877,7 @@
         <button class="btn-primary" id="tSubmitBtn" style="width:100%; justify-content:center; padding:9.5px;" onclick="applyTransfer()">确认转账</button>
       </div>
 
-      <div class="modal-pane" id="mPaneFlow">
+      <div class="modal-pane active" id="mPaneFlow">
         <div class="form-field" style="margin-bottom:9px;">
           <label>选择账户</label>
           <select id="fAcc" class="field-select" onchange="updateFlowUI()"></select>
@@ -4344,7 +4546,12 @@ const EMBEDDED_STATE = null;
 /*__EMBEDDED_STATE_END__*/
 
 // Integer-cent arithmetic helpers (prevent IEEE-754 floating point drift)
-const toCents = v => Math.round((parseFloat(v) || 0) * 100);
+const toCents = v => {
+  if (v === null || v === undefined || v === '') return 0;
+  const n = typeof v === 'number' ? v : parseFloat(String(v).trim());
+  if (!Number.isFinite(n)) return 0;
+  return Math.round((n + (n >= 0 ? 1e-9 : -1e-9)) * 100);
+};
 const fromCents = c => Math.round(c) / 100;
 
 const DEFAULT_COLOR_SCHEMES = [
@@ -4638,17 +4845,11 @@ function loadState() {
 
 // Persistent Undo Stack (survives page refresh, max 10 steps)
 function loadUndoStack() {
-  try {
-    const raw = localStorage.getItem(UNDO_STORAGE_KEY);
-    if (raw) {
-      const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) return arr.slice(-10);
-    }
-  } catch (e) {}
+  // Pure in-memory undo stack: reclaim any legacy localStorage undo copies to prevent 5MB quota overflow
+  try { localStorage.removeItem(UNDO_STORAGE_KEY); } catch (e) {}
   return [];
 }
 function persistUndoStack() {
-  try { localStorage.setItem(UNDO_STORAGE_KEY, JSON.stringify(undoStack.slice(-10))); } catch (e) {}
   const btn = document.getElementById('undoBtn');
   if (btn) btn.textContent = undoStack.length ? `撤销上一步 (${undoStack.length})` : '撤销上一步';
 }
@@ -4684,7 +4885,7 @@ function pushUndo() {
     calibPnlByMonth: state.calibPnlByMonth,
     bonusReceived: state.forecast.bonusReceived || 0
   }));
-  if (undoStack.length > 10) undoStack.shift();
+  if (undoStack.length > 8) undoStack.shift();
   persistUndoStack();
 }
 
@@ -5102,8 +5303,9 @@ function toggleHeroBreakdown() {
 
 function renderHeroBreakdown(t) {
   const drawer = document.getElementById('heroBreakdownDrawer');
+  const inner = document.getElementById('heroBreakdownInner');
   const btn = document.getElementById('heroBreakdownBtn');
-  if (!drawer || !btn) return;
+  if (!drawer || !inner || !btn) return;
   btn.textContent = _heroBreakdownOpen ? '收起构成 ▴' : '看构成 ▾';
   drawer.classList.toggle('open', _heroBreakdownOpen);
   if (!_heroBreakdownOpen) return;
@@ -5114,7 +5316,7 @@ function renderHeroBreakdown(t) {
   const debtLine = t.debtTotal !== 0
     ? `<div class="hb-row"><span style="color:var(--text-muted);">${t.debtTotal > 0 ? '减去待还欠款' : '加上信用卡溢缴款'}</span><span class="sensitive" style="color:${t.debtTotal > 0 ? 'var(--red)' : 'var(--green)'};">${t.debtTotal > 0 ? '-' : '+'}${fmtMoney(Math.abs(t.debtTotal))}</span></div>`
     : `<div class="hb-row"><span style="color:var(--text-muted);">待还欠款</span><span class="sensitive">¥0.00</span></div>`;
-  drawer.innerHTML = `${catLines}${debtLine}<div class="hb-row total"><span>核心净资产合计</span><span class="sensitive">${fmtMoney(t.coreNet)}</span></div>`;
+  inner.innerHTML = `${catLines}${debtLine}<div class="hb-row total"><span>核心净资产合计</span><span class="sensitive">${fmtMoney(t.coreNet)}</span></div>`;
 }
 
 function renderOverview() {
@@ -5397,7 +5599,7 @@ function renderGroupedAccounts(t) {
           <span class="acc-group-sum sensitive" style="color:${cat.scope === 'debt' ? (catSum < 0 ? 'var(--green)' : 'var(--red)') : 'var(--text)'}">${cat.scope === 'debt' ? (catSum < 0 ? '溢缴款 +' + fmtMoney(Math.abs(catSum)) : '-' + fmtMoney(catSum)) : fmtMoney(catSum)}</span>
         </div>
       </div>
-      <div class="acc-group-body">
+      <div class="acc-group-body"><div class="acc-group-inner">
         <div class="table-wrap desktop-acc-table">
           <table>
             <thead>
@@ -5429,20 +5631,27 @@ function renderGroupedAccounts(t) {
             </div>`;
           }).join('') : `<div style="text-align:center;color:var(--text-muted);padding:14px;font-size:12px;">该分类暂无账户</div>`}
         </div>
-      </div>
+      </div></div>
     `;
     wrap.appendChild(grp);
   });
 }
 
 function toggleAccountGroup(catId) {
-  state.collapsedGroups[catId] = !state.collapsedGroups[catId];
-  saveState(null, { touchDataTime: false }); renderGroupedAccounts(computeTotals());
+  const next = !state.collapsedGroups[catId];
+  state.collapsedGroups[catId] = next;
+  const el = document.querySelector(`#accountGroupsContainer .acc-group[data-cat-id="${catId}"]`);
+  if (el) el.classList.toggle('collapsed', next);
+  saveState(null, { touchDataTime: false });
 }
 function toggleAllAccountGroups() {
   const anyOpen = state.categories.some(c => !state.collapsedGroups[c.id]);
-  state.categories.forEach(c => state.collapsedGroups[c.id] = anyOpen);
-  saveState(null, { touchDataTime: false }); renderGroupedAccounts(computeTotals());
+  state.categories.forEach(c => {
+    state.collapsedGroups[c.id] = anyOpen;
+    const el = document.querySelector(`#accountGroupsContainer .acc-group[data-cat-id="${c.id}"]`);
+    if (el) el.classList.toggle('collapsed', anyOpen);
+  });
+  saveState(null, { touchDataTime: false });
 }
 
 function renderMemoTable(memoTotal) {
@@ -6168,22 +6377,52 @@ function renderBatchGrid() {
   const baseList = getBaseAccountsForMonth(month);
   const grid = document.getElementById('batchAccountGrid');
   grid.innerHTML = '';
-  baseList.forEach(acc => {
-    const cat = getCategory(acc.cat);
-    const div = document.createElement('div');
-    div.className = 'batch-item'; div.id = 'bItem_' + acc.id;
-    div.dataset.baseAmt = acc.amount;
-    div.innerHTML = `
-      <div class="batch-meta">
-        <div class="batch-name"><span class="badge" style="background:${hexToSoftBg(cat.color)};color:${cat.color};margin-right:4px;">${escapeHtml(cat.label)}</span>${escapeHtml(acc.name)}</div>
-        <div class="batch-old">参考余额：<span class="sensitive">${acc.amount} ${acc.curr}</span><button class="batch-verify-btn" id="bVer_${acc.id}" onclick="toggleBatchVerify(${acc.id})">未核对</button></div>
+  const scopeLabelMap = { core: '核心资产', broad: '仅计广义', debt: '负债扣减' };
+  const groupedOrder = [];
+  const usedIds = new Set();
+  state.categories.forEach(cat => {
+    const list = baseList.filter(a => a.cat === cat.id);
+    if (list.length) {
+      groupedOrder.push({ cat, list });
+      list.forEach(a => usedIds.add(a.id));
+    }
+  });
+  const orphanList = baseList.filter(a => !usedIds.has(a.id));
+  if (orphanList.length) {
+    groupedOrder.push({ cat: { id: '__other', label: '其他账户', color: '#64748b', scope: 'core' }, list: orphanList });
+  }
+  groupedOrder.forEach(({ cat, list }) => {
+    const grp = document.createElement('div');
+    const isCollapsed = !!_batchCollapsedCats[cat.id];
+    grp.className = 'acc-group batch-cat-group' + (isCollapsed ? ' collapsed' : '');
+    grp.setAttribute('data-bcat-id', cat.id);
+    const itemsHtml = list.map(acc => `
+      <div class="batch-item" id="bItem_${acc.id}" data-base-amt="${acc.amount}">
+        <div class="batch-meta">
+          <div class="batch-name">${escapeHtml(acc.name)}</div>
+          <div class="batch-old">参考余额：<span class="sensitive">${acc.amount} ${acc.curr}</span><button class="batch-verify-btn" id="bVer_${acc.id}" onclick="toggleBatchVerify(${acc.id})">未核对</button></div>
+        </div>
+        <div class="batch-right">
+          <input type="number" step="0.01" class="table-input sensitive" style="width:100px;" id="bInput_${acc.id}" value="${acc.amount}" placeholder="${acc.amount}" oninput="onBatchFieldChange(${acc.id})" onblur="applyBatchChangedFilter()" />
+          <div class="batch-diff sensitive" id="bDiff_${acc.id}"></div>
+        </div>
       </div>
-      <div class="batch-right">
-        <input type="number" step="0.01" class="table-input sensitive" style="width:100px;" id="bInput_${acc.id}" value="${acc.amount}" placeholder="${acc.amount}" oninput="onBatchFieldChange(${acc.id})" onblur="applyBatchChangedFilter()" />
-        <div class="batch-diff sensitive" id="bDiff_${acc.id}"></div>
+    `).join('');
+    grp.innerHTML = `
+      <div class="acc-group-head batch-cat-head" onclick="toggleBatchCategory('${cat.id}')">
+        <div class="acc-group-left">
+          <span class="acc-group-chevron"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          <span class="cat-color-pill" style="background:${cat.color};"></span>
+          <span class="acc-group-title">${escapeHtml(cat.label)}</span>
+          <span class="badge" style="background:${hexToSoftBg(cat.color)};color:${cat.color};">${scopeLabelMap[cat.scope] || '核心资产'}</span>
+        </div>
+        <div class="acc-group-right">
+          <span class="batch-cat-prog" id="bCatProg_${cat.id}">已核对 0 / ${list.length}</span>
+        </div>
       </div>
+      <div class="acc-group-body"><div class="acc-group-inner"><div class="batch-grid batch-cat-inner-grid">${itemsHtml}</div></div></div>
     `;
-    grid.appendChild(div);
+    grid.appendChild(grp);
   });
 
   const existingRec = state.history.find(h => h.month === month);
@@ -6348,6 +6587,14 @@ function toggleBatchVerify(id) {
   setBatchVerifiedState(id, !item.classList.contains('verified'));
 }
 
+const _batchCollapsedCats = {};
+function toggleBatchCategory(catId) {
+  const next = !_batchCollapsedCats[catId];
+  _batchCollapsedCats[catId] = next;
+  const grp = document.querySelector(`#batchAccountGrid .batch-cat-group[data-bcat-id="${catId}"]`);
+  if (grp) grp.classList.toggle('collapsed', next);
+}
+
 function updateCheckinProgress() {
   const items = [...document.querySelectorAll('#batchAccountGrid .batch-item')];
   const total = items.length;
@@ -6369,6 +6616,17 @@ function updateCheckinProgress() {
     fill.style.width = `${total > 0 ? Math.round(verCnt / total * 100) : 0}%`;
     fill.classList.toggle('complete', isFull);
   }
+  document.querySelectorAll('#batchAccountGrid .batch-cat-group').forEach(grp => {
+    const gItems = [...grp.querySelectorAll('.batch-item')];
+    const gTot = gItems.length;
+    const gVer = gItems.filter(el => el.classList.contains('verified') || el.classList.contains('changed')).length;
+    const prog = grp.querySelector('.batch-cat-prog');
+    if (prog) {
+      const done = gTot > 0 && gVer >= gTot;
+      prog.textContent = done ? `✓ 已核对 ${gVer}/${gTot}` : `已核对 ${gVer}/${gTot}`;
+      prog.classList.toggle('done', done);
+    }
+  });
 }
 
 function applyBatchChangedFilter() {
@@ -6380,6 +6638,10 @@ function applyBatchChangedFilter() {
     if (isChg) changedCount++;
     const isEditingThis = !!(focused && item.contains(focused));
     item.classList.toggle('hidden-by-filter', !!(onlyChanged && !isChg && !isEditingThis));
+  });
+  document.querySelectorAll('#batchAccountGrid .batch-cat-group').forEach(grp => {
+    const anyVis = [...grp.querySelectorAll('.batch-item')].some(it => !it.classList.contains('hidden-by-filter'));
+    grp.style.display = (onlyChanged && !anyVis) ? 'none' : '';
   });
   const badge = document.getElementById('batchChangedBadge');
   if (badge) badge.textContent = changedCount;
@@ -6515,9 +6777,9 @@ function updateBatchPreview() {
                  ${scopeHtml}
                  <span class="exp-clickable" onclick="toggleBatchFormula()" title="点击展开估算支出倒推算式">估算生活支出：${expValHtml}</span>
                  <span>当期储蓄率：${srHtml}</span>`;
-      const fDrawer = document.getElementById('batchFormulaDrawer');
-      if (fDrawer) {
-        fDrawer.innerHTML = `<strong>倒推算式：</strong>上期核心净资产 <span class="sensitive">${fmtMoney(prev.coreNet,0)}</span> + 本期入账 <span class="sensitive">${fmtMoney(income,0)}</span> ${mktVal>=0?'+':'-'} 投资/汇差 <span class="sensitive">${fmtMoney(Math.abs(mktVal),0)}</span> ${scopeDelta>=0?'+':'-'} 口径转移 <span class="sensitive">${fmtMoney(Math.abs(scopeDelta),0)}</span> − 期末净资产 <span class="sensitive">${fmtMoney(snap.coreNet,0)}</span> = <strong class="sensitive" style="color:var(--primary);">${fmtMoney(realExp,0)}</strong>`;
+      const fInner = document.getElementById('batchFormulaInner');
+      if (fInner) {
+        fInner.innerHTML = `<strong>倒推算式：</strong>上期核心净资产 <span class="sensitive">${fmtMoney(prev.coreNet,0)}</span> + 本期入账 <span class="sensitive">${fmtMoney(income,0)}</span> ${mktVal>=0?'+':'-'} 投资/汇差 <span class="sensitive">${fmtMoney(Math.abs(mktVal),0)}</span> ${scopeDelta>=0?'+':'-'} 口径转移 <span class="sensitive">${fmtMoney(Math.abs(scopeDelta),0)}</span> − 期末净资产 <span class="sensitive">${fmtMoney(snap.coreNet,0)}</span> = <strong class="sensitive" style="color:var(--primary);">${fmtMoney(realExp,0)}</strong>`;
       }
     }
   }
@@ -6525,7 +6787,8 @@ function updateBatchPreview() {
 }
 function toggleBatchFormula() {
   const fDrawer = document.getElementById('batchFormulaDrawer');
-  if (fDrawer && fDrawer.innerHTML.trim()) fDrawer.classList.toggle('open');
+  const fInner = document.getElementById('batchFormulaInner');
+  if (fDrawer && fInner && fInner.innerHTML.trim()) fDrawer.classList.toggle('open');
 }
 
 function recalcAllHistoryDerived() {
@@ -6938,11 +7201,14 @@ function renderInvest() {
 
   document.getElementById('dcaSyncToggle').checked = state.dcaSim.sync;
   const slAmt = document.getElementById('dcaSlAmt'); slAmt.disabled = state.dcaSim.sync;
-  const amt = state.dcaSim.sync ? activeMonthly : state.dcaSim.amount;
-  slAmt.value = Math.min(5000, Math.max(200, amt));
+  const inpAmt = document.getElementById('inpDcaAmt'); if (inpAmt) inpAmt.disabled = state.dcaSim.sync;
+  const amt = Math.max(0, state.dcaSim.sync ? activeMonthly : (parseFloat(state.dcaSim.amount) || 0));
+  const dcaDynMax = Math.max(5000, Math.ceil(amt * 1.25 / 500) * 500);
+  slAmt.max = dcaDynMax;
+  slAmt.value = Math.min(dcaDynMax, Math.max(0, amt));
+  if (inpAmt && document.activeElement !== inpAmt) inpAmt.value = Math.round(amt);
   document.getElementById('dcaSlYears').value = state.dcaSim.years;
   document.getElementById('dcaSlRate').value = state.dcaSim.rate;
-  document.getElementById('dcaValAmt').textContent = fmtMoney(amt, 0);
   document.getElementById('dcaValYears').textContent = `${state.dcaSim.years} 年`;
   document.getElementById('dcaValRate').textContent = `${state.dcaSim.rate.toFixed(1)}%`;
 
@@ -6960,9 +7226,21 @@ function renderInvest() {
 }
 function onDcaInput(shouldSave = true) {
   state.dcaSim.sync = document.getElementById('dcaSyncToggle').checked;
-  if (!state.dcaSim.sync) state.dcaSim.amount = parseFloat(document.getElementById('dcaSlAmt').value);
+  if (!state.dcaSim.sync) {
+    state.dcaSim.amount = parseFloat(document.getElementById('dcaSlAmt').value) || 0;
+    const inpAmt = document.getElementById('inpDcaAmt');
+    if (inpAmt) inpAmt.value = Math.round(state.dcaSim.amount);
+  }
   state.dcaSim.years = parseInt(document.getElementById('dcaSlYears').value, 10);
   state.dcaSim.rate = parseFloat(document.getElementById('dcaSlRate').value);
+  if (shouldSave) saveState();
+  renderInvest();
+}
+function onDcaDirectInput(val, shouldSave = false) {
+  const parsed = parseFloat(val);
+  if (isNaN(parsed) || parsed < 0) return;
+  state.dcaSim.sync = false;
+  state.dcaSim.amount = Math.round(parsed);
   if (shouldSave) saveState();
   renderInvest();
 }
@@ -7107,23 +7385,31 @@ function pushSalaryToForecast() {
 }
 
 /* ==================== VIEW 5: FORECAST (NO EVENT PULL-FORWARD) ==================== */
+function _fitSliderRange(slId, val, baseMax, stepRound, minFloor = 0) {
+  const sl = document.getElementById(slId);
+  if (!sl) return;
+  const v = Math.max(minFloor, parseFloat(val) || 0);
+  const dynMax = Math.max(baseMax, Math.ceil(v * 1.2 / stepRound) * stepRound);
+  sl.max = dynMax;
+  sl.value = Math.min(dynMax, Math.max(parseFloat(sl.min) || 0, v));
+}
 function syncForecastControls() {
   const f = state.forecast;
+  const milestones = state.settings.milestones || [100000];
+  const maxMs = milestones.length ? Math.max(...milestones) : 100000;
+  const initBaseMax = Math.max(200000, Math.ceil(maxMs * 1.2 / 10000) * 10000);
   document.getElementById('syncInitialToggle').checked = f.syncInitial;
-  document.getElementById('slInitial').value = Math.round(f.initial);
-  document.getElementById('slBaseNow').value = f.baseNow;
-  const slT = document.getElementById('slTargetInc');
-  const dynMax = Math.max(25000, Math.ceil((f.targetInc || 8500) / 1000) * 1000);
-  slT.max = dynMax;
-  slT.value = Math.min(dynMax, Math.max(parseFloat(slT.min) || 4000, f.targetInc));
+  _fitSliderRange('slInitial', Math.round(f.initial), initBaseMax, 10000, 0);
+  _fitSliderRange('slBaseNow', f.baseNow, 15000, 1000, 0);
+  _fitSliderRange('slTargetInc', f.targetInc, 25000, 1000, 0);
   const inpT = document.getElementById('inpTargetInc');
   if (inpT && document.activeElement !== inpT) inpT.value = f.targetInc;
   document.getElementById('slSwitchMonth').value = f.switchMonth;
-  document.getElementById('slExpense').value = f.expense;
-  document.getElementById('slBonus').value = f.bonus;
+  _fitSliderRange('slExpense', f.expense, 8000, 500, 0);
+  _fitSliderRange('slBonus', f.bonus, 50000, 5000, 0);
   document.getElementById('inpBonusMonth').value = f.bonusMonth || 4;
   document.getElementById('inpBonusReceived').value = f.bonusReceived || 0;
-  document.getElementById('slBigSpend').value = f.bigSpend;
+  _fitSliderRange('slBigSpend', f.bigSpend, 30000, 5000, 0);
   document.getElementById('inpBigSpendMonth').value = f.bigSpendMonth || 8;
   document.getElementById('slGap').value = f.gap;
   document.getElementById('inpGapSubsidy').value = f.gapSubsidy || 0;
@@ -7165,16 +7451,33 @@ function onGapSubsidyManual(val) {
   state.forecast.gapSubsidy = Math.max(0, fromCents(toCents(val)));
   saveState('空窗期月补贴已更新'); renderForecast();
 }
+function onForecastSyncToggle() {
+  const f = state.forecast;
+  f.syncInitial = document.getElementById('syncInitialToggle').checked;
+  if (!f.syncInitial) {
+    f.initial = Math.round(computeTotals().coreNet);
+  }
+  renderForecast();
+}
+function onForecastDirectInput(key, val, sliderId, baseMax, stepRound) {
+  const parsed = parseFloat(val);
+  if (isNaN(parsed) || (key !== 'initial' && parsed < 0)) return;
+  if (key === 'initial') state.forecast.syncInitial = false;
+  state.forecast[key] = Math.round(parsed);
+  _fitSliderRange(sliderId, state.forecast[key], baseMax, stepRound, 0);
+  renderForecast();
+}
+function onForecastSliderInput(key, val, inputId) {
+  const v = parseFloat(val) || 0;
+  state.forecast[key] = v;
+  const inp = document.getElementById(inputId);
+  if (inp) inp.value = Math.round(v);
+  renderForecast();
+}
 function onForecastInput() {
   const f = state.forecast;
   f.syncInitial = document.getElementById('syncInitialToggle').checked;
-  if (!f.syncInitial) f.initial = parseFloat(document.getElementById('slInitial').value);
-  f.baseNow = parseFloat(document.getElementById('slBaseNow').value);
-  // Preserve exact targetInc (updated via inpTargetInc / onTargetIncSliderInput so other sliders never overwrite it)
   f.switchMonth = parseInt(document.getElementById('slSwitchMonth').value, 10);
-  f.expense = parseFloat(document.getElementById('slExpense').value);
-  f.bonus = parseFloat(document.getElementById('slBonus').value);
-  f.bigSpend = parseFloat(document.getElementById('slBigSpend').value);
   f.gap = parseInt(document.getElementById('slGap').value, 10);
   f.months = parseInt(document.getElementById('slMonths').value, 10);
   renderForecast();
@@ -7186,23 +7489,54 @@ function renderForecast() {
   const f = state.forecast, sync = document.getElementById('syncInitialToggle').checked;
   f.syncInitial = sync;
   const slInit = document.getElementById('slInitial'); slInit.disabled = sync;
-  const initial = sync ? Math.round(computeTotals().coreNet) : f.initial;
-  if (sync) slInit.value = Math.min(200000, Math.max(20000, initial));
+  const inpInit = document.getElementById('inpInitial'); if (inpInit) inpInit.disabled = sync;
+  const initial = sync ? Math.round(computeTotals().coreNet) : (parseFloat(f.initial) || 0);
+  const msAll = state.settings.milestones || [100000];
+  const initBaseMax = Math.max(200000, Math.ceil(Math.max(initial, ...msAll) * 1.25 / 10000) * 10000);
+  _fitSliderRange('slInitial', initial, initBaseMax, 10000, 0);
+  if (inpInit && document.activeElement !== inpInit) inpInit.value = Math.round(initial);
 
-  document.getElementById('valInitial').textContent = fmtMoney(initial, 0);
-  document.getElementById('valBaseNow').textContent = fmtMoney(f.baseNow, 0);
+  const inpBase = document.getElementById('inpBaseNow');
+  if (inpBase && document.activeElement !== inpBase) inpBase.value = Math.round(f.baseNow || 0);
   const inpT = document.getElementById('inpTargetInc');
   if (inpT && document.activeElement !== inpT) inpT.value = f.targetInc;
   document.getElementById('valSwitchMonth').textContent = `第 ${f.switchMonth} 个月`;
   const swHint = document.getElementById('switchMonthHint');
   if (swHint) swHint.textContent = f.gap > 0 ? `含 ${f.gap} 个月过渡空窗，新收入从第 ${f.switchMonth + f.gap} 个月到账` : `无空窗期，新收入从第 ${f.switchMonth} 个月起直接到账`;
-  document.getElementById('valExpense').textContent = fmtMoney(f.expense, 0);
+
+  const inpExp = document.getElementById('inpExpense');
+  if (inpExp && document.activeElement !== inpExp) inpExp.value = Math.round(f.expense || 0);
+  // Read-only reference chip linking active Subscriptions & Fixed Bills to forecast expense
+  const subRefEl = document.getElementById('fcSubRefHint');
+  if (subRefEl) {
+    let digM = 0, fixM = 0;
+    (state.subscriptions || []).map(normalizeSub).forEach(s => {
+      if (!s.active) return;
+      const endD = s.endDate ? daysUntilDate(s.endDate) : null;
+      if (s.payMode === 'fixed' && endD !== null && endD < 0) return;
+      const mc = subMonthlyCny(s);
+      if (s.subGroup === 'fixed') fixM += mc; else digM += mc;
+    });
+    const totSubM = digM + fixM;
+    if (totSubM > 0.5) {
+      const parts = [];
+      if (digM > 0.5) parts.push(`数字订阅 <span class="sensitive">${fmtMoney(digM, 0)}</span>`);
+      if (fixM > 0.5) parts.push(`固定账单 <span class="sensitive">${fmtMoney(fixM, 0)}</span>`);
+      subRefEl.innerHTML = `底线参考：${parts.join(' + ')} = <strong class="sensitive">${fmtMoney(totSubM, 0)}/月</strong>`;
+      subRefEl.style.display = 'block';
+    } else {
+      subRefEl.style.display = 'none';
+    }
+  }
+
   const bonusRec = Math.max(0, parseFloat(f.bonusReceived) || 0);
   const bonusRem = Math.max(0, fromCents(toCents(f.bonus) - toCents(bonusRec)));
-  document.getElementById('valBonus').textContent = fmtMoney(f.bonus, 0);
+  const inpBon = document.getElementById('inpBonus');
+  if (inpBon && document.activeElement !== inpBon) inpBon.value = Math.round(f.bonus || 0);
   document.getElementById('inpBonusReceived').value = bonusRec;
   document.getElementById('valBonusRem').textContent = fmtMoney(bonusRem, 0);
-  document.getElementById('valBigSpend').textContent = fmtMoney(f.bigSpend, 0);
+  const inpBig = document.getElementById('inpBigSpend');
+  if (inpBig && document.activeElement !== inpBig) inpBig.value = Math.round(f.bigSpend || 0);
   document.getElementById('valGap').textContent = `${f.gap} 个月`;
   document.getElementById('valMonths').textContent = `${f.months} 个月`;
 
@@ -8069,10 +8403,14 @@ function setShowDecimals(flag) {
 }
 
 /* ==================== EXPORTS (CLEAN SANITIZED) & TRANSACTIONAL IMPORT ==================== */
+function syncModalScrollLock() {
+  const anyOpen = !!document.querySelector('.modal-backdrop.open');
+  document.body.classList.toggle('modal-open', anyOpen);
+}
 function closeAllModals() {
   closePlusMenu();
-  ['actionModal','monthlyModal','txModal','editAccModal','editMemoModal','editHistModal','categoryModal','currencyModal','schemeModal','canvasModal','confirmModal','cloudModal','mobileAccModal','backupSheetModal','fullscreenModal']
-    .forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('open'); });
+  document.querySelectorAll('.modal-backdrop.open').forEach(el => el.classList.remove('open'));
+  syncModalScrollLock();
 }
 
 function exportSelfContainedHTML() {
@@ -8543,35 +8881,53 @@ function renderAll() {
   const pop = document.getElementById('globalInfoPopover');
   if (!pop) return;
   let activeEl = null;
-  function showPop(el) {
+  let pinnedByTap = false;
+  const canHover = () => window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function showPop(el, isTap = false) {
     const text = el.getAttribute('data-tip');
     if (!text) return;
     activeEl = el;
+    pinnedByTap = !!isTap;
     pop.textContent = text;
     pop.style.display = 'block';
     const r = el.getBoundingClientRect();
     const pw = pop.offsetWidth || 240, ph = pop.offsetHeight || 48;
     let left = r.left + r.width / 2 - pw / 2;
     left = Math.max(10, Math.min(window.innerWidth - pw - 10, left));
-    let top = r.top - ph - 8;
-    if (top < 10) top = r.bottom + 8;
+    let top = r.top - ph - 10;
+    if (top < 10) top = Math.min(window.innerHeight - ph - 10, r.bottom + 10);
     pop.style.left = left + 'px';
-    pop.style.top = top + 'px';
+    pop.style.top = Math.max(10, top) + 'px';
     requestAnimationFrame(() => pop.classList.add('show'));
   }
   function hidePop() {
     activeEl = null;
+    pinnedByTap = false;
     pop.classList.remove('show');
     pop.style.display = 'none';
   }
   document.addEventListener('mouseover', e => {
+    if (!canHover() || pinnedByTap) return;
     const t = e.target.closest && e.target.closest('.info-tip');
-    if (t && t !== activeEl) showPop(t);
+    if (t && t !== activeEl) showPop(t, false);
   });
   document.addEventListener('mouseout', e => {
+    if (!canHover() || pinnedByTap) return;
     const t = e.target.closest && e.target.closest('.info-tip');
     if (t && t === activeEl) hidePop();
   });
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.info-tip');
+    if (t) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (activeEl === t && pinnedByTap) hidePop();
+      else showPop(t, true);
+    } else if (activeEl) {
+      hidePop();
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeEl) hidePop(); });
   window.addEventListener('scroll', () => { if (activeEl) hidePop(); }, true);
 })();
 
@@ -10017,6 +10373,24 @@ function saveChangeVaultPwd() {
       activeCard.style.setProperty('--sheen-op', '0');
       activeCard = null;
     }
+  });
+})();
+
+
+function toggleInvestGuide() {
+  const card = document.getElementById('invCardGuide');
+  const hint = document.getElementById('invGuideToggleHint');
+  if (!card) return;
+  const isCollapsed = card.classList.toggle('collapsed');
+  if (hint) hint.textContent = isCollapsed ? '点击展开参考' : '点击收起';
+}
+
+// Auto-sync body scroll lock whenever ANY modal backdrop opens or closes
+(function initModalScrollLockObserver() {
+  if (typeof MutationObserver === 'undefined') return;
+  const obs = new MutationObserver(() => syncModalScrollLock());
+  document.querySelectorAll('.modal-backdrop').forEach(el => {
+    obs.observe(el, { attributes: true, attributeFilter: ['class'] });
   });
 })();
 
