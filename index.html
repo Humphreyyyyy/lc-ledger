@@ -889,9 +889,220 @@
     body.in-more-subpage .mobile-back-btn { display: inline-flex !important; }
   }
 
+
+  /* ==================== MOBILE ROUND 2: POLISH, ANTI-OVERFLOW, FULLSCREEN VIEWER ==================== */
+  .ios-status-mask { display: none; }
+  .mobile-plus-btn { display: none; }
+  .invest-mobile-tabs { display: none; }
+  .fs-btn {
+    padding: 3px 8px; font-size: 11px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text-muted); font-weight: 600;
+  }
+  .fs-btn:hover { color: var(--primary); border-color: var(--primary); }
+  .mobile-hist-list, .mobile-memo-list { display: none; }
+
+  /* Fullscreen Viewer Modal */
+  #fullscreenModal .modal-box {
+    max-width: 96vw; width: 96vw; max-height: 92vh;
+    display: flex; flex-direction: column; border-radius: 14px;
+  }
+  #fullscreenModal .modal-body {
+    flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 14px;
+  }
+  #fullscreenContent svg {
+    width: 100%; min-width: 640px; height: auto; max-height: none !important; display: block;
+  }
+  #fullscreenContent table { min-width: 680px; }
+
+  /* One-Screen "更多" Quick 4-Tile Strip */
+  .more-quick-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px; margin-bottom: 14px;
+  }
+  .more-quick-tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px; padding: 11px 4px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    box-shadow: var(--shadow); color: var(--text); font-size: 11px; font-weight: 600;
+    cursor: pointer;
+  }
+  .more-quick-tile:active { background: var(--primary-soft); border-color: var(--primary); }
+  .more-quick-ico {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--primary-soft); color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .more-quick-sub { font-size: 10px; color: var(--text-muted); font-weight: 500; }
+
+  /* Topbar '+' Quick Sheet */
+  .plus-sheet-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  }
+  .plus-sheet-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 12px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); font-size: 13px; font-weight: 600; text-align: left;
+  }
+  .plus-sheet-item:active { background: var(--primary-soft); border-color: var(--primary); }
+  .plus-sheet-ico {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--primary-soft); color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* Mobile History & Memo Cards */
+  .m-card-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 12px; border-bottom: 1px solid var(--border); cursor: pointer;
+  }
+  .m-card-row:last-child { border-bottom: none; }
+  .m-card-row:active { background: var(--primary-soft); }
+  .m-card-main { min-width: 0; flex: 1; }
+  .m-card-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .m-card-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+  .m-card-right { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 768px) {
+    /* 1. Fixed opaque status bar / Dynamic Island mask */
+    .ios-status-mask {
+      display: block;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: env(safe-area-inset-top);
+      background: var(--bg);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    /* 2. Strict anti-overflow across all containers */
+    html, body, .app-shell, .main, .main-inner, .panel, .card, .two-col, .two-col > *, .overview-bento, .overview-bento > * {
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+    .main {
+      overflow-x: hidden;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom)) !important;
+    }
+    .card { padding: 14px 14px; overflow: hidden; }
+
+    /* 3. Topbar: hide CloudSyncBtn on mobile, show sleek '+' button instead */
+    #cloudSyncBtn { display: none !important; }
+    .mobile-plus-btn {
+      display: inline-flex !important;
+      align-items: center; justify-content: center;
+      width: 34px; height: 34px; padding: 0;
+      border-radius: 50%;
+      background: var(--primary); color: var(--theme-fg);
+      border: none; font-size: 20px; font-weight: 500; line-height: 1;
+      box-shadow: 0 3px 10px rgba(var(--theme-rgb), 0.35);
+      flex-shrink: 0;
+    }
+
+    /* 4. Account Group Header: 2-row crisp layout, zero wrapping ovals or split minus signs */
+    .acc-group-head {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 10px 12px;
+    }
+    .acc-group-left {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .acc-group-right {
+      width: 100%;
+      justify-content: space-between;
+      padding-left: 22px;
+      gap: 8px;
+    }
+    .acc-group-pct, .acc-group-sum, .badge {
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+
+    /* 5. Fix iOS input[type="month"] & batch items & add-forms right-edge overflow */
+    input[type="month"], .field-input, .field-select {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    input[type="month"] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      height: 38px;
+    }
+    .batch-item {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .batch-item .table-input {
+      width: 104px !important;
+      max-width: 112px !important;
+    }
+    .add-form, .add-form.memo-form, .add-form.dca-form {
+      grid-template-columns: 1fr !important;
+    }
+    .add-form button { width: 100%; justify-content: center; }
+
+    /* 6. Hide redundant card title on 月度盘点 */
+    #view-checkin .checkin-redundant-title { display: none !important; }
+
+    /* 7. Mobile History & Memo: show clean card lists, hide cramped tables */
+    .desktop-hist-table, .desktop-memo-table { display: none !important; }
+    .mobile-hist-list, .mobile-memo-list {
+      display: block !important;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    /* 8. Invest page: 3-tab mobile switch so nothing stacks or overflows */
+    .invest-mobile-tabs {
+      display: flex !important;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .invest-mobile-tabs button {
+      flex: 1; border: none; background: transparent;
+      padding: 7px 4px; border-radius: 7px;
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+      justify-content: center;
+    }
+    .invest-mobile-tabs button.active {
+      background: var(--primary); color: var(--theme-fg);
+    }
+    #view-invest[data-mtab="dca"] #invCardSim,
+    #view-invest[data-mtab="dca"] #invCardGuide { display: none !important; }
+    #view-invest[data-mtab="sim"] #invCardDca,
+    #view-invest[data-mtab="sim"] #invCardGuide { display: none !important; }
+    #view-invest[data-mtab="guide"] #invCardDca,
+    #view-invest[data-mtab="guide"] #invCardSim { display: none !important; }
+
+    /* 9. Compact "更多" page to fit cleanly in 1 screen */
+    .more-hero { padding: 12px 14px; margin-bottom: 10px; }
+    .more-hero-logo { width: 42px; height: 42px; }
+    .ios-group { margin-bottom: 10px; }
+    .ios-row { padding: 11px 13px; font-size: 13px; }
+    .ios-group-label { padding: 2px 4px 4px; font-size: 11px; }
+    .more-footer-ver { padding: 4px 0 6px; }
+  }
+
 </style>
 </head>
 <body>
+<div class="ios-status-mask" aria-hidden="true"></div>
 <div class="app-shell">
   <!-- ==================== SIDEBAR ==================== -->
   <aside class="sidebar">
@@ -961,6 +1172,7 @@
         <div class="topbar-actions">
           <button class="btn-accent" onclick="openActionModal('flow')" title="快捷键 Alt+N">+ 记一笔</button>
           <button onclick="openCloudModal()" id="cloudSyncBtn" title="GitHub 私有云同步">云同步</button>
+          <button class="mobile-plus-btn" onclick="openPlusSheet()" aria-label="快捷操作">+</button>
           <button onclick="undoLastAction()" id="undoBtn" title="撤销上一步记账操作（跨刷新保留）">撤销上一步</button>
           <button onclick="togglePrivacy()" id="privacyBtn" title="快捷键 Alt+P">隐私打码</button>
           <button onclick="toggleTheme()" id="themeBtn">浅色模式</button>
@@ -1075,7 +1287,8 @@
             </div>
             <strong class="text-amber sensitive" id="memoTotalVal"></strong>
           </div>
-          <div class="table-wrap">
+          <div class="mobile-memo-list" id="mobileMemoList" style="margin-bottom:10px;"></div>
+          <div class="table-wrap desktop-memo-table">
             <table>
               <thead><tr><th>物品 / 应收项</th><th>备注说明</th><th class="num">估值 (¥)</th><th class="num">操作</th></tr></thead>
               <tbody id="memoTableBody"></tbody>
@@ -1095,7 +1308,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">月度盘点<i class="info-tip" data-tip="同步期末余额并倒推估算生活支出。输入框留空自动沿用参考余额，明确填 0 才归零；补录历史月份只修改历史快照并重算相邻期，绝不覆盖今日实时余额">i</i><span id="batchDraftBadge" class="badge" style="margin-left:8px;display:none;"></span></div>
+              <div class="card-title checkin-redundant-title">月度盘点<i class="info-tip" data-tip="同步期末余额并倒推估算生活支出。输入框留空自动沿用参考余额，明确填 0 才归零；补录历史月份只修改历史快照并重算相邻期，绝不覆盖今日实时余额">i</i><span id="batchDraftBadge" class="badge" style="margin-left:8px;display:none;"></span></div>
             </div>
             <div class="controls-bar">
               <label class="toggle-label">
@@ -1163,9 +1376,12 @@
             <div>
               <div class="card-title" id="histChartTitle">净资产历史走势<i class="info-tip" data-tip="横轴按真实年月跨度绘制，鼠标悬停节点可查看当期资产与消费明细">i</i></div>
             </div>
-            <div class="mini-seg">
-              <button id="histTabNet" class="active" onclick="setHistChartMode('net')">净资产走势</button>
-              <button id="histTabFlow" onclick="setHistChartMode('flow')">支出与储蓄率</button>
+            <div class="controls-bar">
+              <div class="mini-seg">
+                <button id="histTabNet" class="active" onclick="setHistChartMode('net')">净资产走势</button>
+                <button id="histTabFlow" onclick="setHistChartMode('flow')">支出与储蓄率</button>
+              </div>
+              <button class="fs-btn" onclick="openFullscreenViewer('svg', 'histSvg', '净资产历史走势')">⤢ 全屏</button>
             </div>
           </div>
           <div class="chart-legend" id="histChartLegend"></div>
@@ -1176,8 +1392,9 @@
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">月度盘点记录</div></div>
-          <div class="table-wrap">
+          <div class="card-header"><div class="card-title">月度盘点记录</div><button class="fs-btn" onclick="openFullscreenViewer('table', 'histTableWrap', '月度盘点完整记录')">⤢ 全屏看表</button></div>
+          <div class="mobile-hist-list" id="mobileHistList"></div>
+          <div class="table-wrap desktop-hist-table" id="histTableWrap">
             <table>
               <thead>
                 <tr>
@@ -1200,7 +1417,7 @@
       </section>
 
       <!-- ==================== VIEW 3: 理财定投与指数速查 ==================== -->
-      <section id="view-invest" class="panel">
+      <section id="view-invest" class="panel" data-mtab="dca">
         <div class="kpi-grid cols-3">
           <div class="kpi-card">
             <div class="kpi-label">当前已配置投资市值</div>
@@ -1219,12 +1436,18 @@
           </div>
         </div>
 
+        <div class="invest-mobile-tabs">
+          <button id="invMTabDca" class="active" onclick="setInvestMobileTab('dca')">定投清单</button>
+          <button id="invMTabSim" onclick="setInvestMobileTab('sim')">复利试算</button>
+          <button id="invMTabGuide" onclick="setInvestMobileTab('guide')">渠道速查</button>
+        </div>
         <div class="two-col">
-          <div class="card">
+          <div class="card" id="invCardSim">
             <div class="card-header">
               <div>
                 <div class="card-title">定投复利试算</div>
               </div>
+              <button class="fs-btn" onclick="openFullscreenViewer('svg', 'dcaSvg', '定投复利试算曲线')">⤢ 全屏</button>
             </div>
             <div class="slider-group">
               <div class="slider-head"><span>每月定投金额</span><span class="slider-val sensitive" id="dcaValAmt"></span></div>
@@ -1249,7 +1472,7 @@
           </div>
 
           <div>
-            <div class="card">
+            <div class="card" id="invCardDca">
               <div class="card-header">
                 <div>
                   <div class="card-title">定投计划清单</div>
@@ -1278,13 +1501,14 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="invCardGuide">
               <div class="card-header">
                 <div>
                   <div class="card-title">主流指数渠道门槛速查</div>
                 </div>
+                <button class="fs-btn" onclick="openFullscreenViewer('table', 'invGuideTableWrap', '主流指数渠道门槛速查')">⤢ 全屏看表</button>
               </div>
-              <div class="table-wrap">
+              <div class="table-wrap" id="invGuideTableWrap">
                 <table>
                   <thead>
                     <tr><th>目标指数</th><th>渠道</th><th>最低起步门槛</th><th>核心注意项</th></tr>
@@ -1540,7 +1764,8 @@
               </div>
               <div class="controls-bar">
                 <button style="font-size:12px;" onclick="openSettingsTab('goals')">自定义里程碑</button>
-                <button onclick="openMonthlyTableModal()">查看逐月数值表</button>
+                <button class="fs-btn" onclick="openFullscreenViewer('svg', 'lineSvg', '净资产预测走势')">⤢ 全屏</button>
+                <button onclick="openMonthlyTableModal()">逐月数值表</button>
               </div>
             </div>
 
@@ -1563,7 +1788,7 @@
       </section>
 
       
-      <!-- ==================== VIEW 7: 更多（移动端个人主页） ==================== -->
+      <!-- ==================== VIEW 7: 更多（移动端一屏个人主页） ==================== -->
       <section id="view-more" class="panel">
         <div class="more-hero">
           <div class="more-hero-logo">
@@ -1575,86 +1800,54 @@
           </div>
         </div>
 
-        <div class="ios-group-label">常用工具与记录</div>
-        <div class="ios-group">
-          <button class="ios-row" onclick="openActionModal('flow')">
-            <span class="ios-row-left">
-              <span class="ios-row-ico" style="background:var(--accent-soft);color:var(--accent);">+</span>
-              <span>记一笔 / 转账 / 更新市值</span>
-            </span>
-            <span class="ios-row-right"><span>收支与互转</span><span class="ios-chev">›</span></span>
+        <div class="more-quick-grid">
+          <button class="more-quick-tile" onclick="togglePrivacy(); renderMoreView();">
+            <span class="more-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span>隐私打码</span>
+            <span class="more-quick-sub" id="morePrivacyVal">已关闭</span>
           </button>
+          <button class="more-quick-tile" onclick="toggleTheme(); renderMoreView();">
+            <span class="more-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <span>深浅模式</span>
+            <span class="more-quick-sub" id="moreThemeVal">深色</span>
+          </button>
+          <button class="more-quick-tile" onclick="openCloudModal()">
+            <span class="more-quick-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+            <span>云同步</span>
+            <span class="more-quick-sub" id="moreCloudStatus">未配置</span>
+          </button>
+          <button class="more-quick-tile" onclick="openActionModal('flow')">
+            <span class="more-quick-ico" style="background:var(--accent-soft);color:var(--accent);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            <span>记一笔</span>
+            <span class="more-quick-sub">收支/互转</span>
+          </button>
+        </div>
+
+        <div class="ios-group">
           <button class="ios-row" onclick="openFromMore('salary')">
             <span class="ios-row-left">
-              <span class="ios-row-ico">¥</span>
+              <span class="ios-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg></span>
               <span>算薪工具</span>
             </span>
             <span class="ios-row-right"><span>税前税后与用工成本</span><span class="ios-chev">›</span></span>
           </button>
           <button class="ios-row" onclick="openTxModal()">
             <span class="ios-row-left">
-              <span class="ios-row-ico">≡</span>
+              <span class="ios-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
               <span>全部资金流水</span>
             </span>
             <span class="ios-row-right"><span id="moreTxCount">0 笔</span><span class="ios-chev">›</span></span>
           </button>
-        </div>
-
-        <div class="ios-group-label">同步与快捷偏好</div>
-        <div class="ios-group">
-          <button class="ios-row" onclick="openCloudModal()">
+          <button class="ios-row" onclick="openBackupSheet()">
             <span class="ios-row-left">
-              <span class="ios-row-ico">☁</span>
-              <span>GitHub 云同步</span>
+              <span class="ios-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+              <span>备份与导出</span>
             </span>
-            <span class="ios-row-right"><span id="moreCloudStatus">未配置</span><span class="ios-chev">›</span></span>
+            <span class="ios-row-right"><span>Excel / JSON</span><span class="ios-chev">›</span></span>
           </button>
-          <button class="ios-row" onclick="togglePrivacy(); renderMoreView();">
-            <span class="ios-row-left">
-              <span class="ios-row-ico">◉</span>
-              <span>隐私打码</span>
-            </span>
-            <span class="ios-row-right"><span id="morePrivacyVal">已关闭</span><span class="ios-chev">›</span></span>
-          </button>
-          <button class="ios-row" onclick="toggleTheme(); renderMoreView();">
-            <span class="ios-row-left">
-              <span class="ios-row-ico">◐</span>
-              <span>界面深浅模式</span>
-            </span>
-            <span class="ios-row-right"><span id="moreThemeVal">深色</span><span class="ios-chev">›</span></span>
-          </button>
-        </div>
-
-        <div class="ios-group-label">备份与导出</div>
-        <div class="ios-group">
-          <button class="ios-row" onclick="exportStyledExcel()">
-            <span class="ios-row-left">
-              <span class="ios-row-ico">▤</span>
-              <span>导出 Excel (.xlsx)</span>
-            </span>
-            <span class="ios-row-right"><span class="ios-chev">›</span></span>
-          </button>
-          <button class="ios-row" onclick="exportJSON()">
-            <span class="ios-row-left">
-              <span class="ios-row-ico">↓</span>
-              <span>导出 JSON 备份</span>
-            </span>
-            <span class="ios-row-right"><span class="ios-chev">›</span></span>
-          </button>
-          <button class="ios-row" onclick="document.getElementById('importFile').click()">
-            <span class="ios-row-left">
-              <span class="ios-row-ico">↑</span>
-              <span>导入 JSON 恢复</span>
-            </span>
-            <span class="ios-row-right"><span class="ios-chev">›</span></span>
-          </button>
-        </div>
-
-        <div class="ios-group-label">系统配置</div>
-        <div class="ios-group">
           <button class="ios-row" onclick="openFromMore('settings')">
             <span class="ios-row-left">
-              <span class="ios-row-ico">⚙</span>
+              <span class="ios-row-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
               <span>系统设置</span>
             </span>
             <span class="ios-row-right"><span id="moreSchemeName">极客蓝</span><span class="ios-chev">›</span></span>
@@ -2488,6 +2681,66 @@
   </div>
 </div>
 
+
+<!-- ==================== MOBILE '+' QUICK SHEET ==================== -->
+<div class="modal-backdrop" id="plusSheetModal" onclick="if(event.target===this) closePlusSheet()">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <h3>快捷操作</h3>
+      <button class="del-btn" style="font-size:15px;" onclick="closePlusSheet()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="plus-sheet-grid">
+        <button class="plus-sheet-item" onclick="closePlusSheet(); openActionModal('flow');">
+          <span class="plus-sheet-ico" style="background:var(--accent-soft);color:var(--accent);">+</span>
+          <span>记一笔</span>
+        </button>
+        <button class="plus-sheet-item" onclick="closePlusSheet(); openCloudModal();">
+          <span class="plus-sheet-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+          <span>云同步</span>
+        </button>
+        <button class="plus-sheet-item" onclick="togglePrivacy(); renderMoreView(); closePlusSheet();">
+          <span class="plus-sheet-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span id="plusPrivacyLabel">隐私打码</span>
+        </button>
+        <button class="plus-sheet-item" onclick="toggleTheme(); renderMoreView(); closePlusSheet();">
+          <span class="plus-sheet-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span id="plusThemeLabel">深浅模式</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOBILE BACKUP SHEET ==================== -->
+<div class="modal-backdrop" id="backupSheetModal" onclick="if(event.target===this) closeBackupSheet()">
+  <div class="modal-box" style="max-width:420px;">
+    <div class="modal-head">
+      <h3>备份与导出</h3>
+      <button class="del-btn" style="font-size:15px;" onclick="closeBackupSheet()">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn-primary" style="justify-content:center; padding:10px;" onclick="closeBackupSheet(); exportStyledExcel();">导出 Excel (.xlsx)</button>
+      <button style="justify-content:center; padding:10px;" onclick="closeBackupSheet(); exportJSON();">导出 JSON 备份</button>
+      <button style="justify-content:center; padding:10px;" onclick="closeBackupSheet(); document.getElementById('importFile').click();">导入 JSON 恢复</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FULLSCREEN CHART & TABLE VIEWER ==================== -->
+<div class="modal-backdrop" id="fullscreenModal" onclick="if(event.target===this) closeFullscreenViewer()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="fullscreenTitle">全屏视图</h3>
+      <button class="del-btn" style="font-size:16px;" onclick="closeFullscreenViewer()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">支持左右滑动查看完整宽图 / 宽表（横屏握持体验更佳）</div>
+      <div id="fullscreenContent"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== IN-APP CONFIRM MODAL ==================== -->
 <div class="modal-backdrop" id="confirmModal" onclick="if(event.target===this) closeConfirmModal()">
   <div class="modal-box" style="max-width:410px;">
@@ -3078,7 +3331,7 @@ function renderMoreView() {
   if (txEl) txEl.textContent = `${(state.transactions || []).length} 笔`;
   const cfg = loadCloudConfig();
   const cEl = document.getElementById('moreCloudStatus');
-  if (cEl) cEl.textContent = cfg.token ? (cfg.lastSync || '已绑定密钥') : '未配置';
+  if (cEl) cEl.textContent = cfg.token ? '已绑定' : '未配置';
   const pEl = document.getElementById('morePrivacyVal');
   if (pEl) pEl.textContent = document.body.classList.contains('privacy-mode') ? '已开启' : '已关闭';
   const tEl = document.getElementById('moreThemeVal');
@@ -3417,6 +3670,21 @@ function renderMemoTable(memoTotal) {
     `;
     tbody.appendChild(tr);
   });
+  const mList = document.getElementById('mobileMemoList');
+  if (mList) {
+    mList.innerHTML = state.memos.length ? state.memos.map(m => `
+      <div class="m-card-row" onclick="openEditMemoModal(${m.id})">
+        <div class="m-card-main">
+          <div class="m-card-title">${escapeHtml(m.name)}</div>
+          <div class="m-card-sub">${escapeHtml(m.desc || '点击编辑或删除')}</div>
+        </div>
+        <div class="m-card-right">
+          <div class="m-acc-val text-amber sensitive">${fmtMoney(m.amount, 0)}</div>
+          <div class="m-acc-cny">点击编辑</div>
+        </div>
+      </div>
+    `).join('') : '<div style="text-align:center;color:var(--text-muted);padding:14px;font-size:12px;">暂无弹性备忘项</div>';
+  }
 }
 
 function openEditMemoModal(id) {
@@ -3999,7 +4267,6 @@ function renderBatchGrid() {
   updateBatchDraftBadge(month);
   applyBatchChangedFilter();
   updateBatchPreview();
-  if (!skipDraftSave) saveBatchDraftForCurrentMonth();
 }
 
 function onBatchMonthChange() {
@@ -4063,6 +4330,7 @@ function onBatchFieldChange(id, skipDraftSave = false) {
   } else diffEl.textContent = '';
   applyBatchChangedFilter();
   updateBatchPreview();
+  if (!skipDraftSave) saveBatchDraftForCurrentMonth();
 }
 
 function applyBatchChangedFilter() {
@@ -4338,6 +4606,29 @@ function renderHistory() {
     tbody.appendChild(tr);
   });
 
+  const mHist = document.getElementById('mobileHistList');
+  if (mHist) {
+    mHist.innerHTML = [...list].reverse().map((h, revIdx) => {
+      const origIdx = list.length - 1 - revIdx;
+      const diff = origIdx > 0 ? fromCents(toCents(h.coreNet) - toCents(list[origIdx - 1].coreNet)) : null;
+      const diffTxt = diff === null ? '起点' : `${diff >= 0 ? '+' : ''}${fmtMoney(diff, 0)}`;
+      const diffCol = diff === null ? 'var(--text-muted)' : (diff >= 0 ? 'var(--green)' : 'var(--red)');
+      const subParts = [];
+      if (h.income != null) subParts.push(`入账 ${fmtMoney(h.income, 0)}`);
+      if (h.expense != null) subParts.push(`支出 ${fmtMoney(h.expense, 0)}`);
+      if (h.note) subParts.push(h.note);
+      return `<div class="m-card-row" onclick="openEditHistModal('${h.month}')">
+        <div class="m-card-main">
+          <div class="m-card-title">${h.month}${h.estimated ? ' <span class="badge" style="background:var(--surface-2);color:var(--text-muted);font-size:9.5px;">估算</span>' : ''}</div>
+          <div class="m-card-sub sensitive">${escapeHtml(subParts.join(' · ') || '点击查看或修订')}</div>
+        </div>
+        <div class="m-card-right">
+          <div class="m-acc-val sensitive">${fmtMoney(h.coreNet, 0)}</div>
+          <div class="m-acc-cny sensitive" style="color:${diffCol};font-weight:600;">${diffTxt}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
   if (histChartMode === 'flow') drawHistoryFlowChart(list);
   else drawHistoryChart(list);
 }
@@ -5626,7 +5917,7 @@ function setShowDecimals(flag) {
 
 /* ==================== EXPORTS (CLEAN SANITIZED) & TRANSACTIONAL IMPORT ==================== */
 function closeAllModals() {
-  ['actionModal','monthlyModal','txModal','editAccModal','editMemoModal','editHistModal','categoryModal','currencyModal','schemeModal','canvasModal','confirmModal','cloudModal','mobileAccModal']
+  ['actionModal','monthlyModal','txModal','editAccModal','editMemoModal','editHistModal','categoryModal','currencyModal','schemeModal','canvasModal','confirmModal','cloudModal','mobileAccModal','plusSheetModal','backupSheetModal','fullscreenModal']
     .forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('open'); });
 }
 
@@ -6327,6 +6618,45 @@ function confirmCloudPullReplace() {
   cancelCloudPullPreview();
   showToast('已用云端账本替换本机数据（已留替换前备份）');
   closeCloudModal();
+}
+
+
+/* ==================== MOBILE ROUND 2 HELPERS ==================== */
+function openPlusSheet() {
+  const pLbl = document.getElementById('plusPrivacyLabel');
+  if (pLbl) pLbl.textContent = document.body.classList.contains('privacy-mode') ? '取消打码' : '隐私打码';
+  const tLbl = document.getElementById('plusThemeLabel');
+  if (tLbl) tLbl.textContent = state.theme === 'dark' ? '切浅色模式' : '切深色模式';
+  document.getElementById('plusSheetModal').classList.add('open');
+}
+function closePlusSheet() { document.getElementById('plusSheetModal').classList.remove('open'); }
+function openBackupSheet() { document.getElementById('backupSheetModal').classList.add('open'); }
+function closeBackupSheet() { document.getElementById('backupSheetModal').classList.remove('open'); }
+
+function setInvestMobileTab(tab) {
+  const sec = document.getElementById('view-invest');
+  if (sec) sec.setAttribute('data-mtab', tab);
+  ['dca', 'sim', 'guide'].forEach(k => {
+    const btn = document.getElementById('invMTab' + k[0].toUpperCase() + k.slice(1));
+    if (btn) btn.classList.toggle('active', k === tab);
+  });
+}
+
+function openFullscreenViewer(kind, sourceId, title) {
+  const src = document.getElementById(sourceId);
+  const box = document.getElementById('fullscreenContent');
+  if (!src || !box) return;
+  document.getElementById('fullscreenTitle').textContent = title || '全屏视图';
+  box.innerHTML = '';
+  const clone = src.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.display = 'block';
+  box.appendChild(clone);
+  document.getElementById('fullscreenModal').classList.add('open');
+}
+function closeFullscreenViewer() {
+  document.getElementById('fullscreenModal').classList.remove('open');
+  document.getElementById('fullscreenContent').innerHTML = '';
 }
 
 // Boot sequence
