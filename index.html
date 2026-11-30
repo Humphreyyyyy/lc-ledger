@@ -7491,10 +7491,26 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function updateNavMoreBadge() {
+  const sbBadge = document.getElementById('navMoreBadge');
+  if (!sbBadge || typeof normalizeSub !== 'function' || typeof daysUntilDate !== 'function') return;
+  let urgentCnt = 0;
+  (state.subscriptions || []).forEach(raw => {
+    const s = normalizeSub(raw);
+    if (!s.active || !s.endDate || s.remindDays <= 0) return;
+    const d = daysUntilDate(s.endDate);
+    if (s.payMode === 'fixed' && d !== null && d < 0) return;
+    if (d !== null && d <= s.remindDays) urgentCnt++;
+  });
+  sbBadge.style.display = urgentCnt ? 'inline-block' : 'none';
+  sbBadge.textContent = `${urgentCnt}临期`;
+}
+
 function renderAll() {
   Object.keys(_dirtyViews).forEach(k => _dirtyViews[k] = true);
   const navHist = document.getElementById('navHistCount');
   if (navHist) navHist.textContent = `${state.history.length}期`;
+  updateNavMoreBadge();
   renderViewByName(_currentViewName || 'overview');
 }
 
@@ -8060,6 +8076,8 @@ function switchMoreTab(tab) {
 
 function switchVaultSubTab(sub) {
   _vaultActiveSubTab = sub;
+  const sInp = document.getElementById('vaultSearchInput');
+  if (sInp) sInp.value = '';
   document.getElementById('vTabCards').classList.toggle('active', sub === 'cards');
   document.getElementById('vTabAccs').classList.toggle('active', sub === 'accounts');
   document.getElementById('vTabSnips').classList.toggle('active', sub === 'snippets');
@@ -8244,9 +8262,15 @@ function advanceSubBillDate(id) {
   if (s.cycle === 'yearly') dt.setFullYear(dt.getFullYear() + 1);
   else if (s.cycle === 'quarterly') dt.setMonth(dt.getMonth() + 3);
   else dt.setMonth(dt.getMonth() + 1);
-  raw.nextBillDate = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  const nextStr = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  raw.nextBillDate = nextStr;
   raw.payMode = s.payMode;
-  saveState(`已顺延「${raw.name}」下次扣款日至 ${raw.nextBillDate}`);
+  if (s.endDate && nextStr > s.endDate) {
+    saveState();
+    showToast(`已顺延至 ${nextStr}，注意已超过计划截止日（${s.endDate}），请确认是否取消或延长截止日`, true);
+  } else {
+    saveState(`已顺延「${raw.name}」下次扣款日至 ${nextStr}`);
+  }
   renderSubscriptions();
 }
 
@@ -8259,12 +8283,14 @@ function renderSubscriptions() {
   subs.forEach(s => {
     if (s.payMethod) channels.add(s.payMethod);
     if (!s.active) return;
+    const endD = s.endDate ? daysUntilDate(s.endDate) : null;
+    const isExpiredFixed = (s.payMode === 'fixed' && endD !== null && endD < 0);
+    if (isExpiredFixed) return;
     activeCnt++;
     if (s.payMode === 'auto') autoCnt++;
     monthlyCny += subMonthlyCny(s);
-    if (s.endDate && s.remindDays > 0) {
-      const d = daysUntilDate(s.endDate);
-      if (d !== null && d <= s.remindDays) urgentList.push({ s, d });
+    if (endD !== null && s.remindDays > 0 && endD <= s.remindDays) {
+      urgentList.push({ s, d: endD });
     }
   });
 
@@ -8336,7 +8362,8 @@ function renderSubscriptions() {
 
   grid.innerHTML = sorted.map(s => {
     const endD = s.endDate ? daysUntilDate(s.endDate) : null;
-    const isUrgent = s.active && endD !== null && s.remindDays > 0 && endD <= s.remindDays;
+    const isExpiredFixed = (s.payMode === 'fixed' && endD !== null && endD < 0);
+    const isUrgent = s.active && !isExpiredFixed && endD !== null && s.remindDays > 0 && endD <= s.remindDays;
     const mCny = subMonthlyCny(s);
     const cMeta = state.currencies.find(x => x.code === s.curr);
     const sym = cMeta ? cMeta.symbol : s.curr + ' ';
@@ -8363,12 +8390,12 @@ function renderSubscriptions() {
       dateRows.push(`<div style="font-size:11.5px;color:var(--text-muted);">服务截止：长期有效（未设停订日）</div>`);
     }
 
-    return `<div class="sub-card ${isUrgent ? 'urgent' : ''} ${!s.active ? 'inactive' : ''}">
+    return `<div class="sub-card ${isUrgent ? 'urgent' : ''} ${(!s.active || isExpiredFixed) ? 'inactive' : ''}">
       <div class="sub-card-top">
         <div class="sub-name">
           <span>${escapeHtml(s.name)}</span>
           ${modeBadge}
-          ${!s.active ? `<span class="badge" style="background:var(--surface);color:var(--text-muted);">已停用</span>` : ''}
+          ${!s.active ? `<span class="badge" style="background:var(--surface);color:var(--text-muted);">已取消</span>` : (isExpiredFixed ? `<span class="badge" style="background:var(--surface);color:var(--text-muted);">已过期</span>` : '')}
         </div>
         <div class="sub-price">
           <div class="sub-price-main sensitive">${sym}${s.amount}<span style="font-size:11px;font-weight:500;">${s.payMode==='auto' ? '/' + (cycleMap[s.cycle] || '月') : ' 总计'}</span></div>
@@ -8383,7 +8410,7 @@ function renderSubscriptions() {
         ${s.note ? `<span style="color:${isUrgent?'var(--red)':'var(--text-muted)'};">${escapeHtml(s.note)}</span>` : ''}
       </div>
       <div class="sub-foot">
-        <button class="act-link" onclick="toggleSubActive(${s.id})">${s.active ? '标记已取消' : '重新启用'}</button>
+        <button class="act-link" onclick="toggleSubActive(${s.id})">${s.active ? '取消订阅' : '恢复订阅'}</button>
         <div>
           <button class="act-link" onclick="openSubModal(${s.id})">编辑</button>
           <button class="del-btn" onclick="deleteSub(${s.id})">删除</button>
@@ -8468,7 +8495,7 @@ function saveSubModal() {
 function toggleSubActive(id) {
   const s = (state.subscriptions || []).find(x => x.id === id); if (!s) return;
   s.active = !s.active;
-  saveState(s.active ? '已重新启用该订阅' : '已标记为取消'); renderSubscriptions();
+  saveState(s.active ? '已恢复该订阅' : '已取消该订阅'); renderSubscriptions();
 }
 function deleteSub(id) {
   openConfirmModal('删除订阅', '确定删除该条订阅记录吗？', () => {
