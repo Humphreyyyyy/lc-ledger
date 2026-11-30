@@ -1309,6 +1309,298 @@
     }
   }
 
+
+  /* ==================== ROUND 4: P0 FIXES, SAVE FLASH, TOP MONTH BAR, FS INTERACTION ==================== */
+  @keyframes rowSaveFlash {
+    0%   { background-color: rgba(var(--pos-rgb), 0.28); }
+    100% { background-color: transparent; }
+  }
+  .row-flash {
+    animation: rowSaveFlash 0.7s ease-out;
+  }
+
+  /* Dedicated Top Month Picker Bar in 月度盘点 (Always visible on mobile & desktop) */
+  .checkin-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .checkin-month-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .checkin-month-wrap label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .checkin-month-wrap input[type="month"] {
+    width: 152px;
+  }
+
+  /* 5-column checkin-bar on desktop now that month moved to top */
+  .checkin-bar {
+    grid-template-columns: 145px 145px 145px 1fr auto;
+  }
+
+  /* Inline validation error inside mobile account modal */
+  .inline-err-msg {
+    display: none;
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .inline-err-msg.show { display: block; }
+
+  /* Fullscreen Interactive Summary Bar */
+  .fs-summary-bar {
+    display: none;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .fs-summary-bar.show { display: block; }
+
+  /* Cloud Push Conflict Warning Box */
+  .cloud-conflict-box {
+    display: none;
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: var(--amber-soft);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .cloud-conflict-box.show { display: block; }
+
+  @media (max-width: 768px) {
+    .checkin-top-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .checkin-month-wrap {
+      justify-content: space-between;
+    }
+    .checkin-month-wrap input[type="month"] {
+      flex: 1;
+      max-width: 210px !important;
+    }
+  }
+
+
+  /* ==================== ROUND 5: LIQUID GLASS DUAL-CAPSULE MORPHING DOCK (ZA BANK x APPLE MUSIC) ==================== */
+  .mobile-dock {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    /* Replace old fixed bottom sidebar with floating Liquid Glass Dual-Capsule Dock */
+    .sidebar { display: none !important; }
+    .mobile-back-btn { display: none !important; }
+
+    /* Extra bottom breathing room for floating dock */
+    .main {
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(102px + env(safe-area-inset-bottom)) !important;
+    }
+    .toast {
+      bottom: calc(90px + env(safe-area-inset-bottom));
+    }
+
+    .mobile-dock {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: 430px;
+      margin: 0 auto;
+      height: 62px;
+      z-index: 75;
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* Liquid Glass Capsule Base */
+    .dock-capsule {
+      position: relative;
+      height: 62px;
+      border-radius: 999px;
+      overflow: hidden;
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.74);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.13),
+        0 2px 6px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+      transition:
+        flex-grow 0.36s cubic-bezier(0.32, 0.72, 0, 1),
+        flex-basis 0.36s cubic-bezier(0.32, 0.72, 0, 1),
+        background-color 0.22s ease,
+        border-color 0.22s ease;
+    }
+    [data-theme="dark"] .dock-capsule {
+      background: rgba(18, 24, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.52),
+        0 2px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    /* Morphing flex geometry: Main Mode vs More Mode */
+    .mobile-dock[data-mode="main"] .dock-capsule-left  { flex: 1 1 auto; min-width: 0; }
+    .mobile-dock[data-mode="main"] .dock-capsule-right { flex: 0 0 62px; }
+    .mobile-dock[data-mode="more"] .dock-capsule-left  { flex: 0 0 62px; }
+    .mobile-dock[data-mode="more"] .dock-capsule-right { flex: 1 1 auto; min-width: 0; }
+
+    /* Expanded Tabs Layer inside each capsule */
+    .dock-tabs-layer {
+      position: absolute;
+      inset: 4px;
+      display: grid;
+      align-items: stretch;
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      transition: opacity 0.12s ease, transform 0.18s ease;
+    }
+    .dock-capsule-left  .dock-tabs-layer { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dock-capsule-right .dock-tabs-layer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .mobile-dock[data-mode="main"] .dock-capsule-left  .dock-tabs-layer,
+    .mobile-dock[data-mode="more"] .dock-capsule-right .dock-tabs-layer {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      transition: opacity 0.22s ease 0.1s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+    }
+
+    /* Collapsed Orb Layer inside each capsule */
+    .dock-orb-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.82);
+      pointer-events: none;
+      transition: opacity 0.12s ease, transform 0.16s ease;
+    }
+    .dock-orb-layer:hover { color: var(--primary); border-color: transparent; }
+    .dock-orb-layer:active { transform: scale(0.92); }
+    .dock-orb-layer span {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+
+    .mobile-dock[data-mode="main"] .dock-capsule-right .dock-orb-layer,
+    .mobile-dock[data-mode="more"] .dock-capsule-left  .dock-orb-layer {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      transition: opacity 0.22s ease 0.1s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+    }
+
+    /* Apple Music-style Sliding Active Pill */
+    .dock-pill-slider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border-radius: 999px;
+      z-index: 0;
+      background: rgba(var(--theme-rgb), 0.14);
+      border: 1px solid rgba(var(--theme-rgb), 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transform: translateX(calc(var(--dock-idx, 0) * 100%));
+      transition: transform 0.32s cubic-bezier(0.34, 1.26, 0.64, 1);
+      pointer-events: none;
+    }
+    [data-theme="dark"] .dock-pill-slider {
+      background: rgba(var(--theme-rgb), 0.26);
+      border-color: rgba(var(--theme-rgb), 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .dock-capsule-left  .dock-pill-slider { width: 25%; }
+    .dock-capsule-right .dock-pill-slider { width: 33.333333%; }
+
+    /* Individual Dock Tab Buttons */
+    .dock-tab {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5px;
+      padding: 4px 2px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s ease, transform 0.12s ease;
+    }
+    .dock-tab:hover { color: var(--text); border-color: transparent; }
+    .dock-tab:active { transform: scale(0.94); }
+    .dock-tab.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .dock-tab svg, .dock-orb-layer svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .dock-tab span {
+      font-size: 10.5px;
+      line-height: 1.1;
+      font-weight: 600;
+    }
+    .dock-tab.active svg {
+      stroke-width: 2.15;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1366,6 +1658,60 @@
       </button>
     </div>
   </aside>
+
+  <!-- ==================== MOBILE LIQUID GLASS DUAL-CAPSULE MORPHING DOCK ==================== -->
+  <nav class="mobile-dock" id="mobileDock" data-mode="main" aria-label="移动端主导航">
+    <!-- Left Capsule: 4 Primary Tabs (Main Mode) <-> Home Orb (More Mode) -->
+    <div class="dock-capsule dock-capsule-left">
+      <div class="dock-tabs-layer" id="dockMainTabs" style="--dock-idx: 0;">
+        <div class="dock-pill-slider" aria-hidden="true"></div>
+        <button class="dock-tab active" data-dock-view="overview" onclick="switchView('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+          <span>总览</span>
+        </button>
+        <button class="dock-tab" data-dock-view="checkin" onclick="switchView('checkin')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+          <span>盘点</span>
+        </button>
+        <button class="dock-tab" data-dock-view="forecast" onclick="switchView('forecast')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          <span>推演</span>
+        </button>
+        <button class="dock-tab" data-dock-view="invest" onclick="switchView('invest')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+          <span>理财</span>
+        </button>
+      </div>
+      <button class="dock-orb-layer" onclick="switchView('overview')" aria-label="返回资产总览">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+        <span>总览</span>
+      </button>
+    </div>
+
+    <!-- Right Capsule: More Orb (Main Mode) <-> 3 Secondary Tabs (More Mode) -->
+    <div class="dock-capsule dock-capsule-right">
+      <button class="dock-orb-layer" onclick="switchView('more')" aria-label="展开更多工具与设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
+        <span>更多</span>
+      </button>
+      <div class="dock-tabs-layer" id="dockMoreTabs" style="--dock-idx: 1;">
+        <div class="dock-pill-slider" aria-hidden="true"></div>
+        <button class="dock-tab" data-dock-view="salary" onclick="switchView('salary')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg>
+          <span>算薪</span>
+        </button>
+        <button class="dock-tab active" data-dock-view="more" onclick="switchView('more')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>我的</span>
+        </button>
+        <button class="dock-tab" data-dock-view="settings" onclick="switchView('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>设置</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
 
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="main">
@@ -1438,7 +1784,7 @@
           </div>
           <div class="kpi-card" id="kpiRunwayCard">
             <div class="kpi-label">
-              <span>现金安全垫<i class="info-tip" data-tip="安全垫活钱扣除明确负债后，按预测页月均开销估算可支撑的月数">i</i></span>
+              <span>现金安全垫<i class="info-tip" data-tip="安全垫活钱扣除明确负债后，按「系统设置 → 财务目标」中的独立月开销基准估算可支撑的月数，不受预测页试算影响">i</i></span>
               <span id="kpiRunwayBadge" class="badge" style="display:none;"></span>
             </div>
             <div class="kpi-value text-green sensitive" id="kpiRunway"></div>
@@ -1551,9 +1897,11 @@
       <!-- ==================== VIEW 2: 月度对账 ==================== -->
       <section id="view-checkin" class="panel">
         <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title checkin-redundant-title">月度盘点<i class="info-tip" data-tip="同步期末余额并倒推估算生活支出。输入框留空自动沿用参考余额，明确填 0 才归零；补录历史月份只修改历史快照并重算相邻期，绝不覆盖今日实时余额">i</i><span id="batchDraftBadge" class="badge" style="margin-left:8px;display:none;"></span></div>
+          <div class="checkin-top-bar">
+            <div class="checkin-month-wrap">
+              <label for="batchMonth">盘点月份</label>
+              <input type="month" id="batchMonth" class="field-input" onchange="onBatchMonthChange()">
+              <span id="batchDraftBadge" class="badge" style="display:none;"></span>
             </div>
             <div class="controls-bar">
               <label class="toggle-label">
@@ -1573,24 +1921,20 @@
           <div style="font-size:11.5px; color:var(--text-muted); margin: 4px 0 7px 2px;">以下收支项仅用于倒推本期真实花销与生成月度快照，<strong>不会改动上方各卡余额</strong>；点击右侧绿色按钮后统一保存生效。</div>
           <div class="checkin-bar">
             <div class="form-field">
-              <label>盘点月份</label>
-              <input type="month" id="batchMonth" class="field-input" onchange="onBatchMonthChange()">
-            </div>
-            <div class="form-field">
               <label>本期总入账<i class="info-tip" data-tip="当期实际到账的工资、补贴、提成等全部收入合计">i</i></label>
               <input type="number" id="batchIncome" class="field-input" value="0" step="100" oninput="updateBatchPreview(); saveBatchDraftForCurrentMonth();">
             </div>
             <div class="form-field">
               <label>含待收奖金<i class="info-tip" data-tip="本期入账中属于预测页「待收奖金/提成」的金额，提交后将自动冲减待收余额，防止重复计算">i</i></label>
-              <input type="number" id="batchBonusIn" class="field-input" value="0" step="500" oninput="updateBatchPreview(); saveBatchDraftForCurrentMonth();">
+              <input type="number" id="batchBonusIn" class="field-input" value="0" step="500" oninput="this.dataset.touched='1'; updateBatchPreview(); saveBatchDraftForCurrentMonth();">
             </div>
             <div class="form-field">
               <label>本期投资盈亏<i class="info-tip" data-tip="亏损填负数，盈利填正数；自动汇总期间内的市值校准盈亏">i</i></label>
-              <input type="number" id="batchInvPnl" class="field-input" value="0" step="50" oninput="updateBatchPreview(); saveBatchDraftForCurrentMonth();">
+              <input type="number" id="batchInvPnl" class="field-input" value="0" step="50" oninput="this.dataset.touched='1'; updateBatchPreview(); saveBatchDraftForCurrentMonth();">
             </div>
             <div class="form-field">
               <label>本期备注</label>
-              <input type="text" id="batchNote" class="field-input" placeholder="如：发提成 / 退押金 / 换工作" oninput="saveBatchDraftForCurrentMonth()">
+              <input type="text" id="batchNote" class="field-input" placeholder="如：发提成 / 退押金 / 换工作" oninput="this.dataset.touched='1'; saveBatchDraftForCurrentMonth()">
             </div>
             <button class="btn-green" id="batchSubmitBtn" style="height:34px; padding:0 16px;" onclick="submitBatchCheckin()">确认同步并存档</button>
           </div>
@@ -1700,15 +2044,15 @@
                 <span>自动同步右侧定投清单总额</span>
                 <input type="checkbox" id="dcaSyncToggle" checked onchange="onDcaInput()">
               </label>
-              <input type="range" id="dcaSlAmt" min="200" max="5000" step="100" value="1000" oninput="onDcaInput()">
+              <input type="range" id="dcaSlAmt" min="200" max="5000" step="100" value="1000" oninput="onDcaInput(false)" onchange="onDcaInput(true)">
             </div>
             <div class="slider-group">
               <div class="slider-head"><span>定投年限</span><span class="slider-val" id="dcaValYears"></span></div>
-              <input type="range" id="dcaSlYears" min="1" max="15" step="1" value="5" oninput="onDcaInput()">
+              <input type="range" id="dcaSlYears" min="1" max="15" step="1" value="5" oninput="onDcaInput(false)" onchange="onDcaInput(true)">
             </div>
             <div class="slider-group">
               <div class="slider-head"><span>预期年化收益率</span><span class="slider-val" id="dcaValRate"></span></div>
-              <input type="range" id="dcaSlRate" min="3" max="14" step="0.5" value="8" oninput="onDcaInput()">
+              <input type="range" id="dcaSlRate" min="3" max="14" step="0.5" value="8" oninput="onDcaInput(false)" onchange="onDcaInput(true)">
             </div>
             <div class="chart-container" style="margin-top:8px;">
               <svg id="dcaSvg" class="chart-svg-dca" viewBox="0 0 380 185"></svg>
@@ -1935,14 +2279,14 @@
               <div class="slider-head"><span>起点核心净资产</span><span class="slider-val sensitive" id="valInitial"></span></div>
               <label class="toggle-label" style="width:100%; justify-content:space-between; margin-bottom:5px;">
                 <span>自动衔接最新实账净资产</span>
-                <input type="checkbox" id="syncInitialToggle" checked onchange="onForecastInput()">
+                <input type="checkbox" id="syncInitialToggle" checked onchange="onForecastInput(); commitForecastChange();">
               </label>
-              <input type="range" id="slInitial" min="0" max="200000" step="500" value="0" oninput="onForecastInput()">
+              <input type="range" id="slInitial" min="0" max="200000" step="500" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
             </div>
 
             <div class="slider-group">
               <div class="slider-head"><span>当前月均入账</span><span class="slider-val sensitive" id="valBaseNow"></span></div>
-              <input type="range" id="slBaseNow" min="3000" max="15000" step="100" value="0" oninput="onForecastInput()">
+              <input type="range" id="slBaseNow" min="3000" max="15000" step="100" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
             </div>
 
             <div class="slider-group">
@@ -1950,26 +2294,26 @@
                 <span>新阶段月均入账</span>
                 <span style="display:inline-flex;align-items:center;gap:4px;">
                   <span style="font-size:11px;color:var(--text-muted);">¥</span>
-                  <input type="number" id="inpTargetInc" class="inline-input text-green sensitive" style="width:80px;font-weight:700;" min="0" step="100" value="8500" oninput="onTargetIncDirectInput(this.value)">
+                  <input type="number" id="inpTargetInc" class="inline-input text-green sensitive" style="width:80px;font-weight:700;" min="0" step="100" value="8500" oninput="onTargetIncDirectInput(this.value)" onchange="commitForecastChange()">
                 </span>
               </div>
-              <input type="range" id="slTargetInc" min="4000" max="25000" step="100" value="8500" oninput="onTargetIncSliderInput(this.value)">
+              <input type="range" id="slTargetInc" min="4000" max="25000" step="100" value="8500" oninput="onTargetIncSliderInput(this.value)" onchange="commitForecastChange()">
             </div>
 
             <div class="slider-group">
               <div class="slider-head"><span>过渡开始月</span><span class="slider-val" id="valSwitchMonth"></span></div>
-              <input type="range" id="slSwitchMonth" min="1" max="12" step="1" value="5" oninput="onForecastInput()">
+              <input type="range" id="slSwitchMonth" min="1" max="12" step="1" value="5" oninput="onForecastInput()" onchange="commitForecastChange()">
               <div id="switchMonthHint" style="font-size:11px;color:var(--text-muted);margin-top:2px;"></div>
             </div>
 
             <div class="slider-group">
               <div class="slider-head"><span>月均日常开销</span><span class="slider-val sensitive" id="valExpense"></span></div>
-              <input type="range" id="slExpense" min="2000" max="8000" step="100" value="3900" oninput="onForecastInput()">
+              <input type="range" id="slExpense" min="2000" max="8000" step="100" value="3900" oninput="onForecastInput()" onchange="commitForecastChange()">
             </div>
 
             <div class="slider-group">
               <div class="slider-head"><span>预计奖金/提成总额</span><span class="slider-val sensitive" id="valBonus"></span></div>
-              <input type="range" id="slBonus" min="0" max="50000" step="1000" value="15000" oninput="onForecastInput()">
+              <input type="range" id="slBonus" min="0" max="50000" step="1000" value="15000" oninput="onForecastInput()" onchange="commitForecastChange()">
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-top:6px; padding:6px 8px; background:var(--surface-2); border:1px solid var(--border); border-radius:7px; font-size:11.5px;">
                 <span style="color:var(--text-muted);">第 <input type="number" id="inpBonusMonth" class="inline-input" style="width:44px; margin:0 2px;" min="1" max="36" step="1" value="4" onchange="onBonusMonthManual(this.value)"> 月到账</span>
                 <span style="color:var(--text-muted);">已收 <input type="number" id="inpBonusReceived" class="inline-input sensitive" style="width:66px; margin:0 2px;" min="0" step="500" value="0" onchange="onBonusReceivedManual(this.value)"></span>
@@ -1979,7 +2323,7 @@
 
             <div class="slider-group">
               <div class="slider-head"><span>计划大额消费</span><span class="slider-val text-red sensitive" id="valBigSpend"></span></div>
-              <input type="range" id="slBigSpend" min="0" max="30000" step="1000" value="0" oninput="onForecastInput()">
+              <input type="range" id="slBigSpend" min="0" max="30000" step="1000" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-top:5px; font-size:11.5px; color:var(--text-muted);">
                 <span>发生节点：第 <input type="number" id="inpBigSpendMonth" class="inline-input" style="width:44px; margin:0 2px;" min="1" max="36" step="1" value="8" onchange="onBigSpendMonthManual(this.value)"> 月</span>
                 <span id="bigSpendOutHint"></span>
@@ -1988,7 +2332,7 @@
 
             <div class="slider-group">
               <div class="slider-head"><span>过渡空窗月数<i class="info-tip" data-tip="过渡期间无工资入账但照常支出，下方可填写期间仍可领取的补贴或副业收入">i</i></span><span class="slider-val text-red" id="valGap"></span></div>
-              <input type="range" id="slGap" min="0" max="4" step="1" value="0" oninput="onForecastInput()">
+              <input type="range" id="slGap" min="0" max="4" step="1" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-top:5px; font-size:11.5px; color:var(--text-muted);">
                 <span>空窗期月补贴/副业收入 (¥)：</span>
                 <input type="number" id="inpGapSubsidy" class="inline-input sensitive" style="width:76px;" min="0" step="50" value="0" onchange="onGapSubsidyManual(this.value)">
@@ -1997,7 +2341,7 @@
 
             <div class="slider-group" style="margin-bottom:0;">
               <div class="slider-head"><span>预测周期</span><span class="slider-val" id="valMonths"></span></div>
-              <input type="range" id="slMonths" min="6" max="36" step="1" value="12" oninput="onForecastInput()">
+              <input type="range" id="slMonths" min="6" max="36" step="1" value="12" oninput="onForecastInput()" onchange="commitForecastChange()">
             </div>
           </div>
 
@@ -2314,7 +2658,11 @@
                 <div class="card-title">安全垫警戒线<i class="info-tip" data-tip="当安全垫可支撑月数低于预警线或红线时，首页卡片自动标黄或标红提醒">i</i></div>
               </div>
             </div>
-            <div class="form-grid-2">
+            <div class="form-grid-3">
+              <div class="form-field">
+                <label>月均开销基准 (¥)<i class="info-tip" data-tip="独立于预测页，专门用于计算首页「现金安全垫」可支撑月数">i</i></label>
+                <input type="number" id="stRunwayExpense" class="field-input" min="500" step="100" onchange="saveGoalBenchmarks()">
+              </div>
               <div class="form-field">
                 <label>黄色预警月数</label>
                 <input type="number" id="stRunwayWarn" class="field-input" min="1" max="36" step="0.5" onchange="saveGoalBenchmarks()">
@@ -2877,7 +3225,8 @@
       <div id="mAccMetaText" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></div>
       <div class="form-field" style="margin-bottom:14px;">
         <label id="mAccAmtLabel">当前余额</label>
-        <input type="number" step="0.01" id="mAccAmtInput" class="field-input" placeholder="输入最新余额">
+        <input type="number" step="0.01" id="mAccAmtInput" class="field-input" placeholder="输入最新余额" oninput="clearMobileAccErr()">
+        <div id="mAccErr" class="inline-err-msg"></div>
       </div>
       <button class="btn-primary" style="width:100%; justify-content:center; padding:10px; margin-bottom:10px;" onclick="saveMobileAccBalance()">保存余额</button>
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
@@ -2912,6 +3261,14 @@
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
           <button style="justify-content:center; padding:8px;" onclick="cancelCloudPullPreview()">取消</button>
           <button class="btn-green" style="justify-content:center; padding:8px;" onclick="confirmCloudPullReplace()">确认替换本机账本</button>
+        </div>
+      </div>
+      <div id="cloudPushConflict" class="cloud-conflict-box">
+        <div style="font-weight:700; margin-bottom:5px; color:var(--amber);">检测到云端已有更新版本，直接上传会覆盖云端记录：</div>
+        <div id="cloudPushConflictRows"></div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
+          <button style="justify-content:center; padding:8px;" onclick="cancelCloudPushConflict(); cloudPullPreview();">先读取云端</button>
+          <button class="btn-primary" style="justify-content:center; padding:8px;" onclick="cloudPush(true)">仍用本机覆盖云端</button>
         </div>
       </div>
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
@@ -2950,7 +3307,8 @@
       <button class="del-btn" style="font-size:16px;" onclick="closeFullscreenViewer()">✕</button>
     </div>
     <div class="modal-body">
-      <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">支持左右滑动查看完整宽图 / 宽表（横屏握持体验更佳）</div>
+      <div id="fsHintText" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">支持左右滑动或点按节点查看明细</div>
+      <div id="fsSummaryBar" class="fs-summary-bar"></div>
       <div id="fullscreenContent"></div>
     </div>
   </div>
@@ -3037,6 +3395,7 @@ const DEFAULT_SETTINGS = {
   showDecimals: true,
   defaultMonthlyIncome: 0,
   milestones: [100000, 200000, 500000],
+  runwayMonthlyExpense: 3000,
   runwayWarnMonths: 6,
   runwayDangerMonths: 3,
   salaryDefaults: { baseMode: 'full', fundRate: '0.08', deduction: 1500, empSocialRate: 24.5, minBase: 4900, maxBase: 24042, persSocialRate: 10.5 },
@@ -3204,6 +3563,7 @@ function mergeDefaults(raw) {
     canvasThemes: canvases,
     defaultMonthlyIncome: rawSet.defaultMonthlyIncome != null ? Number(rawSet.defaultMonthlyIncome) : DEFAULT_SETTINGS.defaultMonthlyIncome,
     salaryDefaults: { ...DEFAULT_SETTINGS.salaryDefaults, ...(rawSet.salaryDefaults || {}) },
+    runwayMonthlyExpense: rawSet.runwayMonthlyExpense != null ? Number(rawSet.runwayMonthlyExpense) : (raw.forecast && raw.forecast.expense ? Number(raw.forecast.expense) : DEFAULT_SETTINGS.runwayMonthlyExpense),
     milestones: Array.isArray(rawSet.milestones) && rawSet.milestones.length ? rawSet.milestones.map(Number).filter(n => n > 0).sort((a,b)=>a-b) : [...DEFAULT_SETTINGS.milestones],
     quickTemplates: Array.isArray(rawSet.quickTemplates) ? rawSet.quickTemplates : structuredClone(DEFAULT_TEMPLATES)
   };
@@ -3232,13 +3592,16 @@ function mergeDefaults(raw) {
 function validateStateStrict(cand) {
   if (!cand || typeof cand !== 'object') return '数据根节点无效';
   if (!Array.isArray(cand.accounts)) return '缺少 accounts 账户列表';
+  const seenAccIds = new Set();
   for (let i = 0; i < cand.accounts.length; i++) {
     const a = cand.accounts[i];
     if (!a || typeof a !== 'object') return `第 ${i+1} 条账户记录为空或损坏`;
+    if (a.id == null || seenAccIds.has(String(a.id))) return `账户「${a.name || i+1}」存在缺失或重复的账户 ID`;
+    seenAccIds.add(String(a.id));
     if (typeof a.name !== 'string' || !a.name.trim()) return `第 ${i+1} 条账户缺少名称`;
     const aCat = Array.isArray(cand.categories) ? cand.categories.find(c => c.id === a.cat) : null;
     const allowNeg = aCat ? aCat.scope === 'debt' : a.cat === 'debt';
-    if (typeof a.amount !== 'number' || isNaN(a.amount) || (!allowNeg && a.amount < 0)) return `账户「${a.name}」金额无效`;
+    if (typeof a.amount !== 'number' || !Number.isFinite(a.amount) || (!allowNeg && a.amount < 0)) return `账户「${a.name}」金额无效`;
     if (typeof a.curr !== 'string' || !a.curr.trim()) return `账户「${a.name}」缺少币种`;
   }
   if (!Array.isArray(cand.categories) || !cand.categories.length) return '缺少有效资产分类';
@@ -3363,13 +3726,16 @@ function recordTransaction(tx) {
   // Keep full transaction history so historical cross-scope calculations never lose data
 }
 
-function saveState(msg) {
-  state.savedAt = Date.now();
+function saveState(msg, opts = {}) {
+  const touchDataTime = opts.touchDataTime !== false;
+  if (touchDataTime) state.savedAt = Date.now();
   const hkd = state.currencies.find(c => c.code === 'HKD');
   if (hkd) state.hkdRate = hkd.rate;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    document.getElementById('saveStatus').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    if (touchDataTime) {
+      document.getElementById('saveStatus').textContent = '已保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    }
     if (msg) showToast(msg);
     return true;
   } catch (e) {
@@ -3377,6 +3743,17 @@ function saveState(msg) {
     showToast('本地存储写入失败（空间不足或浏览器隐私模式），请点击左侧「保存独立版」导出！', true);
     return false;
   }
+}
+
+function flashSavedElements(selector) {
+  requestAnimationFrame(() => {
+    document.querySelectorAll(selector).forEach(el => {
+      el.classList.remove('row-flash');
+      void el.offsetWidth;
+      el.classList.add('row-flash');
+      setTimeout(() => el.classList.remove('row-flash'), 750);
+    });
+  });
 }
 
 function showToast(msg, isErr = false) {
@@ -3528,7 +3905,7 @@ const VIEW_META = {
   salary:   ['算薪工具', '税前税后双向换算与用工成本拆解'],
   forecast: ['未来推演', '基于最新实账推演未来净资产走势'],
   settings: ['系统设置', '主题配色、账户体系、快捷模板与偏好'],
-  more:     ['更多', '工具入口、云同步与个性化配置']
+  more:     ['我的', '工具入口、云同步与个性化配置']
 };
 
 function openFromMore(target) {
@@ -3556,8 +3933,32 @@ function renderMoreView() {
   if (sEl) sEl.textContent = curSch ? curSch.name : '自定义';
 }
 
+
+function updateMobileDock(viewName) {
+  const dock = document.getElementById('mobileDock');
+  if (!dock) return;
+  const mainViews = ['overview', 'checkin', 'forecast', 'invest'];
+  const moreViews = ['salary', 'more', 'settings'];
+  const isMore = moreViews.includes(viewName);
+  dock.setAttribute('data-mode', isMore ? 'more' : 'main');
+
+  const mainIdx = mainViews.indexOf(viewName);
+  const moreIdx = moreViews.indexOf(viewName);
+  const mainWrap = document.getElementById('dockMainTabs');
+  const moreWrap = document.getElementById('dockMoreTabs');
+  if (mainWrap && mainIdx >= 0) mainWrap.style.setProperty('--dock-idx', mainIdx);
+  if (moreWrap && moreIdx >= 0) moreWrap.style.setProperty('--dock-idx', moreIdx);
+
+  dock.querySelectorAll('.dock-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-dock-view') === viewName);
+  });
+}
+
+let _currentViewName = 'overview';
+const _viewScrollPos = {};
 function switchView(name, btn) {
   closePlusMenu();
+  if (_currentViewName) _viewScrollPos[_currentViewName] = window.scrollY || 0;
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   const targetPanel = document.getElementById('view-' + name);
@@ -3579,7 +3980,10 @@ function switchView(name, btn) {
   if (name === 'forecast') renderForecast();
   if (name === 'settings') renderSettings();
   if (name === 'more') renderMoreView();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  _currentViewName = name;
+  updateMobileDock(name);
+  const savedY = _viewScrollPos[name] || 0;
+  requestAnimationFrame(() => window.scrollTo({ top: savedY, behavior: 'instant' }));
 }
 
 function openSettingsTab(tab) { switchView('settings'); switchSettingsTab(tab); }
@@ -3625,7 +4029,7 @@ function renderOverview() {
     deltaEl.textContent = '暂无上期基线';
   }
 
-  const exp = Math.max(1000, state.forecast.expense || 3900);
+  const exp = Math.max(1000, state.settings.runwayMonthlyExpense || 3000);
   const cashAfterDebt = fromCents(toCents(t.cashTotal) - toCents(t.debtTotal));
   const cashRunway = Math.max(0, cashAfterDebt) / exp;
   const fullRunway = Math.max(0, t.coreNet) / exp;
@@ -3654,7 +4058,7 @@ function renderOverview() {
     badgeEl.textContent = '安全充裕';
     cardEl.style.borderColor = 'var(--border)';
   }
-  document.getElementById('kpiRunwaySub').innerHTML = `安全垫扣债 <span class="sensitive">${fmtMoney(cashAfterDebt, 0)}</span> · 全变现 ${fullRunway.toFixed(1)} 月`;
+  document.getElementById('kpiRunwaySub').innerHTML = `按月均 <span class="sensitive">${fmtMoney(exp, 0)}</span> 算 · 扣债 <span class="sensitive">${fmtMoney(cashAfterDebt, 0)}</span>`;
 
   const debtPct = t.coreGross > 0 ? (t.debtTotal / t.coreGross * 100).toFixed(1) : '0.0';
   document.getElementById('kpiDebtRatio').innerHTML = t.debtTotal < 0 ? '溢缴款已计入核心净资产<i class="info-tip" data-tip="提前还款或退款产生的溢缴款，相当于银行倒欠你钱，已自动加回核心净资产">i</i>' : `占核心总资产 ${debtPct}%`;
@@ -3794,7 +4198,7 @@ function renderGroupedAccounts(t) {
     const rowsHtml = accs.length ? accs.map(acc => {
       const cny = toCNY(acc);
       const isDebt = cat.scope === 'debt';
-      return `<tr>
+      return `<tr data-acc-id="${acc.id}">
         <td style="font-weight:500;">${escapeHtml(acc.name)}</td>
         <td style="width:76px;"><span class="badge" style="background:var(--surface-2);color:var(--text-muted);">${escapeHtml(acc.curr)}</span></td>
         <td class="num" style="width:140px;"><input type="number" step="0.01" class="table-input sensitive" value="${acc.amount}" onchange="updateAccountAmount(${acc.id}, this.value)" /></td>
@@ -3842,7 +4246,7 @@ function renderGroupedAccounts(t) {
               ? (acc.amount < 0 ? `多还 +${sym}${Math.abs(acc.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}` : `待还 ${sym}${Number(acc.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`)
               : `${sym}${Number(acc.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
             const subTxt = acc.curr !== 'CNY' ? `≈ ${fmtMoney(cny)}` : '';
-            return `<div class="m-acc-row" onclick="openMobileAccModal(${acc.id})">
+            return `<div class="m-acc-row" data-acc-id="${acc.id}" onclick="openMobileAccModal(${acc.id})">
               <div class="m-acc-left">
                 <div class="m-acc-name">${escapeHtml(acc.name)}</div>
                 <div class="m-acc-sub">${escapeHtml(acc.curr)} · 点击更正或编辑</div>
@@ -3862,12 +4266,12 @@ function renderGroupedAccounts(t) {
 
 function toggleAccountGroup(catId) {
   state.collapsedGroups[catId] = !state.collapsedGroups[catId];
-  saveState(); renderGroupedAccounts(computeTotals());
+  saveState(null, { touchDataTime: false }); renderGroupedAccounts(computeTotals());
 }
 function toggleAllAccountGroups() {
   const anyOpen = state.categories.some(c => !state.collapsedGroups[c.id]);
   state.categories.forEach(c => state.collapsedGroups[c.id] = anyOpen);
-  saveState(); renderGroupedAccounts(computeTotals());
+  saveState(null, { touchDataTime: false }); renderGroupedAccounts(computeTotals());
 }
 
 function renderMemoTable(memoTotal) {
@@ -3977,19 +4381,27 @@ function renderTxPage() {
 function closeTxModal() { document.getElementById('txModal').classList.remove('open'); }
 
 function updateAccountAmount(id, val) {
-  const acc = state.accounts.find(a => a.id === id); if (!acc) return;
+  const acc = state.accounts.find(a => a.id === id); if (!acc) return false;
   const raw = String(val).trim();
   const parsed = parseFloat(raw);
   const allowNeg = isDebtAcc(acc);
-  if (raw === '' || isNaN(parsed) || (!allowNeg && parsed < 0)) {
+  if (raw === '' || !Number.isFinite(parsed) || (!allowNeg && parsed < 0)) {
     showToast(allowNeg ? '余额不能为空或无效数字，已恢复原值' : '余额不能为空或负数，已恢复原值', true);
-    renderOverview(); return;
+    renderOverview(); return false;
   }
   pushUndo();
   const old = acc.amount;
   acc.amount = fromCents(toCents(parsed));
   addLog(`修改「${acc.name}」：${old} → ${acc.amount}`);
-  saveState('余额已更新'); renderAll();
+  if (!saveState('余额已更新')) {
+    acc.amount = old;
+    undoStack.pop();
+    persistUndoStack();
+    return false;
+  }
+  renderAll();
+  flashSavedElements(`[data-acc-id="${id}"]`);
+  return true;
 }
 function openEditAccountModal(id) {
   const acc = state.accounts.find(a => a.id === id); if (!acc) return;
@@ -4013,12 +4425,34 @@ function openMobileAccModal(id) {
   document.getElementById('mAccAmtInput').value = acc.amount;
   document.getElementById('mobileAccModal').classList.add('open');
 }
-function closeMobileAccModal() { document.getElementById('mobileAccModal').classList.remove('open'); }
+function clearMobileAccErr() {
+  const errEl = document.getElementById('mAccErr');
+  if (errEl) { errEl.textContent = ''; errEl.classList.remove('show'); }
+}
+function closeMobileAccModal() {
+  clearMobileAccErr();
+  document.getElementById('mobileAccModal').classList.remove('open');
+}
 function saveMobileAccBalance() {
   const id = parseInt(document.getElementById('mAccEditId').value, 10);
-  const val = document.getElementById('mAccAmtInput').value;
-  closeMobileAccModal();
-  updateAccountAmount(id, val);
+  const acc = state.accounts.find(a => a.id === id);
+  if (!acc) return;
+  const input = document.getElementById('mAccAmtInput');
+  const raw = String(input.value).trim();
+  const parsed = parseFloat(raw);
+  const allowNeg = isDebtAcc(acc);
+  if (raw === '' || !Number.isFinite(parsed) || (!allowNeg && parsed < 0)) {
+    const errEl = document.getElementById('mAccErr');
+    if (errEl) {
+      errEl.textContent = allowNeg ? '请输入有效数字（支持负数表示多还）' : '请输入大于等于 0 的有效金额';
+      errEl.classList.add('show');
+    }
+    input.focus();
+    return;
+  }
+  if (updateAccountAmount(id, raw)) {
+    closeMobileAccModal();
+  }
 }
 function openEditFromMobileAcc() {
   const id = parseInt(document.getElementById('mAccEditId').value, 10);
@@ -4068,7 +4502,7 @@ function addMemo() {
   saveState('已添加备忘项'); renderOverview();
 }
 function deleteMemo(id) { state.memos = state.memos.filter(x => x.id !== id); saveState('已删除备忘项'); renderOverview(); }
-function toggleHidden() { state.includeHidden = document.getElementById('includeHiddenToggle').checked; saveState(); renderOverview(); }
+function toggleHidden() { state.includeHidden = document.getElementById('includeHiddenToggle').checked; saveState(null, { touchDataTime: false }); renderOverview(); }
 
 /* ==================== DOUBLE-ENTRY ACTION MODAL (STRICT VALIDATION + CROSS-SCOPE) ==================== */
 function openActionModal(tab = 'flow') {
@@ -4310,7 +4744,7 @@ function getPeriodScopeDelta(prevMonth, curMonth) {
 function getPeriodBonusFromTx(prevMonth, curMonth) {
   let sumC = 0;
   (state.transactions || []).forEach(tx => {
-    if (tx.isBonus && (!prevMonth || tx.month > prevMonth) && tx.month <= curMonth) {
+    if (tx.isBonus && tx.type === 'flow' && (!prevMonth || tx.month > prevMonth) && tx.month <= curMonth) {
       sumC += toCents(tx.cnyAmount);
     }
   });
@@ -4321,8 +4755,7 @@ function getLatestHistoryMonth() {
   return [...state.history].sort((a, b) => a.month.localeCompare(b.month)).at(-1).month;
 }
 function isHistoricalBackfillMonth(month) {
-  const latest = getLatestHistoryMonth();
-  return !!(month && latest && month < latest);
+  return !!(month && month < getCurrentYM());
 }
 
 function getBaseAccountsForMonth(month) {
@@ -4354,16 +4787,24 @@ function saveBatchDraftForCurrentMonth() {
   const drafts = loadBatchDrafts();
   const accInputs = {};
   document.querySelectorAll('#batchAccountGrid input[id^="bInput_"]').forEach(el => {
-    const id = el.id.replace('bInput_', '');
-    accInputs[id] = el.value;
+    const item = el.closest('.batch-item');
+    if (el.dataset.dirty === '1' || (item && item.classList.contains('changed'))) {
+      const id = el.id.replace('bInput_', '');
+      accInputs[id] = el.value;
+    }
   });
+  const incEl = document.getElementById('batchIncome');
+  const bonusEl = document.getElementById('batchBonusIn');
+  const invEl = document.getElementById('batchInvPnl');
+  const noteEl = document.getElementById('batchNote');
   drafts[month] = {
     updatedAt: Date.now(),
+    dirtyOnly: true,
     accounts: accInputs,
-    income: document.getElementById('batchIncome')?.value ?? '',
-    bonusIn: document.getElementById('batchBonusIn')?.value ?? '',
-    invPnl: document.getElementById('batchInvPnl')?.value ?? '',
-    note: document.getElementById('batchNote')?.value ?? ''
+    income: incEl?.dataset.touched === '1' ? incEl.value : undefined,
+    bonusIn: bonusEl?.dataset.touched === '1' ? bonusEl.value : undefined,
+    invPnl: invEl?.dataset.touched === '1' ? invEl.value : undefined,
+    note: noteEl?.dataset.touched === '1' ? noteEl.value : undefined
   };
   try { localStorage.setItem(BATCH_DRAFT_KEY, JSON.stringify(drafts)); } catch (e) {}
   updateBatchDraftBadge(month);
@@ -4398,10 +4839,16 @@ function updateBatchDraftBadge(month) {
   }
 }
 
+const LAST_CHECKIN_MONTH_KEY = 'lc_asset_manager_last_month';
 function renderBatchGrid() {
   const mInput = document.getElementById('batchMonth');
-  if (!mInput.value) mInput.value = getCurrentYM();
+  if (!mInput.value) {
+    let savedM = '';
+    try { savedM = sessionStorage.getItem(LAST_CHECKIN_MONTH_KEY) || ''; } catch (e) {}
+    mInput.value = savedM || getCurrentYM();
+  }
   const month = mInput.value;
+  try { sessionStorage.setItem(LAST_CHECKIN_MONTH_KEY, month); } catch (e) {}
   const nowYM = getCurrentYM();
   const isFuture = month > nowYM;
   const isBackfill = isHistoricalBackfillMonth(month);
@@ -4454,12 +4901,19 @@ function renderBatchGrid() {
     grid.appendChild(div);
   });
 
+  const existingRec = state.history.find(h => h.month === month);
   const incEl = document.getElementById('batchIncome');
-  const defInc = state.settings.defaultMonthlyIncome != null ? state.settings.defaultMonthlyIncome : 5033;
-  if (incEl && !incEl.dataset.touched) incEl.value = defInc;
+  const bonusEl = document.getElementById('batchBonusIn');
+  const invEl = document.getElementById('batchInvPnl');
+  const noteEl = document.getElementById('batchNote');
+  [incEl, bonusEl, invEl, noteEl].forEach(el => { if (el) delete el.dataset.touched; });
+
+  const defInc = state.settings.defaultMonthlyIncome != null ? state.settings.defaultMonthlyIncome : 0;
+  if (incEl) incEl.value = existingRec && existingRec.income != null ? existingRec.income : defInc;
+  if (noteEl) noteEl.value = existingRec ? (existingRec.note || '') : '';
 
   syncBatchPeriodDefaults();
-  // Restore unsaved draft for this month if present
+  // Restore ONLY dirty fields from unsaved draft for this specific month
   const drafts = loadBatchDrafts();
   const d = drafts[month];
   if (d) {
@@ -4467,18 +4921,29 @@ function renderBatchGrid() {
       Object.entries(d.accounts).forEach(([accId, val]) => {
         const el = document.getElementById('bInput_' + accId);
         if (el) {
-          el.value = val;
-          onBatchFieldChange(parseInt(accId, 10), true);
+          // If legacy full-table draft, only apply if different from base; if dirtyOnly, always apply
+          const item = el.closest('.batch-item');
+          const baseV = item ? item.dataset.baseAmt : '';
+          if (d.dirtyOnly || String(val) !== String(baseV)) {
+            el.value = val;
+            el.dataset.dirty = '1';
+            onBatchFieldChange(parseInt(accId, 10), true);
+          }
         }
       });
     }
     if (d.income !== undefined && d.income !== '') {
-      const incEl2 = document.getElementById('batchIncome');
-      if (incEl2) { incEl2.value = d.income; incEl2.dataset.touched = '1'; }
+      if (incEl) { incEl.value = d.income; incEl.dataset.touched = '1'; }
     }
-    if (d.bonusIn !== undefined && d.bonusIn !== '') document.getElementById('batchBonusIn').value = d.bonusIn;
-    if (d.invPnl !== undefined && d.invPnl !== '') document.getElementById('batchInvPnl').value = d.invPnl;
-    if (d.note !== undefined) document.getElementById('batchNote').value = d.note;
+    if (d.bonusIn !== undefined && d.bonusIn !== '') {
+      if (bonusEl) { bonusEl.value = d.bonusIn; bonusEl.dataset.touched = '1'; }
+    }
+    if (d.invPnl !== undefined && d.invPnl !== '') {
+      if (invEl) { invEl.value = d.invPnl; invEl.dataset.touched = '1'; }
+    }
+    if (d.note !== undefined) {
+      if (noteEl) { noteEl.value = d.note; noteEl.dataset.touched = '1'; }
+    }
   }
   updateBatchDraftBadge(month);
   applyBatchChangedFilter();
@@ -4491,17 +4956,18 @@ function onBatchMonthChange() {
 
 function syncBatchPeriodDefaults() {
   const month = document.getElementById('batchMonth').value;
+  const existing = state.history.find(h => h.month === month);
   const sortedPrev = [...state.history].filter(h => h.month < month).sort((a, b) => a.month.localeCompare(b.month));
   const prev = sortedPrev.length ? sortedPrev[sortedPrev.length - 1] : null;
   const prevM = prev ? prev.month : null;
 
   const invEl = document.getElementById('batchInvPnl');
-  if (invEl) invEl.value = getPeriodCalibPnl(prevM, month);
+  if (invEl) invEl.value = (existing && existing.invPnl != null) ? existing.invPnl : getPeriodCalibPnl(prevM, month);
 
   const bonusEl = document.getElementById('batchBonusIn');
   if (bonusEl) {
     const txBonus = getPeriodBonusFromTx(prevM, month);
-    bonusEl.value = txBonus;
+    bonusEl.value = (existing && existing.bonusIn != null) ? existing.bonusIn : txBonus;
     bonusEl.dataset.fromTx = String(txBonus);
   }
 }
@@ -4516,6 +4982,7 @@ function resetBatchInputs() {
 function onBatchFieldChange(id, skipDraftSave = false) {
   const item = document.getElementById('bItem_' + id);
   const input = document.getElementById('bInput_' + id);
+  if (input && !skipDraftSave) input.dataset.dirty = '1';
   const diffEl = document.getElementById('bDiff_' + id);
   if (!item || !input) return;
   const baseAmt = parseFloat(item.dataset.baseAmt) || 0;
@@ -4712,15 +5179,15 @@ function submitBatchCheckin() {
   if (income !== null && (isNaN(income) || income < 0)) return showToast('本期总入账不能为负数', true);
   const invPnl = parseFloat(document.getElementById('batchInvPnl').value) || 0;
   const bonusEl = document.getElementById('batchBonusIn');
-  const bonusIn = Math.max(0, parseFloat(bonusEl.value) || 0);
+  const bonusIn = Math.max(0, fromCents(toCents(parseFloat(bonusEl.value) || 0)));
   const bonusFromTx = parseFloat(bonusEl.dataset.fromTx) || 0;
-  const extraBonus = Math.max(0, fromCents(toCents(bonusIn) - toCents(bonusFromTx)));
   const note = document.getElementById('batchNote').value.trim();
 
   const isBackfill = isHistoricalBackfillMonth(month);
+  const existingBefore = state.history.find(h => h.month === month);
   pushUndo();
 
-  // Only mutate live accounts when NOT backfilling an older month!
+  // Only mutate live accounts when NOT backfilling a past calendar month!
   if (!isBackfill) {
     snap.accountsSnap.forEach(sAcc => {
       const live = state.accounts.find(a => a.id === sAcc.id);
@@ -4728,9 +5195,11 @@ function submitBatchCheckin() {
     });
   }
 
-  // Sync extra bonus received during monthly check-in (deduplicated against tx bonus)
-  if (extraBonus > 0 && !isBackfill) {
-    state.forecast.bonusReceived = fromCents(toCents(state.forecast.bonusReceived || 0) + toCents(extraBonus));
+  // Sync bonus delta cleanly (supports revising same month up or down without double counting)
+  const prevEffectiveBonus = (existingBefore && existingBefore.bonusIn != null) ? existingBefore.bonusIn : bonusFromTx;
+  const bonusDeltaC = toCents(bonusIn) - toCents(prevEffectiveBonus);
+  if (bonusDeltaC !== 0) {
+    state.forecast.bonusReceived = Math.max(0, fromCents(toCents(state.forecast.bonusReceived || 0) + bonusDeltaC));
   }
 
   const sortedPrev = [...state.history].filter(h => h.month < month).sort((a, b) => a.month.localeCompare(b.month));
@@ -4747,6 +5216,7 @@ function submitBatchCheckin() {
     coreNet: snap.coreNet,
     broadNet: snap.broadNet,
     income: validInc,
+    bonusIn: bonusIn,
     invPnl: fromCents(toCents(invPnl)),
     fxPnl: fromCents(fxRes.cents),
     fxUncertain: fxRes.uncertain,
@@ -4767,11 +5237,15 @@ function submitBatchCheckin() {
     ? `历史补录(${month})：核心净资产 ${fmtMoney(snap.coreNet, 0)}（未改今日余额）`
     : `月度对账(${month})：核心净资产 ${fmtMoney(snap.coreNet, 0)}`;
   addLog(logMsg);
-  recordTransaction({ type: 'checkin', month, path: logMsg, amount: snap.coreNet, curr: 'CNY', cnyAmount: snap.coreNet, isBonus: extraBonus > 0, note: rec.note });
+  recordTransaction({ type: 'checkin', month, path: logMsg, amount: snap.coreNet, curr: 'CNY', cnyAmount: snap.coreNet, isBonus: false, note: rec.note });
+  if (!saveState(isBackfill ? `${month} 历史快照已更新并重算相邻期间` : `${month} 全部账户已同步并存档`)) {
+    undoLastAction();
+    return;
+  }
   document.getElementById('batchNote').value = '';
   clearBatchDraftForMonth(month);
-  saveState(isBackfill ? `${month} 历史快照已更新并重算相邻期间` : `${month} 全部账户已同步并存档`);
   renderAll();
+  flashSavedElements(`[data-hist-month="${month}"], #batchLivePreview`);
 }
 
 function setHistChartMode(mode) {
@@ -4804,6 +5278,7 @@ function renderHistory() {
     const mktHtml = mktPnl === null ? '-' : `<span style="color:${mktPnl>=0?'var(--green)':'var(--red)'};">${mktPnl>=0?'+':''}${fmtMoney(mktPnl, 0)}</span>${h.fxUncertain ? ' <span style="font-size:10px;color:var(--amber);">待核</span>' : ''}`;
     const scDelta = h.scopeDelta ? `${h.scopeDelta > 0 ? '+' : ''}${fmtMoney(h.scopeDelta, 0)}` : '-';
     const tr = document.createElement('tr');
+    tr.setAttribute('data-hist-month', h.month);
     tr.innerHTML = `
       <td style="font-weight:700;white-space:nowrap;">${h.month}${h.estimated ? ' <span class="badge" style="background:var(--surface-2);color:var(--text-muted);font-size:9.5px;">估算</span>' : ''}</td>
       <td class="num sensitive" style="font-weight:700;">${fmtMoney(h.coreNet)}</td>
@@ -4833,7 +5308,7 @@ function renderHistory() {
       if (h.income != null) subParts.push(`入账 ${fmtMoney(h.income, 0)}`);
       if (h.expense != null) subParts.push(`支出 ${fmtMoney(h.expense, 0)}`);
       if (h.note) subParts.push(h.note);
-      return `<div class="m-card-row" onclick="openEditHistModal('${h.month}')">
+      return `<div class="m-card-row" data-hist-month="${h.month}" onclick="openEditHistModal('${h.month}')">
         <div class="m-card-main">
           <div class="m-card-title">${h.month}${h.estimated ? ' <span class="badge" style="background:var(--surface-2);color:var(--text-muted);font-size:9.5px;">估算</span>' : ''}</div>
           <div class="m-card-sub sensitive">${escapeHtml(subParts.join(' · ') || '点击查看或修订')}</div>
@@ -5067,12 +5542,13 @@ function renderInvest() {
   drawDcaChart(pts);
   syncRangeSliderFills();
 }
-function onDcaInput() {
+function onDcaInput(shouldSave = true) {
   state.dcaSim.sync = document.getElementById('dcaSyncToggle').checked;
   if (!state.dcaSim.sync) state.dcaSim.amount = parseFloat(document.getElementById('dcaSlAmt').value);
   state.dcaSim.years = parseInt(document.getElementById('dcaSlYears').value, 10);
   state.dcaSim.rate = parseFloat(document.getElementById('dcaSlRate').value);
-  saveState(); renderInvest();
+  if (shouldSave) saveState();
+  renderInvest();
 }
 function updateDcaAmt(id, v) { const d = state.dca.find(x => x.id === id); if (d) { d.amount = Math.max(0, parseFloat(v) || 0); saveState(); renderInvest(); } }
 function toggleDca(id) { const d = state.dca.find(x => x.id === id); if (d) { d.active = !d.active; saveState(); renderInvest(); } }
@@ -5234,6 +5710,9 @@ function syncForecastControls() {
   document.getElementById('inpGapSubsidy').value = f.gapSubsidy || 0;
   document.getElementById('slMonths').value = f.months;
 }
+function commitForecastChange() {
+  saveState();
+}
 function onTargetIncDirectInput(val) {
   const parsed = parseFloat(val);
   if (isNaN(parsed) || parsed < 0) return;
@@ -5242,13 +5721,13 @@ function onTargetIncDirectInput(val) {
   const dynMax = Math.max(25000, Math.ceil(state.forecast.targetInc / 1000) * 1000);
   slT.max = dynMax;
   slT.value = Math.min(dynMax, Math.max(parseFloat(slT.min) || 4000, state.forecast.targetInc));
-  saveState(); renderOverview(); renderForecast();
+  renderForecast();
 }
 function onTargetIncSliderInput(val) {
   state.forecast.targetInc = parseFloat(val) || 0;
   const inpT = document.getElementById('inpTargetInc');
   if (inpT) inpT.value = state.forecast.targetInc;
-  saveState(); renderOverview(); renderForecast();
+  renderForecast();
 }
 function onBonusMonthManual(val) {
   state.forecast.bonusMonth = Math.max(1, Math.min(36, parseInt(val, 10) || 4));
@@ -5279,7 +5758,7 @@ function onForecastInput() {
   f.bigSpend = parseFloat(document.getElementById('slBigSpend').value);
   f.gap = parseInt(document.getElementById('slGap').value, 10);
   f.months = parseInt(document.getElementById('slMonths').value, 10);
-  saveState(); renderOverview(); renderForecast();
+  renderForecast();
 }
 function fmtMilestoneShort(v) {
   return v >= 10000 ? `¥${(v/10000).toFixed(v % 10000 === 0 ? 0 : 1)}万` : fmtMoney(v, 0);
@@ -5517,6 +5996,8 @@ function renderSettings() {
 
   // (4) Goals & Benchmarks
   renderMilestonesSettings();
+  const rExpEl = document.getElementById('stRunwayExpense');
+  if (rExpEl) rExpEl.value = s.runwayMonthlyExpense || 3000;
   document.getElementById('stRunwayWarn').value = s.runwayWarnMonths || 6;
   document.getElementById('stRunwayDanger').value = s.runwayDangerMonths || 3;
   const sd = s.salaryDefaults || DEFAULT_SETTINGS.salaryDefaults;
@@ -5717,8 +6198,8 @@ function deleteCanvasTheme(id) {
   }, '确认删除', true);
 }
 
-function setDensity(d) { state.settings.density = d; applyAppearance(); saveState('界面密度已更新'); renderSettings(); }
-function toggleWatermarkSetting() { state.settings.showWatermark = document.getElementById('stWatermarkToggle').checked; applyAppearance(); saveState(); }
+function setDensity(d) { state.settings.density = d; applyAppearance(); saveState('界面密度已更新', { touchDataTime: false }); renderSettings(); }
+function toggleWatermarkSetting() { state.settings.showWatermark = document.getElementById('stWatermarkToggle').checked; applyAppearance(); saveState(null, { touchDataTime: false }); }
 
 // Currency actions
 function renderCurrencyBar() {
@@ -6100,11 +6581,13 @@ function deleteMilestone(v) {
   saveState('已移除里程碑'); renderSettings(); renderForecast();
 }
 function saveGoalBenchmarks() {
+  const exp = parseFloat(document.getElementById('stRunwayExpense')?.value) || 3000;
   const w = parseFloat(document.getElementById('stRunwayWarn').value) || 6;
   const d = parseFloat(document.getElementById('stRunwayDanger').value) || 3;
+  state.settings.runwayMonthlyExpense = Math.max(500, Math.round(exp));
   state.settings.runwayWarnMonths = Math.max(0.5, w);
   state.settings.runwayDangerMonths = Math.max(0.5, Math.min(d, state.settings.runwayWarnMonths));
-  saveState('安全垫警戒线已更新'); renderOverview();
+  saveState('安全垫基准与警戒线已更新'); renderOverview();
 }
 function saveSalaryDefaults() {
   state.settings.salaryDefaults = {
@@ -6543,7 +7026,7 @@ function resetDefault() {
     applyAppearance(); loadSalaryDefaultsToInputs(); syncForecastControls(); renderAll();
   }, '确认重置', true);
 }
-function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); saveState(); renderSettings(); }
+function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyAppearance(); saveState(null, { touchDataTime: false }); renderSettings(); }
 function togglePrivacy() {
   document.body.classList.toggle('privacy-mode');
   document.getElementById('privacyBtn').textContent = document.body.classList.contains('privacy-mode') ? '取消打码' : '隐私打码';
@@ -6674,8 +7157,8 @@ function saveCloudConfig(cfg) {
 }
 function openCloudModal() {
   _pendingCloudPull = null;
-  const pv = document.getElementById('cloudPullPreview');
-  if (pv) pv.classList.remove('show');
+  cancelCloudPullPreview();
+  cancelCloudPushConflict();
   const cfg = loadCloudConfig();
   document.getElementById('cloudTokenInput').value = cfg.token || '';
   document.getElementById('cloudGistIdInput').value = cfg.gistId || '';
@@ -6690,6 +7173,10 @@ function cancelCloudPullPreview() {
   _pendingCloudPull = null;
   const pv = document.getElementById('cloudPullPreview');
   if (pv) pv.classList.remove('show');
+}
+function cancelCloudPushConflict() {
+  const bx = document.getElementById('cloudPushConflict');
+  if (bx) bx.classList.remove('show');
 }
 function updateCloudStatusUI(cfg) {
   const box = document.getElementById('cloudStatusBox');
@@ -6737,15 +7224,52 @@ function _setCloudBusy(busy) {
   if (b2) b2.disabled = busy;
 }
 
-async function cloudPush() {
+async function cloudPush(forceOverwrite = false) {
   const token = document.getElementById('cloudTokenInput').value.trim();
   let gistId = document.getElementById('cloudGistIdInput').value.trim();
   if (!token) return showToast('请先填写 GitHub Token', true);
   cancelCloudPullPreview();
+  if (!forceOverwrite) cancelCloudPushConflict();
   _setCloudBusy(true);
   try {
+    const prevCfg = loadCloudConfig();
     if (!gistId) gistId = await _findExistingSyncGist(token);
-    state.savedAt = Date.now();
+    if (gistId) {
+      const checkRes = await fetch(`https://api.github.com/gists/${gistId}`, {
+        headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+      });
+      if (checkRes.ok) {
+        const remote = await checkRes.json();
+        if (remote.public === true) {
+          throw new Error('安全拦截：该 Gist 为公开可见，拒绝写入个人账本，请清空片段 ID 自动新建私有 Gist');
+        }
+        const remoteFile = remote.files && remote.files[CLOUD_GIST_FILENAME];
+        let remoteSavedAt = remote.updated_at ? Date.parse(remote.updated_at) : 0;
+        let remoteAccCount = '?';
+        if (remoteFile && remoteFile.content) {
+          try {
+            const rp = JSON.parse(remoteFile.content);
+            if (rp.savedAt) remoteSavedAt = rp.savedAt;
+            if (Array.isArray(rp.accounts)) remoteAccCount = rp.accounts.length;
+          } catch (e) {}
+        }
+        const lastKnownCloudTs = prevCfg.lastCloudTs || 0;
+        if (!forceOverwrite && lastKnownCloudTs > 0 && remoteSavedAt > lastKnownCloudTs + 2000) {
+          const rows = document.getElementById('cloudPushConflictRows');
+          if (rows) {
+            rows.innerHTML = `
+              <div class="cloud-diff-row"><span>云端最新存档</span><strong>${_fmtTs(remoteSavedAt)}（${remoteAccCount} 个账户）</strong></div>
+              <div class="cloud-diff-row"><span>本机最后修改</span><strong>${_fmtTs(state.savedAt)}（${state.accounts.length} 个账户）</strong></div>
+            `;
+          }
+          document.getElementById('cloudGistIdInput').value = gistId;
+          document.getElementById('cloudPushConflict').classList.add('show');
+          return;
+        }
+      }
+    }
+    const nowTs = Date.now();
+    state.savedAt = nowTs;
     const payload = {
       description: 'LC 资产管家同步存档（请勿公开）',
       public: false,
@@ -6765,9 +7289,10 @@ async function cloudPush() {
     if (!res.ok) throw new Error('上传失败（HTTP ' + res.status + '）');
     const data = await res.json();
     const nowStr = new Date().toLocaleString('zh-CN', { hour12: false });
-    const cfg = { token, gistId: data.id, lastSync: nowStr + '（上传）' };
+    const cfg = { token, gistId: data.id, lastSync: nowStr + '（上传）', lastCloudTs: nowTs };
     saveCloudConfig(cfg);
     document.getElementById('cloudGistIdInput').value = data.id;
+    cancelCloudPushConflict();
     updateCloudStatusUI(cfg);
     renderMoreView();
     showToast('已上传到 GitHub Gist');
@@ -6801,7 +7326,7 @@ async function cloudPullPreview() {
     const cloudTot = computeTotalsFor(candidate);
     const localTot = computeTotals();
     const cloudTs = candidate.savedAt || (data.updated_at ? Date.parse(data.updated_at) : 0);
-    _pendingCloudPull = { candidate, token, gistId };
+    _pendingCloudPull = { candidate, token, gistId, cloudTs, localSavedAt: state.savedAt };
 
     const diffEl = document.getElementById('cloudPullDiffRows');
     diffEl.innerHTML = `
@@ -6821,14 +7346,19 @@ async function cloudPullPreview() {
 
 function confirmCloudPullReplace() {
   if (!_pendingCloudPull) return;
-  const { candidate, token, gistId } = _pendingCloudPull;
+  const { candidate, token, gistId, cloudTs, localSavedAt } = _pendingCloudPull;
+  if (state.savedAt !== localSavedAt) {
+    showToast('检测到预览期间本机账本发生新变动，请重新点击「读取云端账本」核对差异', true);
+    cancelCloudPullPreview();
+    return;
+  }
   try { localStorage.setItem(CLOUD_PRE_BACKUP_KEY, JSON.stringify(state)); } catch (e) {}
   pushUndo();
   state = candidate;
-  saveState();
+  saveState(null, { touchDataTime: false });
   applyAppearance(); loadSalaryDefaultsToInputs(); syncForecastControls(); renderAll(); syncRangeSliderFills();
   const nowStr = new Date().toLocaleString('zh-CN', { hour12: false });
-  const cfg = { token, gistId, lastSync: nowStr + '（拉取）' };
+  const cfg = { token, gistId, lastSync: nowStr + '（拉取）', lastCloudTs: cloudTs || Date.now() };
   saveCloudConfig(cfg);
   updateCloudStatusUI(cfg);
   renderMoreView();
@@ -6897,13 +7427,82 @@ function setInvestMobileTab(tab) {
 function openFullscreenViewer(kind, sourceId, title) {
   const src = document.getElementById(sourceId);
   const box = document.getElementById('fullscreenContent');
+  const sumBar = document.getElementById('fsSummaryBar');
+  const hint = document.getElementById('fsHintText');
   if (!src || !box) return;
   document.getElementById('fullscreenTitle').textContent = title || '全屏视图';
   box.innerHTML = '';
+  if (sumBar) { sumBar.innerHTML = ''; sumBar.classList.remove('show'); }
+
   const clone = src.cloneNode(true);
   clone.removeAttribute('id');
   clone.style.display = 'block';
   box.appendChild(clone);
+
+  // Bind interactive tap/drag inspection for SVG charts in fullscreen
+  if (kind === 'svg' && sumBar) {
+    if (hint) hint.textContent = '点按或拖动曲线任意位置查看该月详细数值（横屏更佳）';
+    const ns = 'http://www.w3.org/2000/svg';
+    const guide = document.createElementNS(ns, 'line');
+    guide.setAttribute('stroke', 'var(--primary)');
+    guide.setAttribute('stroke-width', '1.5');
+    guide.setAttribute('stroke-dasharray', '4 3');
+    guide.style.display = 'none';
+    clone.appendChild(guide);
+
+    if (sourceId === 'lineSvg' && lastForecastPoints.length) {
+      const pts = lastForecastPoints;
+      const W = 760, H = 300, padL = 68, padR = 24, padT = 20, padB = 36, plotW = W - padL - padR;
+      const maxM = Math.max(1, pts[pts.length - 1].m);
+      const showIdx = idx => {
+        const p = pts[Math.max(0, Math.min(pts.length - 1, idx))];
+        const cx = padL + (p.m / maxM) * plotW;
+        guide.setAttribute('x1', cx); guide.setAttribute('x2', cx);
+        guide.setAttribute('y1', padT); guide.setAttribute('y2', H - padB);
+        guide.style.display = '';
+        sumBar.innerHTML = `<strong>${p.m === 0 ? '当前起点' : `未来第 ${p.m} 个月`}</strong> · 新阶段：<strong class="text-primary sensitive">${fmtMoney(p.target, 0)}</strong> · 维持现状：<strong class="text-accent sensitive">${fmtMoney(p.stay, 0)}</strong>${p.event !== '—' && p.m > 0 ? `<br><span style="color:var(--text-muted);">${escapeHtml(p.event)}</span>` : ''}`;
+        sumBar.classList.add('show');
+      };
+      showIdx(pts.length - 1);
+      const handlePt = clientX => {
+        const rect = clone.getBoundingClientRect();
+        const relX = (clientX - rect.left) * (W / rect.width);
+        const m = Math.round(((relX - padL) / plotW) * maxM);
+        showIdx(m);
+      };
+      clone.addEventListener('click', e => handlePt(e.clientX));
+      clone.addEventListener('touchmove', e => { if (e.touches[0]) handlePt(e.touches[0].clientX); }, { passive: true });
+    } else if (sourceId === 'histSvg' && state.history.length) {
+      const list = [...state.history].sort((a, b) => a.month.localeCompare(b.month));
+      const W = 880, H = 265, padL = 68, padR = 32, padT = 20, padB = 34, plotW = W - padL - padR;
+      const totalM = list.length > 1 ? Math.max(1, monthsBetween(list[0].month, list[list.length - 1].month)) : 1;
+      const showHist = p => {
+        const cx = list.length === 1 ? padL + plotW / 2 : padL + (monthsBetween(list[0].month, p.month) / totalM) * plotW;
+        guide.setAttribute('x1', cx); guide.setAttribute('x2', cx);
+        guide.setAttribute('y1', padT); guide.setAttribute('y2', H - padB);
+        guide.style.display = '';
+        sumBar.innerHTML = `<strong>${p.month}</strong> · 核心净资产：<strong class="text-primary sensitive">${fmtMoney(p.coreNet, 0)}</strong> · 广义：<strong class="sensitive">${fmtMoney(p.broadNet, 0)}</strong>${p.expense != null ? ` · 估算支出：<strong class="text-red sensitive">${fmtMoney(p.expense, 0)}</strong>` : ''}`;
+        sumBar.classList.add('show');
+      };
+      showHist(list[list.length - 1]);
+      const handleHistPt = clientX => {
+        const rect = clone.getBoundingClientRect();
+        const relX = (clientX - rect.left) * (W / rect.width);
+        let best = list[0], bestDist = Infinity;
+        list.forEach(p => {
+          const px = list.length === 1 ? padL + plotW / 2 : padL + (monthsBetween(list[0].month, p.month) / totalM) * plotW;
+          const d = Math.abs(px - relX);
+          if (d < bestDist) { bestDist = d; best = p; }
+        });
+        showHist(best);
+      };
+      clone.addEventListener('click', e => handleHistPt(e.clientX));
+      clone.addEventListener('touchmove', e => { if (e.touches[0]) handleHistPt(e.touches[0].clientX); }, { passive: true });
+    }
+  } else {
+    if (hint) hint.textContent = '支持左右滑动查看完整宽表（横屏握持体验更佳）';
+  }
+
   document.getElementById('fullscreenModal').classList.add('open');
 }
 function closeFullscreenViewer() {
@@ -6925,6 +7524,8 @@ renderAll();
 syncRangeSliderFills();
 if (state.settings.defaultView && state.settings.defaultView !== 'overview') {
   switchView(state.settings.defaultView);
+} else {
+  updateMobileDock('overview');
 }
 
 </script>
