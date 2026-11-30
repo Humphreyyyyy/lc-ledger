@@ -774,6 +774,121 @@
     .settings-tab { white-space: nowrap; flex-shrink: 0; }
   }
 
+
+  /* ==================== MOBILE ROUND 1: 5-TAB + MORE PAGE + TAP-TO-EDIT ==================== */
+  .mobile-only { display: none; }
+  .mobile-acc-list { display: none; }
+  .mobile-back-btn {
+    display: none;
+    padding: 4px 10px; font-size: 12px; font-weight: 600;
+    border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); margin-bottom: 8px; width: fit-content;
+  }
+
+  /* "更多" Personal Center (iOS Grouped List Style) */
+  .more-hero {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px; border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(var(--theme-rgb), 0.08) 100%);
+    border: 1px solid rgba(var(--theme-rgb), 0.28);
+    box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .more-hero-logo {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--sidebar-bg); padding: 7px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .more-hero-logo img { width: 100%; height: auto; object-fit: contain; }
+  .more-hero-info h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .more-hero-info p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+  .ios-group-label {
+    font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+    padding: 4px 6px 6px; letter-spacing: 0.02em;
+  }
+  .ios-group {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 13px; overflow: hidden; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .ios-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border-bottom: 1px solid var(--border);
+    cursor: pointer; background: transparent; width: 100%; text-align: left;
+    border-left: none; border-right: none; border-top: none; border-radius: 0;
+    color: var(--text); font-size: 13.5px; font-weight: 500;
+  }
+  .ios-row:last-child { border-bottom: none; }
+  .ios-row:hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+  .ios-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .ios-row-ico {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--primary-soft); color: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ios-row-right {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-muted); flex-shrink: 0;
+  }
+  .ios-chev { opacity: 0.55; font-size: 13px; }
+  .more-footer-ver {
+    text-align: center; font-size: 11.5px; color: var(--text-muted);
+    padding: 8px 0 12px; opacity: 0.78;
+  }
+
+  /* Cloud pull preview diff box */
+  .cloud-preview-box {
+    display: none; padding: 11px 13px; border-radius: 10px; margin-bottom: 12px;
+    background: var(--surface-2); border: 1px solid var(--primary);
+    font-size: 12px; line-height: 1.6;
+  }
+  .cloud-preview-box.show { display: block; }
+  .cloud-diff-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
+  .cloud-diff-row:last-of-type { border-bottom: none; }
+
+  /* Mobile Account List Row (tap to edit) */
+  .m-acc-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 13px; border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: background 0.12s ease;
+  }
+  .m-acc-row:last-child { border-bottom: none; }
+  .m-acc-row:active { background: var(--primary-soft); }
+  .m-acc-left { min-width: 0; flex: 1; }
+  .m-acc-name { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-acc-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .m-acc-right { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .m-acc-val { font-size: 14px; font-weight: 700; }
+  .m-acc-cny { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  @media (max-width: 768px) {
+    .mobile-only { display: flex !important; }
+    .desktop-only { display: none !important; }
+
+    /* Mobile 5-tab Bottom Bar: 总览 | 盘点 | 推演 | 理财 | 更多 */
+    .sidebar .nav-item[data-view="salary"],
+    .sidebar .nav-item[data-view="settings"] { display: none !important; }
+    .sidebar .nav-item[data-view="overview"] { order: 1; }
+    .sidebar .nav-item[data-view="checkin"]  { order: 2; }
+    .sidebar .nav-item[data-view="forecast"] { order: 3; }
+    .sidebar .nav-item[data-view="invest"]   { order: 4; }
+    .sidebar .nav-item[data-view="more"]     { order: 5; display: flex !important; }
+
+    /* Slim Topbar on Mobile: title on left, compact 云同步 on right */
+    .topbar { flex-wrap: nowrap; align-items: flex-start; margin-bottom: 12px; }
+    .topbar-actions { width: auto !important; flex-shrink: 0; }
+    .topbar-actions button:not(#cloudSyncBtn) { display: none !important; }
+    #cloudSyncBtn { padding: 6px 11px; font-size: 12px; border-radius: 999px; }
+
+    /* Show mobile tap-to-edit list instead of wide table inside account groups */
+    .acc-group-body .desktop-acc-table { display: none !important; }
+    .acc-group-body .mobile-acc-list { display: block !important; }
+
+    /* Show back button when inside subpages opened from 更多 */
+    body.in-more-subpage .mobile-back-btn { display: inline-flex !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -812,6 +927,9 @@
     </button>
 
     <div class="sb-group-label">系统配置</div>
+    <button class="nav-item mobile-only" data-view="more" onclick="switchView('more', this)">
+      <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>更多</span></span>
+    </button>
     <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">
       <span class="nav-left"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>系统设置</span></span>
       <span class="nav-tag">V5.0</span>
@@ -833,6 +951,7 @@
     <div class="main-inner">
       <div class="topbar">
         <div class="page-title">
+          <button class="mobile-back-btn" onclick="switchView('more')">← 返回更多</button>
           <div class="page-title-row">
             <h2 id="viewHeading">资产总览</h2>
             <span class="date-pill" id="liveDatePill"></span>
@@ -976,7 +1095,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">月度盘点<i class="info-tip" data-tip="同步期末余额并倒推估算生活支出。输入框留空自动沿用参考余额，明确填 0 才归零；补录历史月份只修改历史快照并重算相邻期，绝不覆盖今日实时余额">i</i></div>
+              <div class="card-title">月度盘点<i class="info-tip" data-tip="同步期末余额并倒推估算生活支出。输入框留空自动沿用参考余额，明确填 0 才归零；补录历史月份只修改历史快照并重算相邻期，绝不覆盖今日实时余额">i</i><span id="batchDraftBadge" class="badge" style="margin-left:8px;display:none;"></span></div>
             </div>
             <div class="controls-bar">
               <label class="toggle-label">
@@ -1001,19 +1120,19 @@
             </div>
             <div class="form-field">
               <label>本期总入账<i class="info-tip" data-tip="当期实际到账的工资、补贴、提成等全部收入合计">i</i></label>
-              <input type="number" id="batchIncome" class="field-input" value="0" step="100" oninput="updateBatchPreview()">
+              <input type="number" id="batchIncome" class="field-input" value="0" step="100" oninput="updateBatchPreview(); saveBatchDraftForCurrentMonth();">
             </div>
             <div class="form-field">
               <label>含待收奖金<i class="info-tip" data-tip="本期入账中属于预测页「待收奖金/提成」的金额，提交后将自动冲减待收余额，防止重复计算">i</i></label>
-              <input type="number" id="batchBonusIn" class="field-input" value="0" step="500" oninput="updateBatchPreview()">
+              <input type="number" id="batchBonusIn" class="field-input" value="0" step="500" oninput="updateBatchPreview(); saveBatchDraftForCurrentMonth();">
             </div>
             <div class="form-field">
               <label>本期投资盈亏<i class="info-tip" data-tip="亏损填负数，盈利填正数；自动汇总期间内的市值校准盈亏">i</i></label>
-              <input type="number" id="batchInvPnl" class="field-input" value="0" step="50" oninput="updateBatchPreview()">
+              <input type="number" id="batchInvPnl" class="field-input" value="0" step="50" oninput="updateBatchPreview(); saveBatchDraftForCurrentMonth();">
             </div>
             <div class="form-field">
               <label>本期备注</label>
-              <input type="text" id="batchNote" class="field-input" placeholder="如：发提成 / 退押金 / 换工作">
+              <input type="text" id="batchNote" class="field-input" placeholder="如：发提成 / 退押金 / 换工作" oninput="saveBatchDraftForCurrentMonth()">
             </div>
             <button class="btn-green" id="batchSubmitBtn" style="height:34px; padding:0 16px;" onclick="submitBatchCheckin()">确认同步并存档</button>
           </div>
@@ -1441,6 +1560,108 @@
             </div>
           </div>
         </div>
+      </section>
+
+      
+      <!-- ==================== VIEW 7: 更多（移动端个人主页） ==================== -->
+      <section id="view-more" class="panel">
+        <div class="more-hero">
+          <div class="more-hero-logo">
+            <img src="data:image/png;base64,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" alt="LC">
+          </div>
+          <div class="more-hero-info">
+            <h3>LC 资产管家</h3>
+            <p id="moreHeroSub">个人离线账本 · 本地已保存</p>
+          </div>
+        </div>
+
+        <div class="ios-group-label">常用工具与记录</div>
+        <div class="ios-group">
+          <button class="ios-row" onclick="openActionModal('flow')">
+            <span class="ios-row-left">
+              <span class="ios-row-ico" style="background:var(--accent-soft);color:var(--accent);">+</span>
+              <span>记一笔 / 转账 / 更新市值</span>
+            </span>
+            <span class="ios-row-right"><span>收支与互转</span><span class="ios-chev">›</span></span>
+          </button>
+          <button class="ios-row" onclick="openFromMore('salary')">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">¥</span>
+              <span>算薪工具</span>
+            </span>
+            <span class="ios-row-right"><span>税前税后与用工成本</span><span class="ios-chev">›</span></span>
+          </button>
+          <button class="ios-row" onclick="openTxModal()">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">≡</span>
+              <span>全部资金流水</span>
+            </span>
+            <span class="ios-row-right"><span id="moreTxCount">0 笔</span><span class="ios-chev">›</span></span>
+          </button>
+        </div>
+
+        <div class="ios-group-label">同步与快捷偏好</div>
+        <div class="ios-group">
+          <button class="ios-row" onclick="openCloudModal()">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">☁</span>
+              <span>GitHub 云同步</span>
+            </span>
+            <span class="ios-row-right"><span id="moreCloudStatus">未配置</span><span class="ios-chev">›</span></span>
+          </button>
+          <button class="ios-row" onclick="togglePrivacy(); renderMoreView();">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">◉</span>
+              <span>隐私打码</span>
+            </span>
+            <span class="ios-row-right"><span id="morePrivacyVal">已关闭</span><span class="ios-chev">›</span></span>
+          </button>
+          <button class="ios-row" onclick="toggleTheme(); renderMoreView();">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">◐</span>
+              <span>界面深浅模式</span>
+            </span>
+            <span class="ios-row-right"><span id="moreThemeVal">深色</span><span class="ios-chev">›</span></span>
+          </button>
+        </div>
+
+        <div class="ios-group-label">备份与导出</div>
+        <div class="ios-group">
+          <button class="ios-row" onclick="exportStyledExcel()">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">▤</span>
+              <span>导出 Excel (.xlsx)</span>
+            </span>
+            <span class="ios-row-right"><span class="ios-chev">›</span></span>
+          </button>
+          <button class="ios-row" onclick="exportJSON()">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">↓</span>
+              <span>导出 JSON 备份</span>
+            </span>
+            <span class="ios-row-right"><span class="ios-chev">›</span></span>
+          </button>
+          <button class="ios-row" onclick="document.getElementById('importFile').click()">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">↑</span>
+              <span>导入 JSON 恢复</span>
+            </span>
+            <span class="ios-row-right"><span class="ios-chev">›</span></span>
+          </button>
+        </div>
+
+        <div class="ios-group-label">系统配置</div>
+        <div class="ios-group">
+          <button class="ios-row" onclick="openFromMore('settings')">
+            <span class="ios-row-left">
+              <span class="ios-row-ico">⚙</span>
+              <span>系统设置</span>
+            </span>
+            <span class="ios-row-right"><span id="moreSchemeName">极客蓝</span><span class="ios-chev">›</span></span>
+          </button>
+        </div>
+
+        <div class="more-footer-ver">LC 资产管家 V5.0 · 纯本地离线优先</div>
       </section>
 
       <!-- ==================== VIEW 6: 系统设置中心 (v5.0 终极版) ==================== -->
@@ -2205,11 +2426,35 @@
 </div>
 
 
+
+<!-- ==================== MOBILE ACCOUNT TAP-TO-EDIT MODAL ==================== -->
+<div class="modal-backdrop" id="mobileAccModal" onclick="if(event.target===this) closeMobileAccModal()">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-head">
+      <h3 id="mAccModalTitle">更正余额</h3>
+      <button class="del-btn" style="font-size:15px;" onclick="closeMobileAccModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mAccEditId">
+      <div id="mAccMetaText" style="font-size:12px; color:var(--text-muted); margin-bottom:10px;"></div>
+      <div class="form-field" style="margin-bottom:14px;">
+        <label id="mAccAmtLabel">当前余额</label>
+        <input type="number" step="0.01" id="mAccAmtInput" class="field-input" placeholder="输入最新余额">
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center; padding:10px; margin-bottom:10px;" onclick="saveMobileAccBalance()">保存余额</button>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <button style="justify-content:center; padding:8px;" onclick="openEditFromMobileAcc()">编辑账户信息</button>
+        <button class="btn-danger" style="justify-content:center; padding:8px;" onclick="deleteFromMobileAcc()">删除该账户</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== GITHUB CLOUD SYNC MODAL ==================== -->
 <div class="modal-backdrop" id="cloudModal" onclick="if(event.target===this) closeCloudModal()">
   <div class="modal-box" style="max-width:460px;">
     <div class="modal-head">
-      <h3 style="display:inline-flex;align-items:center;">GitHub 私有云同步<i class="info-tip" data-tip="通过 GitHub Secret Gist 加密通道在电脑与 iPhone 之间同步账本；密钥仅保存在当前设备本地，绝不会写入导出的文件">i</i></h3>
+      <h3 style="display:inline-flex;align-items:center;">GitHub 云同步<i class="info-tip" data-tip="通过 GitHub Secret Gist 在电脑与 iPhone 之间同步账本；密钥仅保存在当前设备本地，绝不会写入导出的文件">i</i></h3>
       <button class="del-btn" style="font-size:15px;" onclick="closeCloudModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -2218,13 +2463,22 @@
         <input type="password" id="cloudTokenInput" class="field-input" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
       </div>
       <div class="form-field" style="margin-bottom:10px;">
-        <label>同步片段 ID（Gist ID，首次留空自动创建/自动查找）</label>
-        <input type="text" id="cloudGistIdInput" class="field-input" placeholder="留空即可，首次上传或拉取时自动绑定">
+        <label>同步片段 ID（Gist ID，首次留空自动创建/查找）</label>
+        <input type="text" id="cloudGistIdInput" class="field-input" placeholder="留空即可，首次上传或读取时自动绑定">
       </div>
-      <div id="cloudStatusBox" class="note-box" style="margin-top:0; margin-bottom:14px;">尚未配置密钥，填写后即可一键在电脑与 iPhone 之间同步。</div>
+      <div id="cloudStatusBox" class="note-box" style="margin-top:0; margin-bottom:12px;">尚未配置密钥，填写后即可在电脑与 iPhone 之间同步。</div>
+      <div id="cloudPullPreview" class="cloud-preview-box">
+        <div style="font-weight:700; margin-bottom:6px; color:var(--primary);">已读取云端账本，请确认是否替换本机：</div>
+        <div id="cloudPullDiffRows"></div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">替换前将自动保留一份本机备份，支持随时撤销。</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
+          <button style="justify-content:center; padding:8px;" onclick="cancelCloudPullPreview()">取消</button>
+          <button class="btn-green" style="justify-content:center; padding:8px;" onclick="confirmCloudPullReplace()">确认替换本机账本</button>
+        </div>
+      </div>
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
-        <button class="btn-primary" id="btnCloudPush" style="justify-content:center; padding:9px;" onclick="cloudPush()">↑ 上传到云端</button>
-        <button class="btn-green" id="btnCloudPull" style="justify-content:center; padding:9px;" onclick="cloudPull()">↓ 从云端拉取</button>
+        <button class="btn-primary" id="btnCloudPush" style="justify-content:center; padding:9px;" onclick="cloudPush()">↑ 上传本机账本</button>
+        <button class="btn-green" id="btnCloudPull" style="justify-content:center; padding:9px;" onclick="cloudPullPreview()">↓ 读取云端账本</button>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-muted);">
         <button style="font-size:11.5px; padding:4px 9px;" onclick="saveCloudConfigOnly()">仅保存密钥</button>
@@ -2805,16 +3059,48 @@ const VIEW_META = {
   invest:   ['理财计划', '定投计划、复利试算与渠道门槛'],
   salary:   ['算薪工具', '税前税后双向换算与用工成本拆解'],
   forecast: ['未来推演', '基于最新实账推演未来净资产走势'],
-  settings: ['系统设置', '主题配色、账户体系、快捷模板与偏好']
+  settings: ['系统设置', '主题配色、账户体系、快捷模板与偏好'],
+  more:     ['更多', '工具入口、云同步与个性化配置']
 };
+
+function openFromMore(target) {
+  switchView(target);
+}
+
+function renderMoreView() {
+  const heroSub = document.getElementById('moreHeroSub');
+  if (heroSub) {
+    const accCnt = state.accounts.length;
+    const lastH = state.history.length ? [...state.history].sort((a,b)=>a.month.localeCompare(b.month)).at(-1).month : '未盘点';
+    heroSub.textContent = `${accCnt} 个账户 · 最近盘点：${lastH}`;
+  }
+  const txEl = document.getElementById('moreTxCount');
+  if (txEl) txEl.textContent = `${(state.transactions || []).length} 笔`;
+  const cfg = loadCloudConfig();
+  const cEl = document.getElementById('moreCloudStatus');
+  if (cEl) cEl.textContent = cfg.token ? (cfg.lastSync || '已绑定密钥') : '未配置';
+  const pEl = document.getElementById('morePrivacyVal');
+  if (pEl) pEl.textContent = document.body.classList.contains('privacy-mode') ? '已开启' : '已关闭';
+  const tEl = document.getElementById('moreThemeVal');
+  if (tEl) tEl.textContent = state.theme === 'dark' ? '深色模式' : '浅色模式';
+  const sEl = document.getElementById('moreSchemeName');
+  const curSch = (state.settings.colorSchemes || []).find(x => x.id === state.settings.activeSchemeId);
+  if (sEl) sEl.textContent = curSch ? curSch.name : '自定义';
+}
 
 function switchView(name, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
   const targetPanel = document.getElementById('view-' + name);
   if (targetPanel) targetPanel.classList.add('active');
+  const isMoreSub = (name === 'salary' || name === 'settings');
+  document.body.classList.toggle('in-more-subpage', isMoreSub);
   const navBtn = btn || document.querySelector(`.nav-item[data-view="${name}"]`);
   if (navBtn) navBtn.classList.add('active');
+  if (isMoreSub) {
+    const moreBtn = document.querySelector('.nav-item[data-view="more"]');
+    if (moreBtn) moreBtn.classList.add('active');
+  }
   const [h, d] = VIEW_META[name] || ['', ''];
   document.getElementById('viewHeading').textContent = h;
   document.getElementById('viewDesc').textContent = d;
@@ -2823,6 +3109,8 @@ function switchView(name, btn) {
   if (name === 'salary') calcSalary();
   if (name === 'forecast') renderForecast();
   if (name === 'settings') renderSettings();
+  if (name === 'more') renderMoreView();
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function openSettingsTab(tab) { switchView('settings'); switchSettingsTab(tab); }
@@ -2830,6 +3118,7 @@ function switchSettingsTab(tab) {
   document.querySelectorAll('.settings-tab').forEach(b => b.classList.toggle('active', b.dataset.stab === tab));
   document.querySelectorAll('.settings-pane').forEach(p => p.classList.toggle('active', p.id === 'stPane-' + tab));
   renderSettings();
+  renderMoreView();
 }
 
 /* ==================== VIEW 1: OVERVIEW ==================== */
@@ -3065,13 +3354,36 @@ function renderGroupedAccounts(t) {
         </div>
       </div>
       <div class="acc-group-body">
-        <div class="table-wrap">
+        <div class="table-wrap desktop-acc-table">
           <table>
             <thead>
               <tr><th>账户名称</th><th>币种</th><th class="num">原币种余额</th><th class="num">折合人民币 (¥)</th><th class="num">操作</th></tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
+        </div>
+        <div class="mobile-acc-list">
+          ${accs.length ? accs.map(acc => {
+            const cny = toCNY(acc);
+            const isDebt = cat.scope === 'debt';
+            const cMeta = state.currencies.find(x => x.code === acc.curr);
+            const sym = cMeta ? cMeta.symbol : acc.curr + ' ';
+            const valColor = isDebt ? (cny < 0 ? 'var(--green)' : 'var(--red)') : 'var(--text)';
+            const primaryTxt = isDebt
+              ? (acc.amount < 0 ? `多还 +${sym}${Math.abs(acc.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}` : `待还 ${sym}${Number(acc.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`)
+              : `${sym}${Number(acc.amount).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+            const subTxt = acc.curr !== 'CNY' ? `≈ ${fmtMoney(cny)}` : '';
+            return `<div class="m-acc-row" onclick="openMobileAccModal(${acc.id})">
+              <div class="m-acc-left">
+                <div class="m-acc-name">${escapeHtml(acc.name)}</div>
+                <div class="m-acc-sub">${escapeHtml(acc.curr)} · 点击更正或编辑</div>
+              </div>
+              <div class="m-acc-right">
+                <div class="m-acc-val sensitive" style="color:${valColor}">${primaryTxt}</div>
+                ${subTxt ? `<div class="m-acc-cny sensitive">${subTxt}</div>` : ''}
+              </div>
+            </div>`;
+          }).join('') : `<div style="text-align:center;color:var(--text-muted);padding:14px;font-size:12px;">该分类暂无账户</div>`}
         </div>
       </div>
     `;
@@ -3206,6 +3518,35 @@ function openEditAccountModal(id) {
   document.getElementById('editAccModal').classList.add('open');
   setTimeout(() => document.getElementById('editAccName').focus(), 40);
 }
+
+function openMobileAccModal(id) {
+  const acc = state.accounts.find(a => a.id === id); if (!acc) return;
+  const cat = getCategory(acc.cat);
+  document.getElementById('mAccEditId').value = acc.id;
+  document.getElementById('mAccModalTitle').textContent = acc.name;
+  document.getElementById('mAccMetaText').textContent = `分类：${cat.label} · 币种：${acc.curr}${cat.scope === 'debt' ? '（支持填负数表示信用卡多还）' : ''}`;
+  document.getElementById('mAccAmtLabel').textContent = `最新余额 (${acc.curr})`;
+  document.getElementById('mAccAmtInput').value = acc.amount;
+  document.getElementById('mobileAccModal').classList.add('open');
+}
+function closeMobileAccModal() { document.getElementById('mobileAccModal').classList.remove('open'); }
+function saveMobileAccBalance() {
+  const id = parseInt(document.getElementById('mAccEditId').value, 10);
+  const val = document.getElementById('mAccAmtInput').value;
+  closeMobileAccModal();
+  updateAccountAmount(id, val);
+}
+function openEditFromMobileAcc() {
+  const id = parseInt(document.getElementById('mAccEditId').value, 10);
+  closeMobileAccModal();
+  openEditAccountModal(id);
+}
+function deleteFromMobileAcc() {
+  const id = parseInt(document.getElementById('mAccEditId').value, 10);
+  closeMobileAccModal();
+  deleteAccount(id);
+}
+
 function closeEditAccModal() { document.getElementById('editAccModal').classList.remove('open'); }
 function saveEditAccount() {
   const id = parseInt(document.getElementById('editAccId').value, 10);
@@ -3514,6 +3855,65 @@ function getBaseAccountsForMonth(month) {
   });
 }
 
+
+const BATCH_DRAFT_KEY = 'lc_asset_manager_drafts_v1';
+function loadBatchDrafts() {
+  try {
+    const raw = localStorage.getItem(BATCH_DRAFT_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {};
+}
+function saveBatchDraftForCurrentMonth() {
+  const month = document.getElementById('batchMonth')?.value;
+  if (!month) return;
+  const drafts = loadBatchDrafts();
+  const accInputs = {};
+  document.querySelectorAll('#batchAccountGrid input[id^="bInput_"]').forEach(el => {
+    const id = el.id.replace('bInput_', '');
+    accInputs[id] = el.value;
+  });
+  drafts[month] = {
+    updatedAt: Date.now(),
+    accounts: accInputs,
+    income: document.getElementById('batchIncome')?.value ?? '',
+    bonusIn: document.getElementById('batchBonusIn')?.value ?? '',
+    invPnl: document.getElementById('batchInvPnl')?.value ?? '',
+    note: document.getElementById('batchNote')?.value ?? ''
+  };
+  try { localStorage.setItem(BATCH_DRAFT_KEY, JSON.stringify(drafts)); } catch (e) {}
+  updateBatchDraftBadge(month);
+}
+function clearBatchDraftForMonth(month) {
+  if (!month) return;
+  const drafts = loadBatchDrafts();
+  if (drafts[month]) {
+    delete drafts[month];
+    try { localStorage.setItem(BATCH_DRAFT_KEY, JSON.stringify(drafts)); } catch (e) {}
+  }
+  updateBatchDraftBadge(month);
+}
+function updateBatchDraftBadge(month) {
+  const badge = document.getElementById('batchDraftBadge');
+  if (!badge) return;
+  const drafts = loadBatchDrafts();
+  const hasDraft = !!(month && drafts[month]);
+  const hasSaved = state.history.some(h => h.month === month);
+  if (hasDraft) {
+    badge.style.display = 'inline-block';
+    badge.style.background = 'var(--amber-soft)';
+    badge.style.color = 'var(--amber)';
+    badge.textContent = '草稿已自动保存';
+  } else if (hasSaved) {
+    badge.style.display = 'inline-block';
+    badge.style.background = 'var(--green-soft)';
+    badge.style.color = 'var(--green)';
+    badge.textContent = '本期已盘点';
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
 function renderBatchGrid() {
   const mInput = document.getElementById('batchMonth');
   if (!mInput.value) mInput.value = getCurrentYM();
@@ -3575,8 +3975,31 @@ function renderBatchGrid() {
   if (incEl && !incEl.dataset.touched) incEl.value = defInc;
 
   syncBatchPeriodDefaults();
+  // Restore unsaved draft for this month if present
+  const drafts = loadBatchDrafts();
+  const d = drafts[month];
+  if (d) {
+    if (d.accounts) {
+      Object.entries(d.accounts).forEach(([accId, val]) => {
+        const el = document.getElementById('bInput_' + accId);
+        if (el) {
+          el.value = val;
+          onBatchFieldChange(parseInt(accId, 10), true);
+        }
+      });
+    }
+    if (d.income !== undefined && d.income !== '') {
+      const incEl2 = document.getElementById('batchIncome');
+      if (incEl2) { incEl2.value = d.income; incEl2.dataset.touched = '1'; }
+    }
+    if (d.bonusIn !== undefined && d.bonusIn !== '') document.getElementById('batchBonusIn').value = d.bonusIn;
+    if (d.invPnl !== undefined && d.invPnl !== '') document.getElementById('batchInvPnl').value = d.invPnl;
+    if (d.note !== undefined) document.getElementById('batchNote').value = d.note;
+  }
+  updateBatchDraftBadge(month);
   applyBatchChangedFilter();
   updateBatchPreview();
+  if (!skipDraftSave) saveBatchDraftForCurrentMonth();
 }
 
 function onBatchMonthChange() {
@@ -3601,11 +4024,13 @@ function syncBatchPeriodDefaults() {
 }
 
 function resetBatchInputs() {
+  clearBatchDraftForMonth(document.getElementById('batchMonth')?.value);
   document.getElementById('batchOnlyChangedToggle').checked = false;
   renderBatchGrid();
+  showToast('已还原参考余额并清除本月草稿');
 }
 
-function onBatchFieldChange(id) {
+function onBatchFieldChange(id, skipDraftSave = false) {
   const item = document.getElementById('bItem_' + id);
   const input = document.getElementById('bInput_' + id);
   const diffEl = document.getElementById('bDiff_' + id);
@@ -3860,6 +4285,7 @@ function submitBatchCheckin() {
   addLog(logMsg);
   recordTransaction({ type: 'checkin', month, path: logMsg, amount: snap.coreNet, curr: 'CNY', cnyAmount: snap.coreNet, isBonus: extraBonus > 0, note: rec.note });
   document.getElementById('batchNote').value = '';
+  clearBatchDraftForMonth(month);
   saveState(isBackfill ? `${month} 历史快照已更新并重算相邻期间` : `${month} 全部账户已同步并存档`);
   renderAll();
 }
@@ -5200,7 +5626,7 @@ function setShowDecimals(flag) {
 
 /* ==================== EXPORTS (CLEAN SANITIZED) & TRANSACTIONAL IMPORT ==================== */
 function closeAllModals() {
-  ['actionModal','monthlyModal','txModal','editAccModal','editMemoModal','editHistModal','categoryModal','currencyModal','schemeModal','canvasModal','confirmModal','cloudModal']
+  ['actionModal','monthlyModal','txModal','editAccModal','editMemoModal','editHistModal','categoryModal','currencyModal','schemeModal','canvasModal','confirmModal','cloudModal','mobileAccModal']
     .forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('open'); });
 }
 
@@ -5719,7 +6145,14 @@ document.addEventListener('input', e => {
 
 /* ==================== GITHUB SECRET GIST CLOUD SYNC ==================== */
 const CLOUD_STORAGE_KEY = 'lc_asset_manager_cloud_v1';
+const CLOUD_PRE_BACKUP_KEY = 'lc_asset_manager_pre_pull_backup';
 const CLOUD_GIST_FILENAME = 'lc-ledger-sync.json';
+let _pendingCloudPull = null;
+
+function _fmtTs(ts) {
+  if (!ts) return '暂无记录';
+  try { return new Date(ts).toLocaleString('zh-CN', { hour12: false }); } catch (e) { return '暂无记录'; }
+}
 
 function loadCloudConfig() {
   try {
@@ -5732,6 +6165,9 @@ function saveCloudConfig(cfg) {
   try { localStorage.setItem(CLOUD_STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
 }
 function openCloudModal() {
+  _pendingCloudPull = null;
+  const pv = document.getElementById('cloudPullPreview');
+  if (pv) pv.classList.remove('show');
   const cfg = loadCloudConfig();
   document.getElementById('cloudTokenInput').value = cfg.token || '';
   document.getElementById('cloudGistIdInput').value = cfg.gistId || '';
@@ -5739,15 +6175,22 @@ function openCloudModal() {
   document.getElementById('cloudModal').classList.add('open');
 }
 function closeCloudModal() {
+  _pendingCloudPull = null;
   document.getElementById('cloudModal').classList.remove('open');
+}
+function cancelCloudPullPreview() {
+  _pendingCloudPull = null;
+  const pv = document.getElementById('cloudPullPreview');
+  if (pv) pv.classList.remove('show');
 }
 function updateCloudStatusUI(cfg) {
   const box = document.getElementById('cloudStatusBox');
   if (!box) return;
+  const localTime = _fmtTs(state.savedAt);
   if (!cfg.token) {
-    box.innerHTML = '尚未配置密钥。在 GitHub 生成勾选了 <strong>gist</strong> 权限的 Token 填入上方即可使用。';
+    box.innerHTML = `本机最后修改：<strong>${localTime}</strong><br>尚未配置密钥，填写勾选了 <strong>gist</strong> 权限的 Token 后即可同步。`;
   } else {
-    box.innerHTML = `已配置本机密钥 · 片段 ID：<strong>${cfg.gistId ? escapeHtml(cfg.gistId.slice(0, 12)) + '...' : '待自动绑定'}</strong><br>上次同步：${cfg.lastSync || '暂无记录'}`;
+    box.innerHTML = `本机最后修改：<strong>${localTime}</strong><br>上次同步：${cfg.lastSync || '暂无记录'} · 片段 ID：${cfg.gistId ? escapeHtml(cfg.gistId.slice(0, 10)) + '...' : '待绑定'}`;
   }
 }
 function saveCloudConfigOnly() {
@@ -5756,13 +6199,16 @@ function saveCloudConfigOnly() {
   const cfg = { ...loadCloudConfig(), token, gistId };
   saveCloudConfig(cfg);
   updateCloudStatusUI(cfg);
+  renderMoreView();
   showToast('云同步配置已保存到本机');
 }
 function clearCloudConfig() {
   localStorage.removeItem(CLOUD_STORAGE_KEY);
   document.getElementById('cloudTokenInput').value = '';
   document.getElementById('cloudGistIdInput').value = '';
+  cancelCloudPullPreview();
   updateCloudStatusUI({ token: '', gistId: '', lastSync: '' });
+  renderMoreView();
   showToast('已清除本机保存的 GitHub 密钥');
 }
 
@@ -5787,12 +6233,13 @@ async function cloudPush() {
   const token = document.getElementById('cloudTokenInput').value.trim();
   let gistId = document.getElementById('cloudGistIdInput').value.trim();
   if (!token) return showToast('请先填写 GitHub Token', true);
+  cancelCloudPullPreview();
   _setCloudBusy(true);
   try {
     if (!gistId) gistId = await _findExistingSyncGist(token);
     state.savedAt = Date.now();
     const payload = {
-      description: 'LC 资产管家私有同步存档（请勿公开）',
+      description: 'LC 资产管家同步存档（请勿公开）',
       public: false,
       files: { [CLOUD_GIST_FILENAME]: { content: JSON.stringify(state) } }
     };
@@ -5814,7 +6261,8 @@ async function cloudPush() {
     saveCloudConfig(cfg);
     document.getElementById('cloudGistIdInput').value = data.id;
     updateCloudStatusUI(cfg);
-    showToast('已加密上传至 GitHub 私有云');
+    renderMoreView();
+    showToast('已上传到 GitHub Gist');
   } catch (err) {
     showToast(err.message || '云端上传失败，请检查网络连接', true);
   } finally {
@@ -5822,18 +6270,18 @@ async function cloudPush() {
   }
 }
 
-async function cloudPull() {
+async function cloudPullPreview() {
   const token = document.getElementById('cloudTokenInput').value.trim();
   let gistId = document.getElementById('cloudGistIdInput').value.trim();
   if (!token) return showToast('请先填写 GitHub Token', true);
   _setCloudBusy(true);
   try {
     if (!gistId) gistId = await _findExistingSyncGist(token);
-    if (!gistId) throw new Error('云端暂未找到同步存档，请先在有数据的设备点「上传到云端」');
+    if (!gistId) throw new Error('云端暂未找到同步存档，请先在有数据的设备点「上传本机账本」');
     const res = await fetch(`https://api.github.com/gists/${gistId}`, {
       headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
     });
-    if (!res.ok) throw new Error('拉取失败（HTTP ' + res.status + '）');
+    if (!res.ok) throw new Error('读取失败（HTTP ' + res.status + '）');
     const data = await res.json();
     const fileObj = data.files && data.files[CLOUD_GIST_FILENAME];
     if (!fileObj || !fileObj.content) throw new Error('云端存档文件为空');
@@ -5841,22 +6289,44 @@ async function cloudPull() {
     const candidate = mergeDefaults(parsed);
     const err = validateStateStrict(candidate);
     if (err) throw new Error('云端数据校验未通过：' + err);
-    state = candidate;
-    clearUndoStack();
-    saveState();
-    applyAppearance(); loadSalaryDefaultsToInputs(); syncForecastControls(); renderAll(); syncRangeSliderFills();
-    const nowStr = new Date().toLocaleString('zh-CN', { hour12: false });
-    const cfg = { token, gistId, lastSync: nowStr + '（拉取）' };
-    saveCloudConfig(cfg);
+
+    const cloudTot = computeTotalsFor(candidate);
+    const localTot = computeTotals();
+    const cloudTs = candidate.savedAt || (data.updated_at ? Date.parse(data.updated_at) : 0);
+    _pendingCloudPull = { candidate, token, gistId };
+
+    const diffEl = document.getElementById('cloudPullDiffRows');
+    diffEl.innerHTML = `
+      <div class="cloud-diff-row"><span>云端存档时间</span><strong>${_fmtTs(cloudTs)}</strong></div>
+      <div class="cloud-diff-row"><span>云端账本概况</span><strong class="sensitive">${candidate.accounts.length} 个账户 · 核心 ${fmtMoney(cloudTot.coreNet, 0)}</strong></div>
+      <div class="cloud-diff-row"><span>本机修改时间</span><span>${_fmtTs(state.savedAt)}</span></div>
+      <div class="cloud-diff-row"><span>本机账本概况</span><span class="sensitive">${state.accounts.length} 个账户 · 核心 ${fmtMoney(localTot.coreNet, 0)}</span></div>
+    `;
     document.getElementById('cloudGistIdInput').value = gistId;
-    updateCloudStatusUI(cfg);
-    showToast('已从 GitHub 私有云拉取最新账本');
-    closeCloudModal();
+    document.getElementById('cloudPullPreview').classList.add('show');
   } catch (err) {
-    showToast(err.message || '云端拉取失败，请检查网络连接', true);
+    showToast(err.message || '云端读取失败，请检查网络连接', true);
   } finally {
     _setCloudBusy(false);
   }
+}
+
+function confirmCloudPullReplace() {
+  if (!_pendingCloudPull) return;
+  const { candidate, token, gistId } = _pendingCloudPull;
+  try { localStorage.setItem(CLOUD_PRE_BACKUP_KEY, JSON.stringify(state)); } catch (e) {}
+  pushUndo();
+  state = candidate;
+  saveState();
+  applyAppearance(); loadSalaryDefaultsToInputs(); syncForecastControls(); renderAll(); syncRangeSliderFills();
+  const nowStr = new Date().toLocaleString('zh-CN', { hour12: false });
+  const cfg = { token, gistId, lastSync: nowStr + '（拉取）' };
+  saveCloudConfig(cfg);
+  updateCloudStatusUI(cfg);
+  renderMoreView();
+  cancelCloudPullPreview();
+  showToast('已用云端账本替换本机数据（已留替换前备份）');
+  closeCloudModal();
 }
 
 // Boot sequence
