@@ -1668,6 +1668,10 @@
   .vault-mini-acts { display: inline-flex; gap: 4px; flex-shrink: 0; }
   .vault-mini-acts button { padding: 3px 7px; font-size: 11px; border-radius: 6px; }
 
+
+  .tpl-add-grid { display:grid; grid-template-columns: 1fr 90px 100px 1.2fr 1fr auto auto; gap:8px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); align-items:center; }
+  @media (max-width: 768px) { .tpl-add-grid { grid-template-columns: 1fr 1fr; } .tpl-add-grid button { grid-column: 1 / -1; justify-content: center; } }
+
 </style>
 </head>
 <body>
@@ -1997,7 +2001,7 @@
           <div class="checkin-bar">
             <div class="form-field">
               <label>本期总入账<i class="info-tip" data-tip="当期实际到账的工资、补贴、提成等全部收入合计">i</i></label>
-              <input type="number" id="batchIncome" class="field-input" value="0" step="100" oninput="updateBatchPreview(); saveBatchDraftForCurrentMonth();">
+              <input type="number" id="batchIncome" class="field-input" value="0" step="100" oninput="this.dataset.touched='1'; updateBatchPreview(); saveBatchDraftForCurrentMonth();">
             </div>
             <div class="form-field">
               <label>含待收奖金<i class="info-tip" data-tip="本期入账中属于预测页「待收奖金/提成」的金额，提交后将自动冲减待收余额，防止重复计算">i</i></label>
@@ -2361,7 +2365,7 @@
 
             <div class="slider-group">
               <div class="slider-head"><span>当前月均入账</span><span class="slider-val sensitive" id="valBaseNow"></span></div>
-              <input type="range" id="slBaseNow" min="3000" max="15000" step="100" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
+              <input type="range" id="slBaseNow" min="0" max="15000" step="100" value="0" oninput="onForecastInput()" onchange="commitForecastChange()">
             </div>
 
             <div class="slider-group">
@@ -2476,7 +2480,7 @@
               <div class="kpi-sub" id="subKpiAuto">自动续费 0 项</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-label">7天内到期 / 试用提醒</div>
+              <div class="kpi-label">临期提醒</div>
               <div class="kpi-value text-red" id="subKpiAlert">0 项</div>
               <div class="kpi-sub" id="subKpiAlertSub">无近期到期项</div>
             </div>
@@ -2486,9 +2490,11 @@
             <div class="card-header">
               <div>
                 <div class="card-title">我的订阅清单</div>
-                <div class="card-subtitle">支持 AI 工具、视频会员、云服务等多币种摊算与试用期预警</div>
+                <div class="card-subtitle">自动续费与单次买断分离核算 · 按服务截止日精准倒计时提醒</div>
               </div>
               <div class="controls-bar">
+                <input type="text" id="subSearchInput" class="field-input" style="width:140px; padding:5px 9px;" placeholder="搜服务 / 备注..." oninput="renderSubscriptions()">
+                <select id="subChannelFilter" class="field-select" style="width:128px; padding:5px 8px;" onchange="renderSubscriptions()"><option value="">全部扣款渠道</option></select>
                 <button class="btn-primary" onclick="openSubModal(null)">+ 添加订阅</button>
               </div>
             </div>
@@ -2772,7 +2778,7 @@
                 <tbody id="tplTableBody"></tbody>
               </table>
             </div>
-            <div style="display:grid; grid-template-columns: 1fr 90px 100px 1.2fr 1fr auto auto; gap:8px; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); align-items:center;">
+            <div class="tpl-add-grid">
               <input type="text" id="tplNewLabel" class="field-input" placeholder="按钮名，如：发底薪">
               <select id="tplNewDir" class="field-select"><option value="1">收入 +</option><option value="-1">支出 -</option></select>
               <input type="number" id="tplNewAmt" class="field-input" placeholder="金额" step="10">
@@ -3502,7 +3508,7 @@
 
 <!-- ==================== SUBSCRIPTION MODAL ==================== -->
 <div class="modal-backdrop" id="subModal" onclick="if(event.target===this) closeSubModal()">
-  <div class="modal-box" style="max-width:480px;">
+  <div class="modal-box" style="max-width:500px;">
     <div class="modal-head">
       <h3 id="subModalTitle">添加订阅服务</h3>
       <button class="del-btn" style="font-size:15px;" onclick="closeSubModal()">✕</button>
@@ -3511,18 +3517,23 @@
       <input type="hidden" id="subEditId">
       <div class="form-field" style="margin-bottom:10px;">
         <label>服务名称</label>
-        <input type="text" id="subName" class="field-input" placeholder="如：Gemini Advanced / B站大会员 / iCloud">
+        <input type="text" id="subName" class="field-input" placeholder="如：Gemini / ChatGPT / Apple Music">
       </div>
+      <div class="seg-switch" style="margin-bottom:12px;">
+        <button class="seg-btn active" id="subModeAutoBtn" onclick="setSubPayMode('auto')">持续自动续费</button>
+        <button class="seg-btn" id="subModeFixedBtn" onclick="setSubPayMode('fixed')">单次已付 / 买断期限</button>
+      </div>
+      <input type="hidden" id="subPayMode" value="auto">
       <div class="form-grid-3">
         <div class="form-field">
-          <label>金额</label>
-          <input type="number" id="subAmt" class="field-input" step="0.01" placeholder="例如 20">
+          <label id="subAmtLabel">每期金额</label>
+          <input type="number" id="subAmt" class="field-input" step="0.01" placeholder="例如 30">
         </div>
         <div class="form-field">
           <label>币种</label>
           <select id="subCurr" class="field-select"></select>
         </div>
-        <div class="form-field">
+        <div class="form-field" id="subCycleWrap">
           <label>计费周期</label>
           <select id="subCycle" class="field-select">
             <option value="monthly">按月付</option>
@@ -3530,29 +3541,47 @@
             <option value="yearly">按年付</option>
           </select>
         </div>
+        <div class="form-field" id="subFixedMonthsWrap" style="display:none;">
+          <label>已付时长(月)</label>
+          <input type="number" id="subFixedMonths" class="field-input" min="1" max="120" step="1" value="1" placeholder="如 1 / 3 / 12">
+        </div>
       </div>
       <div class="form-grid-2">
         <div class="form-field">
-          <label>下次扣款 / 到期日</label>
-          <input type="date" id="subNextDate" class="field-input">
+          <label id="subEndDateLabel">服务截止 / 计划停订日<i class="info-tip" data-tip="已付清的到期日，或优惠/试用期结束打算停订的日期；长期续费可留空">i</i></label>
+          <input type="date" id="subEndDate" class="field-input">
+        </div>
+        <div class="form-field" id="subNextBillWrap">
+          <label>下次扣款日<i class="info-tip" data-tip="仅用于记录自动续费的下一次扣款日期，与服务截止日完全独立">i</i></label>
+          <input type="date" id="subNextBillDate" class="field-input">
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field">
+          <label>截止前提醒</label>
+          <select id="subRemindDays" class="field-select">
+            <option value="0">不提醒</option>
+            <option value="3">提前 3 天</option>
+            <option value="7" selected>提前 7 天</option>
+            <option value="15">提前 15 天</option>
+            <option value="30">提前 30 天</option>
+          </select>
         </div>
         <div class="form-field">
           <label>扣款渠道 / 绑卡</label>
-          <input type="text" id="subPayMethod" class="field-input" placeholder="如：微信自动扣 / 港卡">
+          <input type="text" id="subPayMethod" class="field-input" placeholder="如：Apple订阅 / 港卡 / 微信">
         </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <label class="toggle-label"><input type="checkbox" id="subAutoRenew" checked><span>自动续费</span></label>
-        <label class="toggle-label" style="border-color:rgba(var(--neg-rgb),0.4);"><input type="checkbox" id="subIsTrial"><span>试用期 / 即将涨价</span></label>
+      <div class="form-field" style="margin-bottom:10px;">
+        <label>到期处理说明 / 备注</label>
+        <input type="text" id="subNote" class="field-input" placeholder="如：3个月优惠到期后涨价，务必提前取消">
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <label class="toggle-label"><input type="checkbox" id="subActive" checked><span>生效中</span></label>
-      </div>
-      <div class="form-field" style="margin-bottom:14px;">
-        <label>备注</label>
-        <input type="text" id="subNote" class="field-input" placeholder="如：3个月试用后涨至$20，记得提前取消">
-      </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button onclick="closeSubModal()">取消</button>
-        <button class="btn-primary" onclick="saveSubModal()">保存订阅</button>
+        <div style="display:flex; gap:8px;">
+          <button onclick="closeSubModal()">取消</button>
+          <button class="btn-primary" onclick="saveSubModal()">保存订阅</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4284,10 +4313,7 @@ function switchView(name, btn) {
   document.body.classList.toggle('in-more-subpage', isMoreSub);
   const navBtn = btn || document.querySelector(`.nav-item[data-view="${name}"]`);
   if (navBtn) navBtn.classList.add('active');
-  if (isMoreSub) {
-    const moreBtn = document.querySelector('.nav-item[data-view="more"]');
-    if (moreBtn) moreBtn.classList.add('active');
-  }
+
   const [h, d] = VIEW_META[name] || ['', ''];
   document.getElementById('viewHeading').textContent = h;
   document.getElementById('viewDesc').textContent = d;
@@ -4910,11 +4936,12 @@ function applyTransfer() {
   const fromCnyC = Math.round(amtC * getCurrencyRate(from.curr));
   const toCnyC = Math.round(targetC * getCurrencyRate(to.curr));
 
-  // Cross-scope flow tracking (e.g. broad -> core deposit refund, or core -> broad)
+  // Cross-scope flow tracking (includes broad -> debt repayment!)
   let scopeDeltaCny = 0;
-  if (fromCat.scope === 'broad' && toCat.scope === 'core') scopeDeltaCny = fromCents(toCnyC);
+  if (fromCat.scope === 'broad' && (toCat.scope === 'core' || toCat.scope === 'debt')) scopeDeltaCny = fromCents(toCnyC);
   else if (fromCat.scope === 'core' && toCat.scope === 'broad') scopeDeltaCny = -fromCents(fromCnyC);
 
+  const rollbackSnap = structuredClone({ accounts: state.accounts, logs: state.logs, transactions: state.transactions });
   if (toCat.scope === 'debt') {
     to.amount = fromCents(toCents(to.amount) - targetC);
     const overTag = to.amount < 0 ? `（产生溢缴款 ${Math.abs(to.amount)} ${to.curr}）` : '';
@@ -4928,15 +4955,22 @@ function applyTransfer() {
     addLog(`互转：${from.name} → ${to.name} ${fromCents(amtC)} ${from.curr}${crossTxt}${scopeTxt}${note ? ' ('+note+')' : ''}`);
     recordTransaction({ type: 'transfer', path: `${from.name} → ${to.name}`, amount: fromCents(amtC), curr: from.curr, cnyAmount: fromCents(fromCnyC), scopeDeltaCny, note });
   }
+  if (!saveState('双边记账已完成')) {
+    state.accounts = rollbackSnap.accounts; state.logs = rollbackSnap.logs; state.transactions = rollbackSnap.transactions;
+    undoStack.pop(); persistUndoStack();
+    return;
+  }
   document.getElementById('tAmount').value = ''; document.getElementById('tReceived').value = ''; document.getElementById('tNote').value = '';
-  saveState('双边记账已完成'); renderAll(); closeActionModal();
+  renderAll(); closeActionModal();
 }
 
 function updateFlowUI() {
   const acc = state.accounts.find(a => a.id === parseInt(document.getElementById('fAcc').value, 10));
   const dirSel = document.getElementById('fDir');
-  const isDebt = acc && isDebtAcc(acc);
-  const curVal = dirSel.value || '1';
+  const isDebt = !!(acc && isDebtAcc(acc));
+  const prevWasDebt = dirSel.dataset.wasDebt === '1';
+  const curVal = (dirSel.dataset.wasDebt !== undefined && prevWasDebt !== isDebt) ? '1' : (dirSel.value || '1');
+  dirSel.dataset.wasDebt = isDebt ? '1' : '0';
   if (isDebt) {
     dirSel.options[0].text = '刷卡消费 / 新增分期（欠款增加，净资产减少）';
     dirSel.options[1].text = '消费退款 / 优惠减免（欠款减少，净资产增加）';
@@ -4955,8 +4989,12 @@ function updateFlowUI() {
 function applyQuickTemplate(tplId) {
   const t = (state.settings.quickTemplates || []).find(x => x.id === tplId);
   if (!t) return;
-  if (t.accId && state.accounts.some(a => a.id === t.accId)) {
-    document.getElementById('fAcc').value = String(t.accId);
+  if (t.accId) {
+    if (state.accounts.some(a => a.id === t.accId)) {
+      document.getElementById('fAcc').value = String(t.accId);
+    } else {
+      showToast(`模板「${t.label}」原绑定账户已删除，请先在上方手动选择目标账户`, true);
+    }
   }
   document.getElementById('fDir').value = String(t.dir);
   document.getElementById('fAmount').value = t.amount;
@@ -5001,10 +5039,15 @@ function applyFlow() {
     addLog(`${dir > 0 ? '收入' : '支出'}：${acc.name} ${dir > 0 ? '+' : '-'}${amtVal} ${acc.curr}${note ? ' ('+note+')' : ''}${bonusTag}`);
     recordTransaction({ type: 'flow', path: `${dir > 0 ? '收入' : '支出'} · ${acc.name}`, amount: dir * amtVal, curr: acc.curr, cnyAmount: dir * cnyVal, isBonus, note });
   }
+  if (!saveState(isDebt ? '欠款变动已记录' : '单边记账已入账')) {
+    const prev = undoStack.pop();
+    if (prev) { state.accounts = prev.accounts; state.logs = prev.logs; state.transactions = prev.transactions; state.forecast.bonusReceived = prev.bonusReceived || 0; }
+    persistUndoStack();
+    return;
+  }
   document.getElementById('fAmount').value = '';
   document.getElementById('fNote').value = '';
   document.getElementById('fIsBonus').checked = false;
-  saveState(isDebt ? '欠款变动已记录' : '单边记账已入账');
   renderAll();
   closeActionModal();
 }
@@ -5036,8 +5079,13 @@ function applyCalibration() {
   }
   addLog(`市值校准：${acc.name} → ${acc.amount}（${diff >= 0 ? '+' : ''}${diff.toFixed(2)}）`);
   recordTransaction({ type: 'calib', path: `市值校准 · ${acc.name}`, amount: diff, curr: acc.curr, cnyAmount: cnyDiff, isInvestPnl: !!(cat.isInvestment && cat.scope === 'core'), note: `校准至 ${acc.amount}` });
+  if (!saveState(cat.isInvestment ? '最新市值已校准（已计入本月投资盈亏）' : '账户余额已校准')) {
+    const prev = undoStack.pop();
+    if (prev) { state.accounts = prev.accounts; state.logs = prev.logs; state.transactions = prev.transactions; state.calibPnlByMonth = prev.calibPnlByMonth || {}; }
+    persistUndoStack();
+    return;
+  }
   document.getElementById('cNewVal').value = '';
-  saveState(cat.isInvestment ? '最新市值已校准（已计入本月投资盈亏）' : '账户余额已校准');
   renderAll(); closeActionModal();
 }
 
@@ -5106,11 +5154,13 @@ function saveBatchDraftForCurrentMonth() {
   if (!month) return;
   const drafts = loadBatchDrafts();
   const accInputs = {};
+  const accBases = {};
   document.querySelectorAll('#batchAccountGrid input[id^="bInput_"]').forEach(el => {
     const item = el.closest('.batch-item');
     if (el.dataset.dirty === '1' || (item && item.classList.contains('changed'))) {
       const id = el.id.replace('bInput_', '');
       accInputs[id] = el.value;
+      if (item) accBases[id] = item.dataset.baseAmt;
     }
   });
   const incEl = document.getElementById('batchIncome');
@@ -5121,6 +5171,8 @@ function saveBatchDraftForCurrentMonth() {
     updatedAt: Date.now(),
     dirtyOnly: true,
     accounts: accInputs,
+    bases: accBases,
+    incomeTouched: incEl?.dataset.touched === '1',
     income: incEl?.dataset.touched === '1' ? incEl.value : undefined,
     bonusIn: bonusEl?.dataset.touched === '1' ? bonusEl.value : undefined,
     invPnl: invEl?.dataset.touched === '1' ? invEl.value : undefined,
@@ -5241,10 +5293,15 @@ function renderBatchGrid() {
       Object.entries(d.accounts).forEach(([accId, val]) => {
         const el = document.getElementById('bInput_' + accId);
         if (el) {
-          // If legacy full-table draft, only apply if different from base; if dirtyOnly, always apply
           const item = el.closest('.batch-item');
-          const baseV = item ? item.dataset.baseAmt : '';
-          if (d.dirtyOnly || String(val) !== String(baseV)) {
+          const curBase = item ? item.dataset.baseAmt : '';
+          const draftBase = d.bases ? d.bases[accId] : undefined;
+          if (draftBase !== undefined && String(draftBase) !== String(curBase)) {
+            const diffEl = document.getElementById('bDiff_' + accId);
+            if (diffEl) { diffEl.style.color = 'var(--amber)'; diffEl.textContent = `实时已变，已忽略旧草稿(${val})`; }
+            return;
+          }
+          if (d.dirtyOnly || String(val) !== String(curBase)) {
             el.value = val;
             el.dataset.dirty = '1';
             onBatchFieldChange(parseInt(accId, 10), true);
@@ -5252,8 +5309,8 @@ function renderBatchGrid() {
         }
       });
     }
-    if (d.income !== undefined && d.income !== '') {
-      if (incEl) { incEl.value = d.income; incEl.dataset.touched = '1'; }
+    if (d.incomeTouched || (d.income !== undefined && d.income !== '')) {
+      if (incEl) { incEl.value = d.income != null ? d.income : ''; incEl.dataset.touched = '1'; }
     }
     if (d.bonusIn !== undefined && d.bonusIn !== '') {
       if (bonusEl) { bonusEl.value = d.bonusIn; bonusEl.dataset.touched = '1'; }
@@ -5282,7 +5339,14 @@ function syncBatchPeriodDefaults() {
   const prevM = prev ? prev.month : null;
 
   const invEl = document.getElementById('batchInvPnl');
-  if (invEl) invEl.value = (existing && existing.invPnl != null) ? existing.invPnl : getPeriodCalibPnl(prevM, month);
+  if (invEl) {
+    const autoPnl = getPeriodCalibPnl(prevM, month);
+    const manualExtra = (existing && existing.invPnlExtra != null)
+      ? existing.invPnlExtra
+      : (existing && existing.invPnl != null ? fromCents(toCents(existing.invPnl) - toCents(autoPnl)) : 0);
+    invEl.value = fromCents(toCents(autoPnl) + toCents(manualExtra));
+    invEl.dataset.autoPnl = String(autoPnl);
+  }
 
   const bonusEl = document.getElementById('batchBonusIn');
   if (bonusEl) {
@@ -5564,6 +5628,7 @@ function submitBatchCheckin() {
     bonusIn: bonusIn,
     bonusExtra: newBonusExtra,
     invPnl: fromCents(toCents(invPnl)),
+    invPnlExtra: fromCents(toCents(invPnl) - toCents(parseFloat(document.getElementById("batchInvPnl")?.dataset.autoPnl) || 0)),
     fxPnl: fromCents(fxRes.cents),
     fxUncertain: fxRes.uncertain,
     scopeDelta: fromCents(toCents(scopeDelta)),
@@ -5605,7 +5670,18 @@ function renderHistory() {
   const list = [...state.history].sort((a, b) => a.month.localeCompare(b.month));
   document.getElementById('navHistCount').textContent = `${list.length}期`;
   document.getElementById('histCount').textContent = `${list.length} 期`;
-  if (!list.length) return;
+  if (!list.length) {
+    document.getElementById('histRange').textContent = '暂无盘点记录';
+    document.getElementById('histLatest').textContent = '¥0';
+    document.getElementById('histMoM').textContent = '完成首期盘点后展示';
+    document.getElementById('histTotalGain').textContent = '¥0';
+    document.getElementById('histGainPct').textContent = '—';
+    document.getElementById('histTableBody').innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text-muted);padding:18px;">暂无月度盘点记录</td></tr>';
+    const mh = document.getElementById('mobileHistList');
+    if (mh) mh.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:16px;font-size:12px;">暂无月度盘点记录</div>';
+    document.getElementById('histSvg').innerHTML = '';
+    return;
+  }
   const first = list[0], last = list[list.length - 1], prev = list.length >= 2 ? list[list.length - 2] : null;
   document.getElementById('histRange').textContent = `${first.month} 至 ${last.month}`;
   document.getElementById('histLatest').textContent = fmtMoney(last.coreNet, 0);
@@ -5797,15 +5873,23 @@ function drawHistoryFlowChart(list) {
 
   const maxAmt = Math.max(5000, ...valid.flatMap(h => [h.income || 0, Math.max(0, h.expense || 0)])) * 1.15;
   const yAmt = v => pad.top + (1 - Math.max(0, v) / maxAmt) * plotH;
-  const yRate = r => pad.top + (1 - Math.max(0, Math.min(100, r)) / 100) * plotH;
+  const allSr = valid.map(h => h.income > 0 ? ((h.income - h.expense) / h.income * 100) : 0);
+  const minSr = Math.min(0, Math.floor(Math.min(...allSr) / 25) * 25);
+  const maxSr = Math.max(100, Math.ceil(Math.max(...allSr) / 25) * 25);
+  const yRate = r => pad.top + (1 - (Math.max(minSr, Math.min(maxSr, r)) - minSr) / Math.max(1, maxSr - minSr)) * plotH;
 
   for (let i = 0; i <= 4; i++) {
     const val = maxAmt * (i / 4), y = yAmt(val);
     svg.appendChild(el('line', { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: 'var(--border)', 'stroke-width': 1 }));
     const tl = el('text', { x: pad.left - 8, y: y + 4, 'text-anchor': 'end', fill: 'var(--text-muted)', 'font-size': 11, class: 'sensitive' });
     tl.textContent = '¥' + Math.round(val).toLocaleString(); svg.appendChild(tl);
-    const tr = el('text', { x: W - pad.right + 8, y: y + 4, 'text-anchor': 'start', fill: 'var(--green)', 'font-size': 10.5 });
-    tr.textContent = `${i * 25}%`; svg.appendChild(tr);
+    const srTick = Math.round(minSr + (maxSr - minSr) * (i / 4));
+    const tr = el('text', { x: W - pad.right + 8, y: y + 4, 'text-anchor': 'start', fill: srTick < 0 ? 'var(--red)' : 'var(--green)', 'font-size': 10.5 });
+    tr.textContent = `${srTick}%`; svg.appendChild(tr);
+  }
+  if (minSr < 0) {
+    const y0 = yRate(0);
+    svg.appendChild(el('line', { x1: pad.left, y1: y0, x2: W - pad.right, y2: y0, stroke: 'var(--text-muted)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
   }
 
   const slotW = plotW / valid.length;
@@ -5982,10 +6066,11 @@ function calcSalary() {
   const mode = document.getElementById('salBaseMode').value;
   const fundRate = parseFloat(document.getElementById('salFundRate').value) || 0.08;
   const deduction = Math.max(0, parseFloat(document.getElementById('salDeduction').value) || 0);
-  const empSocialRate = Math.max(0, parseFloat(document.getElementById('salEmpSocialRate').value) || 24.5) / 100;
-  const minBase = Math.max(1000, parseFloat(document.getElementById('salMinBase').value) || 4900);
-  const maxBase = Math.max(minBase, parseFloat(document.getElementById('salMaxBase').value) || 24042);
-  const persSocialRate = Math.max(0, parseFloat(document.getElementById('salPersSocialRate').value) || 10.5) / 100;
+  const _pNum = (id, def) => { const v = document.getElementById(id).value.trim(); if (v === '') return def; const n = parseFloat(v); return isNaN(n) ? def : Math.max(0, n); };
+  const empSocialRate = _pNum('salEmpSocialRate', 24.5) / 100;
+  const minBase = Math.max(1000, _pNum('salMinBase', 4900));
+  const maxBase = Math.max(minBase, _pNum('salMaxBase', 24042));
+  const persSocialRate = _pNum('salPersSocialRate', 10.5) / 100;
 
   const gross = salMode === 'gross' ? val : solveGrossFromNet(val, mode, fundRate, deduction, empSocialRate, minBase, maxBase, persSocialRate);
   const r = evalFromGross(gross, mode, fundRate, deduction, empSocialRate, minBase, maxBase, persSocialRate);
@@ -6940,10 +7025,10 @@ function saveSalaryDefaults() {
     baseMode: document.getElementById('stSalBaseMode').value,
     fundRate: document.getElementById('stSalFundRate').value,
     deduction: Math.max(0, parseFloat(document.getElementById('stSalDeduction').value) || 0),
-    empSocialRate: Math.max(0, parseFloat(document.getElementById('stSalEmpRate').value) || 24.5),
+    empSocialRate: (() => { const v = document.getElementById('stSalEmpRate').value.trim(); return v === '' ? 24.5 : Math.max(0, parseFloat(v) || 0); })(),
     minBase: Math.max(1000, parseFloat(document.getElementById('stSalMinBase').value) || 4900),
     maxBase: Math.max(4900, parseFloat(document.getElementById('stSalMaxBase').value) || 24042),
-    persSocialRate: Math.max(0, parseFloat(document.getElementById('stSalPersRate').value) || 10.5)
+    persSocialRate: (() => { const v = document.getElementById('stSalPersRate').value.trim(); return v === '' ? 10.5 : Math.max(0, parseFloat(v) || 0); })()
   };
   saveState('算薪默认参数已保存');
 }
@@ -7354,6 +7439,7 @@ function importJSON(ev) {
       if (err) throw new Error(err);
       // All checks passed -> commit atomically & clear stale undo stack
       state = candidate;
+      if (typeof lockVault === 'function') lockVault(false);
       clearUndoStack();
       saveState('备份校验通过并已恢复（旧撤销栈已清空）');
       applyAppearance(); loadSalaryDefaultsToInputs(); syncForecastControls(); renderAll();
@@ -7367,6 +7453,7 @@ function importJSON(ev) {
 function resetDefault() {
   openConfirmModal('重置为初始盘点数据', '确定将所有账户、打卡记录与设置恢复为最初盘点状态吗？建议先导出 JSON 备份。', () => {
     state = mergeDefaults(DEFAULT_STATE);
+    if (typeof lockVault === 'function') lockVault(false);
     clearUndoStack();
     saveState('已重置为初始数据');
     applyAppearance(); loadSalaryDefaultsToInputs(); syncForecastControls(); renderAll();
@@ -7675,8 +7762,15 @@ async function cloudPullPreview() {
     if (!res.ok) throw new Error('读取失败（HTTP ' + res.status + '）');
     const data = await res.json();
     const fileObj = data.files && data.files[CLOUD_GIST_FILENAME];
-    if (!fileObj || !fileObj.content) throw new Error('云端存档文件为空');
-    const parsed = JSON.parse(fileObj.content);
+    if (!fileObj) throw new Error('云端存档文件为空');
+    let rawContent = fileObj.content || '';
+    if (fileObj.truncated && fileObj.raw_url) {
+      const rawRes = await fetch(fileObj.raw_url);
+      if (!rawRes.ok) throw new Error('读取完整云端文件失败（HTTP ' + rawRes.status + '）');
+      rawContent = await rawRes.text();
+    }
+    if (!rawContent) throw new Error('云端存档文件为空');
+    const parsed = JSON.parse(rawContent);
     const candidate = mergeDefaults(parsed);
     const err = validateStateStrict(candidate);
     if (err) throw new Error('云端数据校验未通过：' + err);
@@ -7718,6 +7812,7 @@ function confirmCloudPullReplace() {
     return;
   }
   state = candidate;
+  if (typeof lockVault === 'function') lockVault(false);
   if (!saveState(null, { touchDataTime: false })) {
     state = prevStateSnap;
     showToast('替换失败：无法写入本机存储，已保持原账本不变', true);
@@ -7745,6 +7840,7 @@ function restorePreCloudBackup() {
     openConfirmModal('恢复上次云同步替换前版本', '将完整恢复替换前的账户余额、历史盘点、预测参数与界面设置。确认恢复吗？', () => {
       const prev = structuredClone(state);
       state = restored;
+      if (typeof lockVault === 'function') lockVault(false);
       if (!saveState(null, { touchDataTime: false })) {
         state = prev;
         return;
@@ -8102,7 +8198,7 @@ function _fallbackCopy(txt, label) {
   document.body.removeChild(ta);
 }
 
-// ---------- Subscriptions Logic ----------
+// ---------- Subscriptions Logic (V6.0 Redesigned) ----------
 function daysUntilDate(dateStr) {
   if (!dateStr) return null;
   const now = new Date();
@@ -8112,25 +8208,73 @@ function daysUntilDate(dateStr) {
   const target = new Date(parts[0], parts[1] - 1, parts[2]);
   return Math.round((target - today) / 86400000);
 }
-function subMonthlyCny(s) {
+function normalizeSub(s) {
+  const payMode = s.payMode || (s.autoRenew === false ? 'fixed' : 'auto');
+  const endDate = s.endDate !== undefined ? s.endDate : (payMode === 'fixed' ? (s.nextDate || '') : (s.isTrial ? (s.nextDate || '') : ''));
+  const nextBillDate = s.nextBillDate !== undefined ? s.nextBillDate : (payMode === 'auto' ? (s.nextDate || '') : '');
+  const remindDays = s.remindDays !== undefined ? Number(s.remindDays) : 7;
+  const fixedMonths = Math.max(1, parseInt(s.fixedMonths, 10) || (s.cycle === 'yearly' ? 12 : s.cycle === 'quarterly' ? 3 : 1));
+  return { ...s, payMode, endDate, nextBillDate, remindDays, fixedMonths };
+}
+function subMonthlyCny(raw) {
+  const s = normalizeSub(raw);
   const cny = (parseFloat(s.amount) || 0) * getCurrencyRate(s.curr);
+  if (s.payMode === 'fixed') return cny / Math.max(1, s.fixedMonths);
   if (s.cycle === 'yearly') return cny / 12;
   if (s.cycle === 'quarterly') return cny / 3;
   return cny;
 }
 
+function setSubPayMode(mode) {
+  document.getElementById('subPayMode').value = mode;
+  document.getElementById('subModeAutoBtn').classList.toggle('active', mode === 'auto');
+  document.getElementById('subModeFixedBtn').classList.toggle('active', mode === 'fixed');
+  document.getElementById('subAmtLabel').textContent = mode === 'auto' ? '每期金额' : '本次实付总额';
+  document.getElementById('subCycleWrap').style.display = mode === 'auto' ? 'block' : 'none';
+  document.getElementById('subFixedMonthsWrap').style.display = mode === 'fixed' ? 'block' : 'none';
+  document.getElementById('subNextBillWrap').style.display = mode === 'auto' ? 'block' : 'none';
+}
+
+function advanceSubBillDate(id) {
+  const raw = (state.subscriptions || []).find(x => x.id === id); if (!raw) return;
+  const s = normalizeSub(raw);
+  if (!s.nextBillDate) return showToast('该订阅未设置下次扣款日', true);
+  const [y, m, d] = s.nextBillDate.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  if (s.cycle === 'yearly') dt.setFullYear(dt.getFullYear() + 1);
+  else if (s.cycle === 'quarterly') dt.setMonth(dt.getMonth() + 3);
+  else dt.setMonth(dt.getMonth() + 1);
+  raw.nextBillDate = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  raw.payMode = s.payMode;
+  saveState(`已顺延「${raw.name}」下次扣款日至 ${raw.nextBillDate}`);
+  renderSubscriptions();
+}
+
 function renderSubscriptions() {
-  const subs = state.subscriptions || [];
+  const subs = (state.subscriptions || []).map(normalizeSub);
   let monthlyCny = 0, activeCnt = 0, autoCnt = 0;
   const urgentList = [];
+  const channels = new Set();
+
   subs.forEach(s => {
+    if (s.payMethod) channels.add(s.payMethod);
     if (!s.active) return;
     activeCnt++;
-    if (s.autoRenew) autoCnt++;
+    if (s.payMode === 'auto') autoCnt++;
     monthlyCny += subMonthlyCny(s);
-    const d = daysUntilDate(s.nextDate);
-    if (d !== null && d <= 7) urgentList.push({ s, d });
+    if (s.endDate && s.remindDays > 0) {
+      const d = daysUntilDate(s.endDate);
+      if (d !== null && d <= s.remindDays) urgentList.push({ s, d });
+    }
   });
+
+  // Populate channel filter preserving current selection
+  const chSel = document.getElementById('subChannelFilter');
+  if (chSel) {
+    const curCh = chSel.value;
+    chSel.innerHTML = `<option value="">全部扣款渠道</option>` + [...channels].map(ch => `<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join('');
+    if ([...channels].includes(curCh)) chSel.value = curCh;
+  }
 
   const mEl = document.getElementById('subKpiMonthly');
   if (mEl) mEl.innerHTML = fmtMoneyHtml(monthlyCny);
@@ -8139,29 +8283,28 @@ function renderSubscriptions() {
   const cEl = document.getElementById('subKpiCount');
   if (cEl) cEl.textContent = `${activeCnt} 项生效中 · 共 ${subs.length} 项`;
   const aEl = document.getElementById('subKpiAuto');
-  if (aEl) aEl.textContent = `自动续费 ${autoCnt} 项`;
+  if (aEl) aEl.textContent = `自动续费 ${autoCnt} 项 · 单次买断 ${activeCnt - autoCnt} 项`;
   const alEl = document.getElementById('subKpiAlert');
   if (alEl) {
     alEl.textContent = `${urgentList.length} 项`;
     alEl.className = 'kpi-value ' + (urgentList.length ? 'text-red' : 'text-green');
   }
   const alSub = document.getElementById('subKpiAlertSub');
-  if (alSub) alSub.textContent = urgentList.length ? '请及时核对或取消试用' : '暂无近期到期项';
+  if (alSub) alSub.textContent = urgentList.length ? '已进入截止前提醒窗口' : '暂无临期订阅';
 
-  // Top urgent banner + sidebar badge
   const banner = document.getElementById('moreUrgentBanner');
   const sbBadge = document.getElementById('navMoreBadge');
   if (sbBadge) {
     sbBadge.style.display = urgentList.length ? 'inline-block' : 'none';
-    sbBadge.textContent = `${urgentList.length}到期`;
+    sbBadge.textContent = `${urgentList.length}临期`;
   }
   if (banner) {
     if (urgentList.length) {
       urgentList.sort((a, b) => a.d - b.d);
       banner.classList.add('show');
-      banner.innerHTML = `<strong>订阅到期提醒：</strong>` + urgentList.map(({ s, d }) => {
-        const dTxt = d < 0 ? `已过期 ${Math.abs(d)} 天` : (d === 0 ? '今天到期' : `还剩 ${d} 天`);
-        return `「${escapeHtml(s.name)}」${s.isTrial ? '(试用期) ' : ''}${dTxt}`;
+      banner.innerHTML = `<strong>订阅截止提醒：</strong>` + urgentList.map(({ s, d }) => {
+        const dTxt = d < 0 ? `已过截止日 ${Math.abs(d)} 天` : (d === 0 ? '今天截止' : `距截止剩 ${d} 天`);
+        return `「${escapeHtml(s.name)}」${dTxt}${s.note ? `（${escapeHtml(s.note)}）` : ''}`;
       }).join(' · ');
     } else {
       banner.classList.remove('show');
@@ -8170,52 +8313,77 @@ function renderSubscriptions() {
 
   const grid = document.getElementById('subListGrid');
   if (!grid) return;
-  if (!subs.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:26px; color:var(--text-muted); font-size:12.5px; background:var(--surface-2); border-radius:11px;">还没有记录订阅服务，点右上角「+ 添加订阅」开始管理你的 AI 会员、视频会员与试用期提醒。</div>`;
+  const kw = (document.getElementById('subSearchInput')?.value || '').trim().toLowerCase();
+  const chVal = chSel ? chSel.value : '';
+  const filtered = subs.filter(s => {
+    if (chVal && s.payMethod !== chVal) return false;
+    if (kw && !`${s.name} ${s.note || ''} ${s.payMethod || ''}`.toLowerCase().includes(kw)) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:26px; color:var(--text-muted); font-size:12.5px; background:var(--surface-2); border-radius:11px;">${subs.length ? '没有匹配筛选条件的订阅' : '还没有记录订阅服务，点右上角「+ 添加订阅」开始管理。'}</div>`;
     return;
   }
-  const cycleMap = { monthly: '月付', quarterly: '季付', yearly: '年付' };
-  const sorted = [...subs].sort((a, b) => {
+
+  const cycleMap = { monthly: '月', quarterly: '季', yearly: '年' };
+  const sorted = [...filtered].sort((a, b) => {
     if (a.active !== b.active) return a.active ? -1 : 1;
-    const da = daysUntilDate(a.nextDate), db = daysUntilDate(b.nextDate);
-    return (da == null ? 9999 : da) - (db == null ? 9999 : db);
+    const da = a.endDate ? daysUntilDate(a.endDate) : 9999;
+    const db = b.endDate ? daysUntilDate(b.endDate) : 9999;
+    return da - db;
   });
 
   grid.innerHTML = sorted.map(s => {
-    const d = daysUntilDate(s.nextDate);
-    const isUrgent = s.active && d !== null && d <= 7;
+    const endD = s.endDate ? daysUntilDate(s.endDate) : null;
+    const isUrgent = s.active && endD !== null && s.remindDays > 0 && endD <= s.remindDays;
     const mCny = subMonthlyCny(s);
     const cMeta = state.currencies.find(x => x.code === s.curr);
     const sym = cMeta ? cMeta.symbol : s.curr + ' ';
-    let dueBadge = '';
-    if (s.nextDate) {
-      if (d < 0) dueBadge = `<span class="badge" style="background:var(--red-soft);color:var(--red);">已过 ${Math.abs(d)} 天</span>`;
-      else if (d === 0) dueBadge = `<span class="badge" style="background:var(--red-soft);color:var(--red);">今天到期</span>`;
-      else if (d <= 7) dueBadge = `<span class="badge" style="background:var(--red-soft);color:var(--red);">剩 ${d} 天</span>`;
-      else dueBadge = `<span class="badge" style="background:var(--surface);color:var(--text-muted);">${s.nextDate} (剩${d}天)</span>`;
+
+    const modeBadge = s.payMode === 'auto'
+      ? `<span class="badge" style="background:var(--primary-soft);color:var(--primary);">自动续费</span>`
+      : `<span class="badge" style="background:var(--green-soft);color:var(--green);">已付 ${s.fixedMonths}个月</span>`;
+
+    const dateRows = [];
+    if (s.payMode === 'auto' && s.nextBillDate) {
+      const bd = daysUntilDate(s.nextBillDate);
+      const bHint = bd === null ? '' : (bd < 0 ? `已过${Math.abs(bd)}天` : bd === 0 ? '今天扣款' : `${bd}天后`);
+      dateRows.push(`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+        <span style="color:var(--text-muted);">下次扣款：<strong>${s.nextBillDate}</strong> (${bHint})</span>
+        <button class="act-link" style="font-size:11px;padding:1px 6px;" onclick="advanceSubBillDate(${s.id})">顺延一期</button>
+      </div>`);
     }
+    if (s.endDate) {
+      const eColor = isUrgent ? 'var(--red)' : 'var(--text-muted)';
+      const eTxt = endD < 0 ? `已过期 ${Math.abs(endD)} 天` : (endD === 0 ? '今天截止' : `剩 ${endD} 天`);
+      const eLabel = s.payMode === 'auto' ? '计划截止' : '有效期至';
+      dateRows.push(`<div style="font-size:12px;color:${eColor};font-weight:${isUrgent?'700':'500'};">${eLabel}：${s.endDate}（${eTxt}）${s.remindDays>0 ? ` · 提前${s.remindDays}天提醒` : ''}</div>`);
+    } else if (s.payMode === 'auto') {
+      dateRows.push(`<div style="font-size:11.5px;color:var(--text-muted);">服务截止：长期有效（未设停订日）</div>`);
+    }
+
     return `<div class="sub-card ${isUrgent ? 'urgent' : ''} ${!s.active ? 'inactive' : ''}">
       <div class="sub-card-top">
         <div class="sub-name">
           <span>${escapeHtml(s.name)}</span>
-          ${s.isTrial ? `<span class="badge" style="background:var(--amber-soft);color:var(--amber);">试用/涨价预警</span>` : ''}
+          ${modeBadge}
           ${!s.active ? `<span class="badge" style="background:var(--surface);color:var(--text-muted);">已停用</span>` : ''}
         </div>
         <div class="sub-price">
-          <div class="sub-price-main sensitive">${sym}${s.amount} <span style="font-size:11px;font-weight:500;">/${cycleMap[s.cycle] || '月'}</span></div>
-          <div class="sub-price-sub sensitive">≈ ${fmtMoney(mCny, 1)}/月</div>
+          <div class="sub-price-main sensitive">${sym}${s.amount}<span style="font-size:11px;font-weight:500;">${s.payMode==='auto' ? '/' + (cycleMap[s.cycle] || '月') : ' 总计'}</span></div>
+          <div class="sub-price-sub sensitive">折合 ${fmtMoney(mCny)}/月</div>
         </div>
       </div>
-      <div class="sub-meta">
-        ${dueBadge}
-        <span class="badge" style="background:var(--surface);color:var(--text-muted);">${s.autoRenew ? '自动续费' : '手动续费'}</span>
-        ${s.payMethod ? `<span>${escapeHtml(s.payMethod)}</span>` : ''}
+      <div style="display:flex;flex-direction:column;gap:4px;padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--border);">
+        ${dateRows.join('')}
       </div>
-      ${s.note ? `<div style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(s.note)}</div>` : ''}
+      <div class="sub-meta">
+        ${s.payMethod ? `<span class="badge" style="background:var(--surface);color:var(--text-muted);">渠道：${escapeHtml(s.payMethod)}</span>` : ''}
+        ${s.note ? `<span style="color:${isUrgent?'var(--red)':'var(--text-muted)'};">${escapeHtml(s.note)}</span>` : ''}
+      </div>
       <div class="sub-foot">
-        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-muted);">
-          <input type="checkbox" ${s.active ? 'checked' : ''} onchange="toggleSubActive(${s.id})"> 生效中
-        </label>
+        <button class="act-link" onclick="toggleSubActive(${s.id})">${s.active ? '标记已取消' : '重新启用'}</button>
         <div>
           <button class="act-link" onclick="openSubModal(${s.id})">编辑</button>
           <button class="del-btn" onclick="deleteSub(${s.id})">删除</button>
@@ -8229,19 +8397,22 @@ function openSubModal(id) {
   const currSel = document.getElementById('subCurr');
   currSel.innerHTML = state.currencies.map(c => `<option value="${c.code}">${c.code} (${c.symbol})</option>`).join('');
   if (id) {
-    const s = (state.subscriptions || []).find(x => x.id === id); if (!s) return;
+    const raw = (state.subscriptions || []).find(x => x.id === id); if (!raw) return;
+    const s = normalizeSub(raw);
     document.getElementById('subModalTitle').textContent = '编辑订阅服务';
     document.getElementById('subEditId').value = s.id;
     document.getElementById('subName').value = s.name;
     document.getElementById('subAmt').value = s.amount;
     currSel.value = s.curr || 'CNY';
     document.getElementById('subCycle').value = s.cycle || 'monthly';
-    document.getElementById('subNextDate').value = s.nextDate || '';
+    document.getElementById('subFixedMonths').value = s.fixedMonths || 1;
+    document.getElementById('subEndDate').value = s.endDate || '';
+    document.getElementById('subNextBillDate').value = s.nextBillDate || '';
+    document.getElementById('subRemindDays').value = String(s.remindDays != null ? s.remindDays : 7);
     document.getElementById('subPayMethod').value = s.payMethod || '';
-    document.getElementById('subAutoRenew').checked = !!s.autoRenew;
-    document.getElementById('subIsTrial').checked = !!s.isTrial;
     document.getElementById('subActive').checked = !!s.active;
     document.getElementById('subNote').value = s.note || '';
+    setSubPayMode(s.payMode);
   } else {
     document.getElementById('subModalTitle').textContent = '添加订阅服务';
     document.getElementById('subEditId').value = '';
@@ -8249,12 +8420,14 @@ function openSubModal(id) {
     document.getElementById('subAmt').value = '';
     currSel.value = 'CNY';
     document.getElementById('subCycle').value = 'monthly';
-    document.getElementById('subNextDate').value = getTodayDateStr();
+    document.getElementById('subFixedMonths').value = 1;
+    document.getElementById('subEndDate').value = '';
+    document.getElementById('subNextBillDate').value = '';
+    document.getElementById('subRemindDays').value = '7';
     document.getElementById('subPayMethod').value = '';
-    document.getElementById('subAutoRenew').checked = true;
-    document.getElementById('subIsTrial').checked = false;
     document.getElementById('subActive').checked = true;
     document.getElementById('subNote').value = '';
+    setSubPayMode('auto');
   }
   document.getElementById('subModal').classList.add('open');
 }
@@ -8263,16 +8436,22 @@ function saveSubModal() {
   const idRaw = document.getElementById('subEditId').value;
   const name = document.getElementById('subName').value.trim();
   const amt = parseFloat(document.getElementById('subAmt').value);
+  const payMode = document.getElementById('subPayMode').value || 'auto';
   if (!name || isNaN(amt) || amt < 0) return showToast('请填写服务名称与有效金额', true);
+  const endDate = document.getElementById('subEndDate').value || '';
+  if (payMode === 'fixed' && !endDate) return showToast('单次已付订阅请填写「服务截止日」', true);
+
   const item = {
     name,
+    payMode,
     amount: fromCents(toCents(amt)),
     curr: document.getElementById('subCurr').value || 'CNY',
     cycle: document.getElementById('subCycle').value || 'monthly',
-    nextDate: document.getElementById('subNextDate').value || '',
+    fixedMonths: Math.max(1, parseInt(document.getElementById('subFixedMonths').value, 10) || 1),
+    endDate,
+    nextBillDate: payMode === 'auto' ? (document.getElementById('subNextBillDate').value || '') : '',
+    remindDays: Math.max(0, parseInt(document.getElementById('subRemindDays').value, 10) || 0),
     payMethod: document.getElementById('subPayMethod').value.trim(),
-    autoRenew: document.getElementById('subAutoRenew').checked,
-    isTrial: document.getElementById('subIsTrial').checked,
     active: document.getElementById('subActive').checked,
     note: document.getElementById('subNote').value.trim()
   };
@@ -8289,7 +8468,7 @@ function saveSubModal() {
 function toggleSubActive(id) {
   const s = (state.subscriptions || []).find(x => x.id === id); if (!s) return;
   s.active = !s.active;
-  saveState(s.active ? '已启用该订阅' : '已停用该订阅'); renderSubscriptions();
+  saveState(s.active ? '已重新启用该订阅' : '已标记为取消'); renderSubscriptions();
 }
 function deleteSub(id) {
   openConfirmModal('删除订阅', '确定删除该条订阅记录吗？', () => {
