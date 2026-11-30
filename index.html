@@ -1416,22 +1416,22 @@
 
     /* Bottom breathing room matched to the sleeker, lower floating dock */
     .main {
-      padding: calc(16px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom)) !important;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom)) !important;
     }
     .toast {
-      bottom: calc(74px + max(16px, calc(env(safe-area-inset-bottom) - 2px)));
+      bottom: calc(84px + max(16px, calc(env(safe-area-inset-bottom) - 2px)));
     }
 
     /* Fixed outer dock frame — sits low right above iOS home indicator (matching ZA Bank & Apple Music) */
     .mobile-dock {
       display: block;
       position: fixed;
-      left: 16px;
-      right: 16px;
+      left: 12px;
+      right: 12px;
       bottom: max(16px, calc(env(safe-area-inset-bottom) - 2px));
-      max-width: 420px;
+      max-width: 440px;
       margin: 0 auto;
-      height: 54px;
+      height: 64px;
       z-index: 75;
       pointer-events: none;
       contain: layout style;
@@ -1476,11 +1476,11 @@
     /* Full-fidelity Liquid Glass Capsule (blur 24px + saturate 190%, never reallocated during morph!) */
     .dock-capsule {
       position: relative;
-      height: 54px;
+      height: 64px;
       border-radius: 999px;
       overflow: hidden;
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.93);
       -webkit-backdrop-filter: blur(24px) saturate(190%);
       backdrop-filter: blur(24px) saturate(190%);
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -1492,7 +1492,7 @@
       transform: translateZ(0);
     }
     [data-theme="dark"] .dock-capsule {
-      background: rgba(18, 24, 38, 0.86);
+      background: rgba(18, 24, 38, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
         0 12px 32px rgba(0, 0, 0, 0.5),
@@ -1502,12 +1502,12 @@
     }
 
     .dock-capsule-wide { flex: 1 1 0; min-width: 0; }
-    .dock-capsule-orb  { flex: 0 0 54px; width: 54px; }
+    .dock-capsule-orb  { flex: 0 0 64px; width: 64px; }
 
     /* Tabs grid inside wide capsule */
     .dock-tabs-layer {
       position: absolute;
-      inset: 3px;
+      inset: 4px;
       display: grid;
       align-items: stretch;
     }
@@ -1533,8 +1533,8 @@
     }
     .dock-orb-btn:hover { color: var(--primary); border-color: transparent; }
     .dock-orb-btn:active { transform: scale(0.92); }
-    .dock-orb-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
-    .dock-orb-btn span { font-size: 9.5px; font-weight: 600; line-height: 1; }
+    .dock-orb-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .dock-orb-btn span { font-size: 11px; font-weight: 600; line-height: 1.1; }
 
     /* Apple Music-style Sliding Active Pill */
     .dock-pill-slider {
@@ -1581,8 +1581,8 @@
     .dock-tab:hover { color: var(--text); border-color: transparent; }
     .dock-tab:active { transform: scale(0.94); }
     .dock-tab.active { color: var(--primary); font-weight: 700; }
-    .dock-tab svg { width: 19px; height: 19px; flex-shrink: 0; }
-    .dock-tab span { font-size: 10px; line-height: 1.05; font-weight: 600; }
+    .dock-tab svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .dock-tab span { font-size: 11px; line-height: 1.1; font-weight: 600; }
     .dock-tab.active svg { stroke-width: 2.15; }
   }
 
