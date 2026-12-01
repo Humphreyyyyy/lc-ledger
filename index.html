@@ -2819,75 +2819,106 @@
     .m-tpl-amt { font-size: 14px; font-weight: 700; }
   }
 
-  /* 3. Upgraded Liquid Glass Control Pod (Top-Right '+' Button & Bento Menu) */
+  /* 3. Redesigned Liquid Glass Control Pod (Unified with Bottom Dock, Zero Muddy Bleed, Seamless Scrim) */
   .plus-backdrop {
-    position: fixed; inset: 0; z-index: 78;
-    background: rgba(15, 23, 42, 0.14);
+    position: fixed; inset: 0; z-index: 92;
+    background: rgba(15, 23, 42, 0.16);
     opacity: 0; visibility: hidden; pointer-events: none;
-    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    transition: opacity 0.18s ease, visibility 0s linear 0.18s;
   }
-  [data-theme="dark"] .plus-backdrop { background: rgba(0, 0, 0, 0.28); }
+  [data-theme="dark"] .plus-backdrop { background: rgba(0, 0, 0, 0.36); }
   .plus-backdrop.open {
     opacity: 1; visibility: visible; pointer-events: auto;
     transition: opacity 0.2s ease, visibility 0s linear 0s;
   }
 
-  .mobile-plus-btn { position: relative; }
-  .plus-priv-dot {
-    position: absolute; top: -1px; right: -1px;
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--amber); border: 2px solid var(--bg);
-    opacity: 0; transform: scale(0.4);
-    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    pointer-events: none;
-  }
-  body.privacy-mode .plus-priv-dot { opacity: 1; transform: scale(1); }
+  .mobile-plus-wrap { z-index: 96 !important; }
+  .mobile-plus-btn { position: relative; -webkit-user-select: none; user-select: none; }
 
   .mobile-plus-btn svg {
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    transition: transform 0.26s cubic-bezier(0.22, 1.25, 0.36, 1) !important;
   }
   .mobile-plus-wrap.open .mobile-plus-btn svg {
-    transform: rotate(45deg) scale(1.04) !important;
-  }
-  .mobile-plus-wrap.open .mobile-plus-btn {
-    background: rgba(255, 255, 255, 0.88) !important;
-    color: var(--text) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255,255,255,0.95) !important;
-  }
-  [data-theme="dark"] .mobile-plus-wrap.open .mobile-plus-btn {
-    background: rgba(30, 41, 59, 0.9) !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
-    color: #f8fafc !important;
+    transform: rotate(45deg) !important;
   }
 
-  /* Liquid Glass Pod Surface (Mirrors Bottom Dock Material) */
+  /* Pure Liquid Glass Orb Button (Exact Material Family as Bottom Dock) */
+  @media (max-width: 768px) {
+    .topbar-actions .mobile-plus-btn {
+      width: 36px !important;
+      height: 36px !important;
+      background: rgba(255, 255, 255, 0.90) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      color: var(--text) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow:
+        0 4px 14px rgba(15, 23, 42, 0.10),
+        0 1px 3px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    [data-theme="dark"] .topbar-actions .mobile-plus-btn {
+      background: rgba(22, 30, 46, 0.88) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #f8fafc !important;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+    .topbar-actions .mobile-plus-btn:active {
+      transform: scale(0.90) !important;
+    }
+    .mobile-plus-wrap.open .mobile-plus-btn {
+      background: rgba(255, 255, 255, 0.98) !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      color: var(--text) !important;
+      box-shadow:
+        0 8px 22px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    }
+    [data-theme="dark"] .mobile-plus-wrap.open .mobile-plus-btn {
+      background: rgba(30, 41, 59, 0.96) !important;
+      border-color: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+    }
+  }
+
+  /* High-Clarity Frosted Porcelain Glass Pod (Blocks Muddy Background Bleed-Through) */
   .plus-popover.glass-pod {
-    width: 248px !important;
+    z-index: 98 !important;
+    width: 244px !important;
     padding: 10px !important;
-    border-radius: 20px !important;
+    border-radius: 22px !important;
     top: calc(100% + 10px) !important;
-    background: rgba(255, 255, 255, 0.84) !important;
-    -webkit-backdrop-filter: blur(26px) saturate(195%);
-    backdrop-filter: blur(26px) saturate(195%);
-    border: 1px solid rgba(255, 255, 255, 0.86) !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    backdrop-filter: blur(28px) saturate(140%);
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
     box-shadow:
-      0 18px 42px rgba(15, 23, 42, 0.18),
-      0 4px 12px rgba(15, 23, 42, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
-    transform: scale(0.84) translate3d(4px, -8px, 0) !important;
+      0 22px 50px rgba(15, 23, 42, 0.16),
+      0 4px 14px rgba(15, 23, 42, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+    transform-origin: top right;
+    transform: scale(0.86) translate3d(0, -8px, 0) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
     transition:
-      opacity 0.18s ease,
-      transform 0.28s cubic-bezier(0.34, 1.38, 0.64, 1),
-      visibility 0s linear 0.18s !important;
+      opacity 0.15s ease,
+      transform 0.16s cubic-bezier(0.4, 0, 1, 1),
+      visibility 0s linear 0.16s !important;
+    will-change: transform, opacity;
   }
   [data-theme="dark"] .plus-popover.glass-pod {
-    background: rgba(18, 25, 40, 0.84) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(17, 24, 39, 0.92) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    backdrop-filter: blur(28px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
     box-shadow:
-      0 20px 46px rgba(0, 0, 0, 0.58),
-      0 4px 14px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      0 24px 54px rgba(0, 0, 0, 0.62),
+      0 4px 16px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   }
   .mobile-plus-wrap.open .plus-popover.glass-pod {
     opacity: 1 !important;
@@ -2896,84 +2927,110 @@
     visibility: visible !important;
     transition:
       opacity 0.18s ease,
-      transform 0.3s cubic-bezier(0.34, 1.34, 0.64, 1),
+      transform 0.28s cubic-bezier(0.22, 1.18, 0.36, 1),
       visibility 0s linear 0s !important;
   }
 
-  /* Primary Top Hero CTA inside Pod */
+  /* Clean Solid Theme Primary CTA (Zero Muddy Dual-Color Mixing) */
   .plus-hero-cta {
     width: 100%; display: flex; align-items: center; gap: 10px;
     padding: 10px 12px; border-radius: 14px; border: none;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    background: var(--primary);
     color: var(--theme-fg); text-align: left; cursor: pointer;
-    box-shadow: 0 6px 16px rgba(var(--theme-rgb), 0.32), inset 0 1px 0 rgba(255,255,255,0.28);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     margin-bottom: 9px;
-    opacity: 0; transform: translateY(-4px) scale(0.96);
-    transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.34, 1.3, 0.64, 1);
+    opacity: 0; transform: translate3d(0, -4px, 0) scale(0.97);
+    transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.22, 1.15, 0.36, 1);
   }
-  .mobile-plus-wrap.open .plus-hero-cta { opacity: 1; transform: translateY(0) scale(1); }
+  .mobile-plus-wrap.open .plus-hero-cta { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   .plus-hero-cta:hover { color: var(--theme-fg); opacity: 0.96; }
-  .plus-hero-cta:active { transform: scale(0.965) !important; }
+  .plus-hero-cta:active { transform: scale(0.965) !important; transition-duration: 0.08s !important; }
   .plus-hero-ico {
     width: 30px; height: 30px; border-radius: 9px;
-    background: rgba(255,255,255,0.22); color: inherit;
+    background: rgba(255, 255, 255, 0.20); color: inherit;
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .plus-hero-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-  .plus-hero-text strong { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
-  .plus-hero-text small { font-size: 10.5px; opacity: 0.84; margin-top: 1px; }
-  .plus-hero-arrow { font-size: 16px; opacity: 0.85; font-weight: 700; }
+  .plus-hero-text strong { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .plus-hero-text small { font-size: 10.5px; opacity: 0.82; margin-top: 1px; }
+  .plus-hero-arrow { font-size: 16px; opacity: 0.85; font-weight: 600; }
 
-  /* 2x2 Control Center Bento Tiles */
+  /* 2x2 Apple Control Center Bento Tiles (Quiet Neutral Surface + Crisp Icon Highlight Only) */
   .plus-pod-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
   }
   .plus-tile {
     display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
-    padding: 10px 10px 9px; border-radius: 13px;
-    background: rgba(148, 163, 184, 0.12);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 10px 10px 9px; border-radius: 14px;
+    background: rgba(15, 23, 42, 0.036);
+    border: 1px solid rgba(15, 23, 42, 0.06);
     color: var(--text); text-align: left; cursor: pointer;
-    opacity: 0; transform: translateY(6px) scale(0.94);
+    opacity: 0; transform: translate3d(0, 6px, 0) scale(0.95);
     transition:
-      opacity 0.2s ease calc(var(--stagger, 1) * 24ms),
-      transform 0.26s cubic-bezier(0.34, 1.35, 0.64, 1) calc(var(--stagger, 1) * 24ms),
-      background-color 0.15s ease, border-color 0.15s ease;
+      opacity 0.16s ease,
+      transform 0.18s ease,
+      background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
   }
   [data-theme="dark"] .plus-tile {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(255, 255, 255, 0.08);
   }
-  .mobile-plus-wrap.open .plus-tile { opacity: 1; transform: translateY(0) scale(1); }
-  .plus-tile:active { transform: scale(0.94) !important; transition-delay: 0ms !important; }
+  .mobile-plus-wrap.open .plus-tile {
+    opacity: 1; transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      opacity 0.18s ease calc(var(--stagger, 1) * 18ms),
+      transform 0.26s cubic-bezier(0.22, 1.2, 0.36, 1) calc(var(--stagger, 1) * 18ms),
+      background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .plus-tile:active { transform: scale(0.94) !important; transition-delay: 0ms !important; transition-duration: 0.08s !important; }
   .plus-tile.on {
-    background: var(--primary-soft) !important;
-    border-color: rgba(var(--theme-rgb), 0.42) !important;
+    background: var(--surface) !important;
+    border-color: rgba(var(--theme-rgb), 0.32) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   }
-  .plus-tile.dimmed { opacity: 0.48 !important; }
+  [data-theme="dark"] .plus-tile.on {
+    background: rgba(255, 255, 255, 0.09) !important;
+    border-color: rgba(var(--theme-rgb), 0.45) !important;
+    box-shadow: none;
+  }
+  .plus-tile.dimmed { opacity: 0.45 !important; }
   .plus-tile-ico {
-    width: 28px; height: 28px; border-radius: 8px;
+    width: 28px; height: 28px; border-radius: 9px;
     background: var(--surface); color: var(--text-muted);
     display: inline-flex; align-items: center; justify-content: center;
     margin-bottom: 3px; border: 1px solid var(--border);
-    transition: background-color 0.18s ease, color 0.18s ease, transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.24s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+  [data-theme="dark"] .plus-tile-ico {
+    background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.1);
   }
   .plus-tile.on .plus-tile-ico {
     background: var(--primary); color: var(--theme-fg); border-color: var(--primary);
   }
-  .plus-tile.on .plus-theme-ico { transform: rotate(-20deg); }
-  .plus-tile-title { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .plus-tile.on .plus-theme-ico { transform: rotate(-16deg); }
+  .plus-tile-title { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.25; }
   .plus-tile-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.2; }
   .plus-tile.on .plus-tile-sub { color: var(--primary); font-weight: 600; }
 
+  /* 3B. Mobile Overview 4th KPI Card ('广义净资产') Seamless Full-Width Strip (Zero Empty Gap) */
+  .kpi-broad-left { display: contents; }
   @media (max-width: 768px) {
-    .topbar-actions .mobile-plus-btn {
-      background: linear-gradient(145deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 82%, var(--accent) 18%) 100%) !important;
-      box-shadow: 0 4px 12px rgba(var(--theme-rgb), 0.34), inset 0 1px 0 rgba(255,255,255,0.34) !important;
+    .kpi-card.kpi-broad-card {
+      grid-column: 1 / -1;
+      flex-direction: row !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
     }
-    .topbar-actions .mobile-plus-btn.pressing {
-      transform: scale(0.88) !important;
-      box-shadow: 0 0 0 6px var(--primary-soft) !important;
+    .kpi-card.kpi-broad-card .kpi-broad-left {
+      display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    }
+    .kpi-card.kpi-broad-card .kpi-sub {
+      margin-top: 0; padding-top: 0;
+    }
+    .kpi-card.kpi-broad-card .kpi-value {
+      margin-top: 0; font-size: 20px; flex-shrink: 0; text-align: right;
     }
   }
 
@@ -3105,7 +3162,7 @@
         </div>
       </div>
       <div class="dock-capsule dock-capsule-orb">
-        <button class="dock-orb-btn" onclick="switchView('more')" aria-label="展开更多">
+        <button class="dock-orb-btn" onclick="openMoreDock()" aria-label="展开更多">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
           <span>更多</span>
         </button>
@@ -3156,37 +3213,36 @@
           <button onclick="openCloudModal()" id="cloudSyncBtn" title="GitHub 私有云同步">云同步</button>
           <div class="plus-backdrop" id="plusBackdrop" onclick="closePlusMenu()"></div>
           <div class="mobile-plus-wrap" id="mobilePlusWrap">
-            <button class="mobile-plus-btn" id="mobilePlusBtn" aria-label="快捷控制舱（长按直接记一笔）" aria-expanded="false">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <span class="plus-priv-dot" id="plusPrivDot" aria-hidden="true"></span>
+            <button class="mobile-plus-btn" id="mobilePlusBtn" onclick="togglePlusMenu(event)" aria-label="快捷控制舱" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
             <div class="plus-popover glass-pod" id="plusPopover" role="menu">
               <button class="plus-hero-cta" onclick="closePlusMenu(); openActionModal('flow');">
-                <span class="plus-hero-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                <span class="plus-hero-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
                 <span class="plus-hero-text">
                   <strong>记一笔</strong>
-                  <small>长按 + 键可直达</small>
+                  <small>收入 · 支出 · 互转 · 校准</small>
                 </span>
                 <span class="plus-hero-arrow">›</span>
               </button>
               <div class="plus-pod-grid">
                 <button class="plus-tile" id="plusTilePrivacy" style="--stagger:1" onclick="togglePrivacyFromPlus()">
-                  <span class="plus-tile-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                  <span class="plus-tile-ico" id="plusPrivacyIco"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
                   <span class="plus-tile-title">隐私打码</span>
                   <span class="plus-tile-sub" id="plusTilePrivacySub">已关闭</span>
                 </button>
                 <button class="plus-tile" id="plusTileTheme" style="--stagger:2" onclick="toggleThemeFromPlus()">
-                  <span class="plus-tile-ico plus-theme-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                  <span class="plus-tile-ico plus-theme-ico" id="plusThemeIco"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
                   <span class="plus-tile-title">外观模式</span>
-                  <span class="plus-tile-sub" id="plusTileThemeSub">深色</span>
+                  <span class="plus-tile-sub" id="plusTileThemeSub">深色模式</span>
                 </button>
                 <button class="plus-tile" id="plusTileCloud" style="--stagger:3" onclick="closePlusMenu(); openCloudModal();">
-                  <span class="plus-tile-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+                  <span class="plus-tile-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
                   <span class="plus-tile-title">云同步</span>
                   <span class="plus-tile-sub" id="plusCloudTag">未配置</span>
                 </button>
                 <button class="plus-tile" id="plusTileUndo" style="--stagger:4" onclick="undoFromPlus()">
-                  <span class="plus-tile-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></span>
+                  <span class="plus-tile-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg></span>
                   <span class="plus-tile-title">撤销一步</span>
                   <span class="plus-tile-sub" id="plusTileUndoSub">无可撤</span>
                 </button>
@@ -3209,7 +3265,7 @@
               <span>核心净资产<i class="info-tip" data-tip="仅计入核心资产口径，已扣除明确负债，代表随时可动用的真实家底">i</i></span>
               <span class="hero-delta-pill flat sensitive" id="kpiHeroDelta">较上期 —</span>
             </div>
-            <div class="kpi-value text-primary sensitive" id="kpiCoreNet" title="双击可快速切换隐私打码" style="cursor:pointer;"></div>
+            <div class="kpi-value text-primary sensitive" id="kpiCoreNet"></div>
             <div class="hero-foot-row">
               <div class="kpi-sub" id="kpiCoreSub" style="margin-top:0;padding-top:0;">随时可动净资产 · 已扣负债</div>
               <button class="hero-breakdown-btn" id="heroBreakdownBtn" onclick="toggleHeroBreakdown()">看构成 ▾</button>
@@ -3229,10 +3285,12 @@
             <div class="kpi-value text-red sensitive" id="kpiDebt"></div>
             <div class="kpi-sub" id="kpiDebtRatio"></div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label"><span>广义净资产<i class="info-tip" data-tip="包含仅计广义分类的资产（如公积金、租房押金等）">i</i></span></div>
+          <div class="kpi-card kpi-broad-card">
+            <div class="kpi-broad-left">
+              <div class="kpi-label"><span>广义净资产<i class="info-tip" data-tip="包含仅计广义分类的资产（如公积金、租房押金等）">i</i></span></div>
+              <div class="kpi-sub" id="kpiMemoHint"></div>
+            </div>
             <div class="kpi-value sensitive" id="kpiBroadNet"></div>
-            <div class="kpi-sub" id="kpiMemoHint"></div>
           </div>
         </div>
 
@@ -6274,6 +6332,7 @@ function renderMoreView() {
 
 
 let _lastMainView = 'overview';
+let _lastMoreView = 'more';
 const _MAIN_VIEW_META = {
   overview: { label: '总览', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>' },
   checkin:  { label: '‹ 盘点', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>' },
@@ -6298,6 +6357,9 @@ function updateReturnOrb(animate = false) {
 function returnFromMoreDock() {
   switchView(_lastMainView || 'overview');
 }
+function openMoreDock() {
+  switchView(_lastMoreView || 'more');
+}
 
 function updateMobileDock(viewName) {
   const dock = document.getElementById('mobileDock');
@@ -6307,6 +6369,7 @@ function updateMobileDock(viewName) {
   const prevMode = dock.getAttribute('data-mode') || 'main';
   const isMore = moreViews.includes(viewName);
   if (mainViews.includes(viewName)) _lastMainView = viewName;
+  if (moreViews.includes(viewName)) _lastMoreView = viewName;
   dock.setAttribute('data-mode', isMore ? 'more' : 'main');
   if (isMore) updateReturnOrb(prevMode !== 'more');
 
@@ -6352,10 +6415,6 @@ function switchView(name, btn) {
   if (name === 'settings' && prevView === 'settings') {
     closeMobileSettingsPane();
     return;
-  }
-  if (name === 'settings' && prevView !== 'settings') {
-    const stSec = document.getElementById('view-settings');
-    if (stSec) stSec.setAttribute('data-st-mobile', 'home');
   }
   if (prevView && _scrollReady) {
     _viewScrollPos[prevView] = window.scrollY || 0;
@@ -10546,14 +10605,26 @@ function syncPlusMenuUI() {
   const isPriv = document.body.classList.contains('privacy-mode');
   const tP = document.getElementById('plusTilePrivacy');
   const tPSub = document.getElementById('plusTilePrivacySub');
+  const tPIco = document.getElementById('plusPrivacyIco');
   if (tP) tP.classList.toggle('on', isPriv);
   if (tPSub) tPSub.textContent = isPriv ? '已开启' : '已关闭';
+  if (tPIco) {
+    tPIco.innerHTML = isPriv
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  }
 
   const isDark = state.theme === 'dark';
   const tT = document.getElementById('plusTileTheme');
   const tTSub = document.getElementById('plusTileThemeSub');
+  const tTIco = document.getElementById('plusThemeIco');
   if (tT) tT.classList.toggle('on', isDark);
   if (tTSub) tTSub.textContent = isDark ? '深色模式' : '浅色模式';
+  if (tTIco) {
+    tTIco.innerHTML = isDark
+      ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.07" y2="4.93"/></svg>';
+  }
 
   const cfg = loadCloudConfig();
   const tC = document.getElementById('plusTileCloud');
@@ -12586,68 +12657,6 @@ function copyVaultCardReimburse(id, btnEl) {
     setTimeout(() => { btnEl.classList.remove('copied'); btnEl.textContent = orig; }, 2000);
   }
 }
-
-// 4. Mobile '+' Button: Tap to Open Liquid Glass Control Pod, Long-Press (350ms) Direct to Quick Entry
-(function initPlusPodGesture() {
-  const btn = document.getElementById('mobilePlusBtn');
-  if (!btn) return;
-  let pressTimer = 0;
-  let longPressed = false;
-  let startX = 0, startY = 0;
-
-  btn.addEventListener('pointerdown', e => {
-    if (e.button && e.button !== 0) return;
-    longPressed = false;
-    startX = e.clientX; startY = e.clientY;
-    btn.classList.add('pressing');
-    clearTimeout(pressTimer);
-    pressTimer = setTimeout(() => {
-      longPressed = true;
-      btn.classList.remove('pressing');
-      closePlusMenu();
-      openActionModal('flow');
-      showToast('长按直达：记一笔');
-    }, 350);
-  });
-
-  const cancelPress = () => {
-    clearTimeout(pressTimer);
-    btn.classList.remove('pressing');
-  };
-  btn.addEventListener('pointermove', e => {
-    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) cancelPress();
-  });
-  btn.addEventListener('pointerup', cancelPress);
-  btn.addEventListener('pointercancel', cancelPress);
-  btn.addEventListener('click', e => {
-    if (longPressed) { e.preventDefault(); e.stopPropagation(); longPressed = false; return; }
-    togglePlusMenu(e);
-  });
-  btn.addEventListener('contextmenu', e => e.preventDefault());
-})();
-
-// 5. Hero Core Net Worth Double-Tap / Double-Click Instant Privacy Toggle
-(function initHeroDoubleTapPrivacy() {
-  const el = document.getElementById('kpiCoreNet');
-  if (!el) return;
-  let lastTap = 0;
-  const trigger = () => {
-    togglePrivacy();
-    const on = document.body.classList.contains('privacy-mode');
-    showToast(on ? '已开启隐私打码（双击恢复）' : '已显示明文金额');
-  };
-  el.addEventListener('dblclick', e => { e.preventDefault(); trigger(); });
-  el.addEventListener('touchend', e => {
-    const now = Date.now();
-    if (now - lastTap > 40 && now - lastTap < 300) {
-      e.preventDefault();
-      lastTap = 0;
-      trigger();
-    } else {
-      lastTap = now;
-    }
-  });
-})();
 
 </script>
 </body>
