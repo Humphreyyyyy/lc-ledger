@@ -96,7 +96,6 @@
   }
 
   body.privacy-mode .sensitive { filter: blur(7px); user-select: none; transition: filter 0.15s ease; }
-  body.privacy-mode .sensitive:hover { filter: blur(0px); }
   body.privacy-mode svg text.sensitive { filter: blur(5px); }
   body.hide-watermark .wm-img { display: none !important; }
 
@@ -150,7 +149,6 @@
 
   .toast.err { background: #991b1b; }
   .act-link { padding: 3px 6px; font-size: 11.5px; color: var(--text-muted); border-color: transparent; background: transparent; }
-  .act-link:hover { color: var(--primary); background: var(--primary-soft); border-color: transparent; }
 
   .app-shell { display: flex; min-height: 100vh; }
 
@@ -191,7 +189,6 @@
     display: flex; align-items: center; justify-content: space-between;
     gap: 8px; margin-bottom: 2px; transition: background 0.14s ease, color 0.14s ease;
   }
-  .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
   .nav-item.active {
     background: var(--sidebar-active); color: var(--theme-fg); font-weight: 600;
     box-shadow: 0 4px 12px rgba(var(--theme-rgb), 0.35);
@@ -209,12 +206,10 @@
     text-align: left; display: flex; align-items: center; justify-content: space-between;
     transition: background 0.14s ease, border-color 0.14s ease;
   }
-  .sb-btn:hover { background: rgba(255,255,255,0.11); color: #fff; border-color: rgba(255,255,255,0.22); }
   .sb-btn.sb-highlight {
     background: rgba(var(--theme-rgb), 0.26); border-color: rgba(var(--theme-rgb), 0.55);
     color: #fff; font-weight: 600;
   }
-  .sb-btn.sb-highlight:hover { background: var(--theme); color: var(--theme-fg); }
 
   /* Main Area — Disciplined 1200px max-width */
   .main { margin-left: 236px; flex: 1; padding: 20px 28px 56px; min-width: 0; }
@@ -252,16 +247,11 @@
     transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease, transform 0.1s ease;
     display: inline-flex; align-items: center; gap: 5px;
   }
-  button:hover { border-color: var(--primary); color: var(--primary); }
   button:active { transform: scale(0.985); }
   button:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-primary { background: var(--primary); color: var(--theme-fg); border-color: var(--primary); }
-  .btn-primary:hover { opacity: 0.92; color: var(--theme-fg); }
   .btn-accent { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
-  .btn-accent:hover { opacity: 0.92; color: var(--accent-fg); border-color: var(--accent); }
   .btn-green { background: var(--green); color: var(--pos-fg); border-color: var(--green); }
-  .btn-green:hover { opacity: 0.92; color: var(--pos-fg); }
-  .btn-danger:hover { border-color: var(--red); color: var(--red); }
 
   .panel { display: none; animation: fadeSlide 0.16s ease-out; }
   .panel.active { display: block; }
@@ -314,7 +304,7 @@
 
   .legend-list { display: flex; flex-direction: column; gap: 7px; max-height: 240px; overflow-y: auto; padding-right: 2px; }
   .legend-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 11px; border-radius: 9px; background: var(--surface-2); border: 1px solid transparent; cursor: pointer; transition: all 0.14s ease; }
-  .legend-item:hover, .legend-item.active { border-color: var(--primary); background: var(--primary-soft); }
+  .legend-item.active { border-color: var(--primary); background: var(--primary-soft); }
   .legend-left { display: flex; align-items: center; gap: 9px; }
   .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
   .legend-name { font-size: 12.5px; font-weight: 600; }
@@ -338,7 +328,6 @@
   }
   .inline-input { width: 64px; padding: 3px 6px; text-align: right; }
   .table-input { width: 108px; padding: 4.5px 7px; text-align: right; border-color: transparent; background: transparent; font-weight: 600; transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
-  .table-input:hover { background: var(--surface-2); border-color: var(--border); }
   .batch-item .table-input { background: var(--surface); border-color: var(--border); }
   .table-input:focus, .field-input:focus, .field-select:focus { outline: none; background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
 
@@ -350,12 +339,10 @@
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .badge { display: inline-block; font-size: 10.5px; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
   .del-btn { padding: 3px 7px; font-size: 11.5px; color: var(--text-muted); border-color: transparent; background: transparent; }
-  .del-btn:hover { color: var(--red); background: var(--red-soft); border-color: transparent; }
 
   .acc-group { border: 1px solid var(--border); border-radius: 11px; margin-bottom: 10px; overflow: hidden; background: var(--surface); }
   .acc-group:last-child { margin-bottom: 0; }
   .acc-group-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 13px; background: var(--surface-2); cursor: pointer; user-select: none; border-left: 4px solid var(--primary); transition: background 0.12s ease; }
-  .acc-group-head:hover { background: var(--primary-soft); }
   .acc-group-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .acc-group-chevron { font-size: 11px; color: var(--text-muted); transition: transform 0.16s ease; display: inline-block; width: 14px; text-align: center; }
   .acc-group.collapsed .acc-group-chevron { transform: rotate(-90deg); }
@@ -438,7 +425,6 @@
 
   .quick-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .chip { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; }
-  .chip:hover { border-color: var(--primary); color: var(--primary); }
 
   .stacked-bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); margin: 8px 0 9px; }
   .stacked-seg { display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; transition: width 0.22s ease; }
@@ -446,7 +432,6 @@
   /* ==================== SETTINGS MODULE STYLES ==================== */
   .settings-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; padding: 5px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
   .settings-tab { border: none; background: transparent; padding: 8px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
-  .settings-tab:hover { color: var(--text); background: var(--surface-2); }
   .settings-tab.active { background: var(--primary); color: var(--theme-fg); }
   .settings-pane { display: none; animation: fadeSlide 0.14s ease-out; }
   .settings-pane.active { display: block; }
@@ -457,15 +442,12 @@
     background: var(--surface-2); cursor: pointer; transition: all 0.14s ease;
     display: flex; flex-direction: column; gap: 6px; text-align: left; position: relative;
   }
-  .skin-card:hover { border-color: var(--primary); transform: translateY(-1px); }
   .skin-card.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px rgba(var(--theme-rgb), 0.25) inset; }
   .skin-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .skin-swatches { display: flex; gap: 5px; align-items: center; }
   .skin-dot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(148,163,184,0.35); }
   .skin-actions { display: flex; gap: 2px; }
   .skin-mini-btn { padding: 2px 5px; font-size: 10.5px; border-radius: 5px; border: none; background: transparent; color: var(--text-muted); }
-  .skin-mini-btn:hover { background: var(--surface); color: var(--primary); }
-  .skin-mini-btn.del:hover { color: var(--red); background: var(--red-soft); }
   .skin-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
   .skin-desc { font-size: 11px; color: var(--text-muted); }
 
@@ -483,17 +465,14 @@
 
   .currency-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; margin-bottom: 14px; }
   .curr-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color 0.14s ease; }
-  .curr-pill:hover { border-color: var(--primary); }
   .curr-pill .curr-rate { color: var(--primary); font-variant-numeric: tabular-nums; }
   .curr-pill .curr-del { color: var(--text-muted); font-size: 11px; padding: 0 3px; border-radius: 50%; }
-  .curr-pill .curr-del:hover { color: var(--red); background: var(--red-soft); }
 
   /* Drag & Drop Account & Category Manager */
   .drag-handle {
     cursor: grab; color: var(--text-muted); font-size: 14px; line-height: 1;
     padding: 2px 4px; border-radius: 4px; user-select: none; letter-spacing: -1px;
   }
-  .drag-handle:hover { color: var(--primary); background: var(--primary-soft); }
   .drag-handle:active { cursor: grabbing; }
 
   .cat-mgr-card { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; background: var(--surface); overflow: hidden; transition: border-color 0.14s, opacity 0.14s, box-shadow 0.14s; }
@@ -554,10 +533,6 @@
     vertical-align: middle; opacity: 0.72; flex-shrink: 0;
     transition: opacity 0.14s ease, color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
   }
-  .info-tip:hover {
-    opacity: 1; color: var(--primary); border-color: var(--primary);
-    background: var(--primary-soft);
-  }
   #globalInfoPopover {
     position: fixed; z-index: 9999; pointer-events: none;
     max-width: 280px; padding: 8px 11px; border-radius: 9px;
@@ -613,12 +588,11 @@
     width: 16px; height: 16px; color: var(--text-muted);
     transition: transform 0.16s ease, color 0.14s ease;
   }
-  .acc-group-head:hover .acc-group-chevron { color: var(--text); }
 
   /* Sidebar SVG Icon & Active Dot */
   .nav-left { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
   .nav-ico { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.78; transition: opacity 0.14s ease; }
-  .nav-item:hover .nav-ico, .nav-item.active .nav-ico { opacity: 1; }
+  .nav-item.active .nav-ico { opacity: 1; }
   .sb-btn-left { display: inline-flex; align-items: center; gap: 7px; }
   .sb-btn .nav-ico { width: 14px; height: 14px; opacity: 0.85; }
 
@@ -650,10 +624,6 @@
     box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12), 0 2px 5px rgba(15, 23, 42, 0.24);
     cursor: pointer;
     transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-  }
-  input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.14);
-    box-shadow: 0 0 0 4px var(--primary-soft), 0 2px 6px rgba(15, 23, 42, 0.28);
   }
   input[type="range"]::-webkit-slider-thumb:active {
     transform: scale(1.08);
@@ -765,7 +735,6 @@
     color: var(--text); font-size: 13.5px; font-weight: 500;
   }
   .ios-row:last-child { border-bottom: none; }
-  .ios-row:hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
   .ios-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .ios-row-ico {
     width: 28px; height: 28px; border-radius: 8px;
@@ -832,7 +801,6 @@
     background: var(--surface-2); border: 1px solid var(--border);
     color: var(--text-muted); font-weight: 600;
   }
-  .fs-btn:hover { color: var(--primary); border-color: var(--primary); }
   .mobile-hist-list, .mobile-memo-list { display: none; }
 
   /* Fullscreen Viewer Modal */
@@ -1253,7 +1221,6 @@
       cursor: pointer;
       transition: transform 0.12s ease, color 0.14s ease;
     }
-    .dock-orb-btn:hover { color: var(--primary); border-color: transparent; }
     .dock-orb-btn:active { transform: scale(0.92); }
     .dock-orb-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
     .dock-orb-btn span { font-size: 11px; font-weight: 600; line-height: 1.1; }
@@ -1300,7 +1267,6 @@
       white-space: nowrap;
       transition: color 0.16s ease, transform 0.12s ease;
     }
-    .dock-tab:hover { color: var(--text); border-color: transparent; }
     .dock-tab:active { transform: scale(0.94); }
     .dock-tab.active { color: var(--primary); font-weight: 700; }
     .dock-tab svg { width: 22px; height: 22px; flex-shrink: 0; }
@@ -1320,7 +1286,6 @@
     border: none; background: transparent; padding: 8px 12px; border-radius: 8px;
     font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer;
   }
-  .more-tab:hover { color: var(--text); background: var(--surface-2); }
   .more-tab.active { background: var(--primary); color: var(--theme-fg); }
   .more-pane { display: none; animation: fadeSlide 0.14s ease-out; }
   .more-pane.active { display: block; }
@@ -1434,9 +1399,12 @@
     gap: 8px; margin-top: auto; padding-top: 6px;
   }
   .hero-breakdown-btn {
-    border: none; background: rgba(var(--theme-rgb), 0.1); color: var(--primary);
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
     font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
-    cursor: pointer; transition: background 0.15s ease, transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1);
+    cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .hero-breakdown-btn.open {
+    background: var(--primary-soft); border-color: rgba(var(--theme-rgb), 0.35); color: var(--primary);
   }
   .hero-breakdown-btn:active { transform: scale(0.94); }
   .hero-breakdown-drawer {
@@ -2235,7 +2203,6 @@
     background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
     cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease;
   }
-  .silent-todo-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
   .silent-todo-chip.urgent { background: var(--red-soft); border-color: rgba(var(--neg-rgb), 0.38); color: var(--red); }
   .silent-todo-chip.warn   { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.4); color: var(--amber); }
 
@@ -2328,10 +2295,6 @@
     display: flex; flex-direction: column; gap: 8px;
     transition: transform 0.18s cubic-bezier(0.34, 1.3, 0.64, 1), border-color 0.15s ease, box-shadow 0.18s ease;
   }
-  .more-hub-card:hover {
-    transform: translateY(-2px); border-color: rgba(var(--theme-rgb), 0.45);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-  }
   .mh-card-top { display: flex; justify-content: space-between; align-items: center; }
   .mh-ico {
     width: 34px; height: 34px; border-radius: 10px;
@@ -2421,7 +2384,6 @@
     background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
     color: #e2e8f0;
   }
-  .rep-mini-btn:hover { border-color: #d4a259; color: #d4a259; }
   .report-stage {
     padding: 22px 22px 18px; min-height: 350px; position: relative; overflow: hidden;
     display: flex; flex-direction: column; justify-content: center;
@@ -2694,7 +2656,6 @@
     transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.22, 1.15, 0.36, 1);
   }
   .mobile-plus-wrap.open .plus-hero-cta { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  .plus-hero-cta:hover { color: var(--theme-fg); opacity: 0.96; }
   .plus-hero-cta:active { transform: scale(0.965); transition-duration: 0.08s !important; }
   .plus-hero-ico {
     width: 30px; height: 30px; border-radius: 9px;
@@ -2813,11 +2774,13 @@
 
   /* 5. Checkin Category One-Click Verify All Button */
   .batch-ver-all-btn {
-    padding: 2px 8px; font-size: 11px; font-weight: 600; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--border); color: var(--primary);
-    white-space: nowrap;
+    padding: 2px 9px; font-size: 11px; font-weight: 600; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-muted);
+    white-space: nowrap; transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   }
-  .batch-ver-all-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+  .batch-ver-all-btn.done {
+    background: var(--green-soft); border-color: rgba(var(--pos-rgb), 0.45); color: var(--green);
+  }
 
   /* 6. Directional Account Row Save Flash Feedback */
   @keyframes rowFlashUp   { 0% { background-color: rgba(var(--pos-rgb), 0.28); } 100% { background-color: transparent; } }
@@ -3309,9 +3272,12 @@
     box-shadow: 0 0 0 3px var(--red-soft);
   }
 
-  /* 9. Donut Radial Magnetic Pop-Out */
+  /* 9. Donut Radial Magnetic Pop-Out (Wrapper <g> translates cleanly without breaking SVG rotate(-90)) */
+  #donutSvg g.donut-slice-g {
+    transition: transform 0.26s cubic-bezier(0.34, 1.38, 0.64, 1);
+  }
   #donutSvg circle.donut-slice {
-    transition: transform 0.26s cubic-bezier(0.34, 1.38, 0.64, 1), stroke-width 0.18s ease, opacity 0.18s ease;
+    transition: stroke-width 0.18s ease, opacity 0.18s ease;
     cursor: pointer;
   }
 
@@ -3536,7 +3502,6 @@
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
   }
-  .wax-seal-btn:hover { transform: scale(1.06); color: #fff8e7; border-color: #fff4d6; }
   .wax-seal-btn:active { transform: scale(0.94); }
   .capsule-letter-body {
     text-align: left;
@@ -3611,6 +3576,55 @@
     border-radius: 5px;
     margin-top: 3px;
     font-variant-numeric: tabular-nums;
+  }
+
+
+  /* ==================== V6.8.2 ZERO-STICKY TOUCH & DESKTOP HOVER ISOLATION ==================== */
+  @media (max-width: 768px) {
+    .modal-head, .report-top-bar { touch-action: pan-x; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .act-link:hover { color: var(--primary); background: var(--primary-soft); border-color: transparent; }
+    .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav-item:hover .nav-ico { opacity: 1; }
+    .sb-btn:hover { background: rgba(255,255,255,0.11); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .sb-btn.sb-highlight:hover { background: var(--theme); color: var(--theme-fg); }
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary:hover { opacity: 0.92; color: var(--theme-fg); }
+    .btn-accent:hover { opacity: 0.92; color: var(--accent-fg); border-color: var(--accent); }
+    .btn-green:hover { opacity: 0.92; color: var(--pos-fg); }
+    .btn-danger:hover { border-color: var(--red); color: var(--red); }
+    .legend-item:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .table-input:hover { background: var(--surface-2); border-color: var(--border); }
+    .del-btn:hover { color: var(--red); background: var(--red-soft); border-color: transparent; }
+    .acc-group-head:hover { background: var(--primary-soft); }
+    .acc-group-head:hover .acc-group-chevron { color: var(--text); }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .settings-tab:hover { color: var(--text); background: var(--surface-2); }
+    .skin-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .skin-mini-btn:hover { background: var(--surface); color: var(--primary); }
+    .skin-mini-btn.del:hover { color: var(--red); background: var(--red-soft); }
+    .curr-pill:hover { border-color: var(--primary); }
+    .curr-pill .curr-del:hover { color: var(--red); background: var(--red-soft); }
+    .drag-handle:hover { color: var(--primary); background: var(--primary-soft); }
+    .info-tip:hover { opacity: 1; color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 4px var(--primary-soft), 0 2px 6px rgba(15, 23, 42, 0.28);
+    }
+    .ios-row:hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .fs-btn:hover { color: var(--primary); border-color: var(--primary); }
+    .more-tab:hover { color: var(--text); background: var(--surface-2); }
+    .silent-todo-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .more-hub-card:hover {
+      transform: translateY(-2px); border-color: rgba(var(--theme-rgb), 0.45);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+    .rep-mini-btn:hover { border-color: #d4a259; color: #d4a259; }
+    .plus-hero-cta:hover { color: var(--theme-fg); opacity: 0.96; }
+    .batch-ver-all-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--surface-2); }
+    .batch-ver-all-btn.done:hover { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .wax-seal-btn:hover { transform: scale(1.06); color: #fff8e7; border-color: #fff4d6; }
   }
 </style>
 </head>
@@ -6302,7 +6316,7 @@
 <div class="toast" id="toast"><span class="toast-ico" id="toastIco"></span><span id="toastMsg">已保存</span></div>
 <div id="globalInfoPopover" role="tooltip"></div>
 <div id="sliderFloatBubble" aria-hidden="true"></div>
-<label id="iosHapticLabel" aria-hidden="true" style="position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1;"><input type="checkbox" switch id="iosHapticSwitch" tabindex="-1"></label>
+<label id="iosHapticLabel" onclick="event.stopPropagation()" aria-hidden="true" style="position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1;"><input type="checkbox" switch id="iosHapticSwitch" onclick="event.stopPropagation()" tabindex="-1"></label>
 
 <script>
 /* ==================== V6.8 SINGLE-SOURCE BRAND ASSETS (DEDUPED) ==================== */
@@ -7344,6 +7358,8 @@ function animateHeroCoreNet(targetVal) {
 function toggleHeroBreakdown() {
   _heroBreakdownOpen = !_heroBreakdownOpen;
   renderHeroBreakdown(computeTotals());
+  const btn = document.getElementById('heroBreakdownBtn');
+  if (btn && btn.blur) btn.blur();
 }
 
 function renderHeroBreakdown(t) {
@@ -7352,6 +7368,7 @@ function renderHeroBreakdown(t) {
   const btn = document.getElementById('heroBreakdownBtn');
   if (!drawer || !inner || !btn) return;
   btn.textContent = _heroBreakdownOpen ? '收起构成 ▴' : '看构成 ▾';
+  btn.classList.toggle('open', _heroBreakdownOpen);
   drawer.classList.toggle('open', _heroBreakdownOpen);
   if (!_heroBreakdownOpen) return;
   const coreCats = state.categories.filter(c => c.scope === 'core' && (t.byCat[c.id]?.total || 0) > 0);
@@ -7492,6 +7509,9 @@ function renderDonutSvg(slices, total) {
   innerRim.setAttribute('fill', 'var(--surface)'); innerRim.setAttribute('stroke', 'var(--border)'); innerRim.setAttribute('stroke-width', '1');
   svg.appendChild(innerRim);
 
+  window._lastDonutSlices = slices;
+  window._lastDonutTotal = total;
+  const canHoverFine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
   const activeKey = _lockedDonutKey || hoveredCat;
   let offset = 0;
   slices.forEach(s => {
@@ -7502,23 +7522,29 @@ function renderDonutSvg(slices, total) {
     const midRad = (midFrac * 360 - 90) * Math.PI / 180;
     const popX = (Math.cos(midRad) * 5.2).toFixed(2);
     const popY = (Math.sin(midRad) * 5.2).toFixed(2);
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('class', 'donut-slice-g');
+    g.dataset.key = s.key;
+    g.dataset.popX = popX;
+    g.dataset.popY = popY;
+    g.style.transform = isAct ? `translate(${popX}px, ${popY}px)` : 'translate(0px, 0px)';
     const c = document.createElementNS(ns, 'circle');
     c.setAttribute('class', 'donut-slice');
     c.dataset.key = s.key;
-    c.dataset.popX = popX;
-    c.dataset.popY = popY;
     c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
     c.setAttribute('fill', 'none'); c.setAttribute('stroke', s.color);
     c.setAttribute('stroke-width', isAct ? stroke + 4.5 : stroke);
     c.setAttribute('stroke-dasharray', `${Math.max(0, len - gap)} ${circ}`);
     c.setAttribute('stroke-dashoffset', -offset);
     c.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
-    c.style.transform = isAct ? `translate(${popX}px, ${popY}px)` : 'translate(0px, 0px)';
     c.style.opacity = (activeKey && !isAct) ? '0.38' : '1';
-    c.addEventListener('mouseenter', () => { if (!_lockedDonutKey) { hoveredCat = s.key; updateDonutHighlight(slices, total); } });
-    c.addEventListener('mouseleave', () => { if (!_lockedDonutKey) { hoveredCat = null; updateDonutHighlight(slices, total); } });
-    c.addEventListener('click', () => { toggleDonutLock(s.key, slices, total); if (typeof triggerHaptic === 'function') triggerHaptic(); });
-    svg.appendChild(c);
+    if (canHoverFine) {
+      c.addEventListener('mouseenter', () => { if (!_lockedDonutKey) { hoveredCat = s.key; updateDonutHighlight(slices, total); } });
+      c.addEventListener('mouseleave', () => { if (!_lockedDonutKey) { hoveredCat = null; updateDonutHighlight(slices, total); } });
+    }
+    c.addEventListener('click', e => { e.stopPropagation(); toggleDonutLock(s.key, slices, total); if (typeof triggerHaptic === 'function') triggerHaptic(); });
+    g.appendChild(c);
+    svg.appendChild(g);
     offset += len;
   });
   updateDonutCenter(slices, total);
@@ -7528,11 +7554,18 @@ function toggleDonutLock(key, slices, total) {
   _lockedDonutKey = (_lockedDonutKey === key) ? null : key;
   hoveredCat = _lockedDonutKey;
   updateDonutHighlight(slices, total);
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
 function clearDonutLock() {
+  if (!_lockedDonutKey && !hoveredCat) return;
   _lockedDonutKey = null;
   hoveredCat = null;
-  renderOverview();
+  if (window._lastDonutSlices) {
+    updateDonutHighlight(window._lastDonutSlices, window._lastDonutTotal || 0);
+  } else {
+    renderOverview();
+  }
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
 function jumpToDonutTarget(mode, key) {
   if (mode === 'category') {
@@ -7590,13 +7623,16 @@ function updateDonutCenter(slices, total) {
 }
 function updateDonutHighlight(slices, total) {
   const activeKey = _lockedDonutKey || hoveredCat;
-  const circles = document.querySelectorAll('#donutSvg circle.donut-slice');
-  if (circles.length === slices.length) {
-    circles.forEach(c => {
-      const isAct = activeKey === c.dataset.key;
-      c.setAttribute('stroke-width', isAct ? 32.5 : 28);
-      c.style.transform = isAct ? `translate(${c.dataset.popX || 0}px, ${c.dataset.popY || 0}px)` : 'translate(0px, 0px)';
-      c.style.opacity = (activeKey && !isAct) ? '0.38' : '1';
+  const groups = document.querySelectorAll('#donutSvg g.donut-slice-g');
+  if (groups.length === slices.length) {
+    groups.forEach(g => {
+      const isAct = activeKey === g.dataset.key;
+      g.style.transform = isAct ? `translate(${g.dataset.popX || 0}px, ${g.dataset.popY || 0}px)` : 'translate(0px, 0px)';
+      const c = g.querySelector('circle.donut-slice');
+      if (c) {
+        c.setAttribute('stroke-width', isAct ? 32.5 : 28);
+        c.style.opacity = (activeKey && !isAct) ? '0.38' : '1';
+      }
     });
     updateDonutCenter(slices, total);
   } else {
@@ -7616,9 +7652,11 @@ function renderLegend(slices, total) {
       <div class="legend-left"><span class="dot" style="background:${s.color}"></span><div><div class="legend-name">${escapeHtml(s.label)}</div><div class="legend-count">${s.count} 个账户</div></div></div>
       <div class="legend-right"><div class="legend-val sensitive">${fmtMoney(s.value)}</div><div class="legend-pct">${pct}%</div></div>
     `;
-    div.addEventListener('mouseenter', () => { if (!_lockedDonutKey) { hoveredCat = s.key; updateDonutHighlight(slices, total); } });
-    div.addEventListener('mouseleave', () => { if (!_lockedDonutKey) { hoveredCat = null; updateDonutHighlight(slices, total); } });
-    div.addEventListener('click', () => { toggleDonutLock(s.key, slices, total); });
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      div.addEventListener('mouseenter', () => { if (!_lockedDonutKey) { hoveredCat = s.key; updateDonutHighlight(slices, total); } });
+      div.addEventListener('mouseleave', () => { if (!_lockedDonutKey) { hoveredCat = null; updateDonutHighlight(slices, total); } });
+    }
+    div.addEventListener('click', e => { e.stopPropagation(); toggleDonutLock(s.key, slices, total); if (typeof triggerHaptic === 'function') triggerHaptic(); });
     wrap.appendChild(div);
   });
 }
@@ -8536,7 +8574,7 @@ function renderBatchGrid() {
           <span class="badge" style="background:${hexToSoftBg(cat.color)};color:${cat.color};">${scopeLabelMap[cat.scope] || '核心资产'}</span>
         </div>
         <div class="acc-group-right">
-          <button class="batch-ver-all-btn" onclick="event.stopPropagation(); verifyAllInBatchCategory('${cat.id}')">全标已核对</button>
+          <button class="batch-ver-all-btn" onclick="event.stopPropagation(); verifyAllInBatchCategory('${cat.id}', this)">全标已核对</button>
           <span class="batch-cat-prog" id="bCatProg_${cat.id}">已核对 0 / ${list.length}</span>
         </div>
       </div>
@@ -8706,6 +8744,8 @@ function toggleBatchVerify(id) {
   const item = document.getElementById('bItem_' + id);
   if (!item) return;
   setBatchVerifiedState(id, !item.classList.contains('verified'));
+  const btn = document.getElementById('bVer_' + id);
+  if (btn && btn.blur) btn.blur();
 }
 
 const _batchCollapsedCats = {};
@@ -8741,11 +8781,17 @@ function updateCheckinProgress() {
     const gItems = [...grp.querySelectorAll('.batch-item')];
     const gTot = gItems.length;
     const gVer = gItems.filter(el => el.classList.contains('verified') || el.classList.contains('changed')).length;
+    const allVerified = gTot > 0 && gItems.every(el => el.classList.contains('verified'));
     const prog = grp.querySelector('.batch-cat-prog');
     if (prog) {
       const done = gTot > 0 && gVer >= gTot;
       prog.textContent = done ? `✓ 已核对 ${gVer}/${gTot}` : `已核对 ${gVer}/${gTot}`;
       prog.classList.toggle('done', done);
+    }
+    const allBtn = grp.querySelector('.batch-ver-all-btn');
+    if (allBtn) {
+      allBtn.classList.toggle('done', allVerified);
+      allBtn.textContent = allVerified ? '✓ 取消全核' : '全标已核对';
     }
   });
 }
@@ -13554,17 +13600,20 @@ function flashAccountRows(list) {
 }
 
 // 2. Checkin Category One-Click Verify All
-function verifyAllInBatchCategory(catId) {
+function verifyAllInBatchCategory(catId, btnEl) {
   const grp = document.querySelector(`#batchAccountGrid .batch-cat-group[data-bcat-id="${catId}"]`);
   if (!grp) return;
   const items = [...grp.querySelectorAll('.batch-item')];
   if (!items.length) return;
-  const allAlreadyDone = items.every(el => el.classList.contains('verified') || el.classList.contains('changed'));
+  const allVerified = items.every(el => el.classList.contains('verified'));
   items.forEach(el => {
     const id = parseInt(el.id.replace('bItem_', ''), 10);
-    if (!isNaN(id)) setBatchVerifiedState(id, !allAlreadyDone);
+    if (!isNaN(id)) setBatchVerifiedState(id, !allVerified, true);
   });
-  showToast(allAlreadyDone ? '已取消该分类核对标记' : `该分类 ${items.length} 个账户已全部标为已核对`);
+  saveBatchDraftForCurrentMonth();
+  if (btnEl && btnEl.blur) btnEl.blur();
+  if (typeof triggerHaptic === 'function') triggerHaptic();
+  showToast(allVerified ? '已取消该分类核对标记' : `该分类 ${items.length} 个账户已全部标为已核对`);
 }
 
 // 3. Smart Bank Name & Tail Parser + Ledger -> Vault Sync Engine
@@ -14771,31 +14820,50 @@ function exportReportPosterPNG() {
     handle.innerHTML = '<div class="sheet-handle-pill"></div>';
     box.insertBefore(handle, box.firstChild);
 
-    let startY = 0, lastY = 0, startTs = 0, dragging = false;
+    let startX = 0, startY = 0, lastY = 0, startTs = 0, tracking = false, dragging = false, activePid = null;
     const dragZones = [handle, box.querySelector('.modal-head'), box.querySelector('.report-top-bar')].filter(Boolean);
 
     dragZones.forEach(zone => {
       zone.addEventListener('pointerdown', e => {
         if (window.innerWidth > 768) return;
-        if (e.target && e.target.closest && e.target.closest('button, input, select, a')) return;
+        if (e.target && e.target.closest && e.target.closest('button, input, select, a, .info-tip')) return;
+        startX = e.clientX;
         startY = lastY = e.clientY;
         startTs = performance.now();
-        dragging = true;
-        box.classList.add('is-sheet-dragging');
-        bd.classList.add('is-sheet-dragging');
-        try { zone.setPointerCapture(e.pointerId); } catch (_) {}
+        tracking = true;
+        dragging = false;
+        activePid = e.pointerId;
       });
       zone.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        const dy = Math.max(0, e.clientY - startY);
+        if (!tracking || e.pointerId !== activePid) return;
+        const dx = e.clientX - startX;
+        const rawDy = e.clientY - startY;
+        if (!dragging) {
+          if (rawDy > 8 && rawDy > Math.abs(dx) * 1.15) {
+            dragging = true;
+            box.classList.add('is-sheet-dragging');
+            bd.classList.add('is-sheet-dragging');
+            try { zone.setPointerCapture(activePid); } catch (_) {}
+          } else if (Math.abs(dx) > 14 || rawDy < -12) {
+            tracking = false;
+            return;
+          } else {
+            return;
+          }
+        }
+        const dy = Math.max(0, rawDy);
         lastY = e.clientY;
         box.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
         const ratio = Math.max(0.15, 1 - dy / 340);
         bd.style.backgroundColor = `rgba(15, 23, 42, ${(0.5 * ratio).toFixed(3)})`;
       });
       const endDrag = () => {
-        if (!dragging) return;
+        if (!tracking && !dragging) return;
+        const wasDrag = dragging;
+        tracking = false;
         dragging = false;
+        activePid = null;
+        if (!wasDrag) return;
         const dy = Math.max(0, lastY - startY);
         const vel = dy / Math.max(16, performance.now() - startTs);
         box.classList.remove('is-sheet-dragging');
@@ -14888,8 +14956,17 @@ function exportReportPosterPNG() {
   document.addEventListener('input', e => {
     if (activeSl && e.target === activeSl) positionBubble(activeSl);
   }, { passive: true });
-  ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { if (activeSl) hideBubble(); }, { passive: true }));
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'change'].forEach(ev => document.addEventListener(ev, () => { if (activeSl) hideBubble(); }, { passive: true }));
+  window.addEventListener('scroll', () => { if (activeSl) hideBubble(); }, { passive: true });
 })();
+
+// 15. Tap Anywhere Blank to Deselect Locked Donut Slice (Zero Sticky Selection)
+document.addEventListener('click', e => {
+  if (!_lockedDonutKey) return;
+  const t = e.target;
+  if (t && t.closest && (t.closest('#donutSvg') || t.closest('#donutLegend') || t.closest('#donutLockBar') || t.closest('#iosHapticLabel'))) return;
+  clearDonutLock();
+});
 
 
 /* ==================== FINAL BOOT SEQUENCE (ALL MODULES & STATE INITIALIZED) ==================== */
