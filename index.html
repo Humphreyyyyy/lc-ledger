@@ -347,7 +347,7 @@
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th, td { padding: var(--td-pad); text-align: left; border-bottom: 1px solid var(--border); }
-  th { font-size: 11.5px; font-weight: 600; color: var(--text-muted); background: var(--surface-2); }
+  th { font-size: 11.5px; font-weight: 600; color: var(--text-muted); background: var(--surface-2); white-space: nowrap; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .badge { display: inline-block; font-size: 10.5px; padding: 2px 7px; border-radius: 5px; font-weight: 600; }
   .del-btn { padding: 3px 7px; font-size: 11.5px; color: var(--text-muted); border-color: transparent; background: transparent; }
@@ -688,12 +688,12 @@
     .topbar-actions { width: 100%; justify-content: flex-start; }
     .topbar-actions button { padding: 7px 10px; font-size: 12px; }
 
-    /* KPI cards: 2-column grid with Hero spanning full width */
+    /* KPI cards: 2-column grid with Hero & 3rd card in cols-3 spanning full width (zero awkward blank corner) */
     .kpi-grid, .kpi-grid.hero-grid, .kpi-grid.cols-3 {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 10px;
     }
-    .kpi-card.hero-wm { grid-column: 1 / -1; }
+    .kpi-card.hero-wm, .kpi-grid.cols-3 > .kpi-card:last-child { grid-column: 1 / -1; }
     .kpi-card.hero-wm .kpi-value { font-size: 26px; }
     .kpi-value { font-size: 19px; }
 
@@ -1130,7 +1130,7 @@
 
     /* Bottom breathing room matched to the sleeker, lower floating dock */
     .main {
-      padding: calc(16px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom)) !important;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(118px + env(safe-area-inset-bottom)) !important;
     }
     .toast {
       bottom: calc(84px + max(16px, calc(env(safe-area-inset-bottom) - 2px)));
@@ -2387,13 +2387,26 @@
     color: #f8fafc !important;
   }
   .report-top-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 13px 16px; border-bottom: 1px solid rgba(212, 162, 89, 0.18);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 16px 9px; border-bottom: 1px solid rgba(212, 162, 89, 0.16);
+  }
+  .report-title-group {
+    display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap;
+  }
+  .report-sub-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 16px 2px;
+  }
+  .report-sub-actions {
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; margin-left: auto;
   }
   .rep-mini-btn {
-    padding: 4px 10px; font-size: 11.5px; border-radius: 999px;
+    padding: 3.5px 9.5px; font-size: 11.5px; border-radius: 999px;
     background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
-    color: #e2e8f0;
+    color: #e2e8f0; white-space: nowrap; flex-shrink: 0; line-height: 1.35;
+  }
+  .rep-close-btn {
+    width: 28px; height: 28px; padding: 0; justify-content: center; font-size: 13px;
   }
   .report-stage {
     padding: 22px 22px 18px; min-height: 350px; position: relative; overflow: hidden;
@@ -2705,7 +2718,7 @@
     background: var(--surface); color: var(--text-muted);
     display: inline-flex; align-items: center; justify-content: center;
     margin-bottom: 3px; border: 1px solid var(--border);
-    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.24s cubic-bezier(0.22, 1.25, 0.36, 1);
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
   [data-theme="dark"] .plus-tile-ico {
     background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.1);
@@ -2713,7 +2726,6 @@
   .plus-tile.on .plus-tile-ico {
     background: var(--primary); color: var(--theme-fg); border-color: var(--primary);
   }
-  .plus-tile.on .plus-theme-ico { transform: rotate(-16deg); }
   .plus-tile-title { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.25; }
   .plus-tile-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.2; }
   .plus-tile.on .plus-tile-sub { color: var(--primary); font-weight: 600; }
@@ -2801,38 +2813,40 @@
   /* 2. Mobile Liquid Glass Dock: Elevated Depth, Concentric 5px Rim, Pixel-Locked Center & Drag Lens */
   @media (max-width: 768px) {
     .dock-capsule {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(248, 250, 252, 0.76) 100%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
-      backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      isolation: isolate;
+      clip-path: inset(0 round 999px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 250, 252, 0.68) 100%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.03);
+      backdrop-filter: blur(28px) saturate(210%) brightness(1.03);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow:
-        0 12px 32px rgba(15, 23, 42, 0.13),
-        0 3px 8px rgba(15, 23, 42, 0.06),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1),
-        inset 0 -1.5px 1px rgba(15, 23, 42, 0.06);
+        0 12px 32px rgba(15, 23, 42, 0.11),
+        0 2px 8px rgba(15, 23, 42, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 1.5px rgba(15, 23, 42, 0.05);
     }
     .dock-capsule::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 48%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 44%);
       pointer-events: none;
       z-index: 0;
     }
     [data-theme="dark"] .dock-capsule {
-      background: linear-gradient(180deg, rgba(28, 37, 56, 0.80) 0%, rgba(16, 22, 36, 0.74) 100%);
+      background: linear-gradient(180deg, rgba(26, 35, 54, 0.76) 0%, rgba(15, 21, 35, 0.68) 100%);
       -webkit-backdrop-filter: blur(28px) saturate(200%);
       backdrop-filter: blur(28px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.56),
         0 3px 10px rgba(0, 0, 0, 0.32),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
         inset 0 -1.5px 1px rgba(0, 0, 0, 0.40);
     }
     [data-theme="dark"] .dock-capsule::before {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 46%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 44%);
     }
 
     /* Strict 5px concentric rim + touch-action:none for native horizontal drag */
@@ -2907,22 +2921,24 @@
         inset 0 -1px 2px rgba(0, 0, 0, 0.26);
     }
 
-    /* Interactive Dragging State: Magnified Liquid Glass Waterdrop Lens */
+    /* Interactive Dragging State: Crystal-Clear Magnified Waterdrop Lens */
     .dock-tabs-layer.is-dragging .dock-pill-slider {
       transition: box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease !important;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(var(--theme-rgb), 0.18) 100%);
-      border-color: rgba(var(--theme-rgb), 0.36);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(var(--theme-rgb), 0.11) 100%);
+      border-color: rgba(255, 255, 255, 0.92);
       box-shadow:
-        0 6px 18px rgba(var(--theme-rgb), 0.22),
-        0 2px 6px rgba(15, 23, 42, 0.10),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+        0 6px 18px rgba(var(--theme-rgb), 0.16),
+        0 2px 6px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 3px rgba(var(--theme-rgb), 0.14);
     }
     [data-theme="dark"] .dock-tabs-layer.is-dragging .dock-pill-slider {
-      background: linear-gradient(180deg, rgba(var(--theme-rgb), 0.44) 0%, rgba(var(--theme-rgb), 0.24) 100%);
-      border-color: rgba(var(--theme-rgb), 0.62);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(var(--theme-rgb), 0.22) 100%);
+      border-color: rgba(255, 255, 255, 0.32);
       box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.50),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.36);
+        0 6px 20px rgba(0, 0, 0, 0.46),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.36),
+        inset 0 -1.5px 3px rgba(var(--theme-rgb), 0.22);
     }
     .dock-tabs-layer.is-dragging .dock-tab.active:not(.drag-hover) {
       color: var(--text-muted);
@@ -2977,10 +2993,10 @@
       100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
     }
     @keyframes icoGearSpin {
-      0%   { transform: translate3d(0, 0, 0) scale3d(0.94, 0.94, 1) rotate(0deg); }
-      48%  { transform: translate3d(0, 0, 0) scale3d(1.08, 1.08, 1) rotate(51deg); }
-      78%  { transform: translate3d(0, 0, 0) scale3d(0.995, 0.995, 1) rotate(43.5deg); }
-      100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(45deg); }
+      0%   { transform: translate3d(0, 0, 0) scale3d(0.93, 0.93, 1) rotate(0deg); }
+      46%  { transform: translate3d(0, 0, 0) scale3d(1.09, 1.09, 1) rotate(46deg); }
+      78%  { transform: translate3d(0, 0, 0) scale3d(0.995, 0.995, 1) rotate(-5deg); }
+      100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); }
     }
     .dock-tab.ico-pop svg { will-change: transform; }
     .dock-tab.ico-pop[data-dock-view="overview"] svg { animation: icoHousePop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -3518,17 +3534,23 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    padding: 8px 16px 0;
-    flex-wrap: wrap;
+    padding: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
   }
+  .rep-year-bar::-webkit-scrollbar { display: none; }
   .rep-yr-chip {
-    padding: 2.5px 9px;
+    padding: 3px 9px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: rgba(226, 232, 240, 0.75);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .rep-yr-chip.active {
     background: rgba(212, 162, 89, 0.24);
@@ -3562,10 +3584,44 @@
   .dock-tabs-layer.is-dragging .dock-pill-slider.settling {
     transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease !important;
   }
+  .mobile-dca-list { display: none; }
   @media (max-width: 768px) {
     body.demo-mode .main { padding-top: calc(50px + env(safe-area-inset-top)) !important; }
     .subpage-nav-bar { grid-template-columns: 80px minmax(0, 1fr) 80px; }
-    .modal-head, .report-top-bar, .rep-year-bar, .report-stage, .report-nav-bar { touch-action: none; }
+    .modal-head, .report-top-bar, .report-sub-bar, .rep-year-bar, .report-stage, .report-nav-bar { touch-action: none; }
+    /* Mobile DCA Native Card List (replaces cramped 5-col table on phone) */
+    .desktop-dca-table { display: none !important; }
+    .mobile-dca-list {
+      display: flex !important;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .m-dca-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+    }
+    .m-dca-row:last-child { border-bottom: none; }
+    .m-dca-row.inactive { opacity: 0.55; }
+    .m-dca-left { min-width: 0; flex: 1; }
+    .m-dca-name { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-dca-chan { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-dca-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .m-dca-amt { width: 78px !important; padding: 5px 7px !important; text-align: right; font-weight: 700; border: 1px solid var(--border) !important; background: var(--surface-2) !important; border-radius: 7px; }
+    /* Subscription Controls Clean 2-Col Mobile Grid */
+    .sub-controls-bar {
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px !important;
+    }
+    .sub-controls-bar .sub-grp-seg { grid-column: 1 / -1; width: 100%; display: flex; }
+    .sub-controls-bar .sub-grp-seg button { flex: 1; justify-content: center; }
+    .sub-controls-bar #subSearchInput, .sub-controls-bar #subChannelFilter { width: 100% !important; }
+    .sub-controls-bar .sub-view-seg { justify-self: start; }
+    .sub-controls-bar .sub-add-btn { justify-self: end; justify-content: center; width: 100%; }
   }
   @media (hover: hover) and (pointer: fine) {
     .pb-bank-card.tilting { will-change: transform; }
@@ -4188,7 +4244,8 @@
                   <div class="card-title">定投计划清单</div>
                 </div>
               </div>
-              <div class="table-wrap">
+              <div class="mobile-dca-list" id="mobileDcaList"></div>
+              <div class="table-wrap desktop-dca-table">
                 <table>
                   <thead>
                     <tr>
@@ -4803,19 +4860,19 @@
                 <div class="card-title">我的订阅与固定账单</div>
                 <div class="card-subtitle">数字订阅与房租/话费分离核算 · 按服务截止日精准倒计时提醒</div>
               </div>
-              <div class="controls-bar">
-                <div class="mini-seg">
+              <div class="controls-bar sub-controls-bar">
+                <div class="mini-seg sub-grp-seg">
                   <button id="subGrpAllBtn" class="active" onclick="setSubGroupFilter('all')">全部</button>
                   <button id="subGrpDigBtn" onclick="setSubGroupFilter('digital')">数字订阅</button>
                   <button id="subGrpFixBtn" onclick="setSubGroupFilter('fixed')">固定账单</button>
                 </div>
                 <input type="text" id="subSearchInput" class="field-input" style="width:128px; padding:5px 9px;" placeholder="搜服务 / 备注..." oninput="renderSubscriptions()">
                 <select id="subChannelFilter" class="field-select" style="width:118px; padding:5px 8px;" onchange="renderSubscriptions()"><option value="">全部渠道</option></select>
-                <div class="mini-seg">
+                <div class="mini-seg sub-view-seg">
                   <button id="subViewCardBtn" class="active" onclick="setSubViewMode('card')">卡片</button>
                   <button id="subViewListBtn" onclick="setSubViewMode('list')">列表</button>
                 </div>
-                <button class="btn-primary" onclick="openSubModal(null)">+ 添加项目</button>
+                <button class="btn-primary sub-add-btn" onclick="openSubModal(null)">+ 添加项目</button>
               </div>
             </div>
             <div class="sub-grid" id="subListGrid"></div>
@@ -6218,18 +6275,20 @@
 <div class="modal-backdrop" id="annualReportModal" onclick="if(event.target===this) closeAnnualReportModal()">
   <div class="modal-box report-modal-box">
     <div class="report-top-bar">
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="report-title-group">
         <span style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#d4a259;">LC PRIVATE REPORT</span>
         <span id="repSlideIdx" style="font-size:11px;color:rgba(226,232,240,0.65);">1 / 5</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
+      <button class="rep-mini-btn rep-close-btn" onclick="closeAnnualReportModal()" aria-label="关闭战报">✕</button>
+    </div>
+    <div class="report-sub-bar">
+      <div class="rep-year-bar" id="repYearBar"></div>
+      <div class="report-sub-actions">
+        <button class="rep-mini-btn" id="repPrivBtn" onclick="toggleReportPrivacy()">隐藏</button>
         <button class="rep-mini-btn" id="repCopyTxtBtn" onclick="copyReportMarkdown()" title="复制纯文本复盘摘要（同步遵循当前脱敏状态）">简报</button>
         <button class="rep-mini-btn" id="repSaveImgBtn" onclick="exportReportPosterPNG()" title="纯本地高清 Canvas 渲染当前战报海报 PNG">存图</button>
-        <button class="rep-mini-btn" id="repPrivBtn" onclick="toggleReportPrivacy()">隐藏金额</button>
-        <button class="rep-mini-btn" onclick="closeAnnualReportModal()">✕</button>
       </div>
     </div>
-    <div class="rep-year-bar" id="repYearBar"></div>
     <div class="report-stage" id="reportStage"></div>
     <div class="report-nav-bar">
       <button class="rep-nav-btn" id="repPrevBtn" onclick="stepReportSlide(-1)">← 上一页</button>
@@ -9464,6 +9523,8 @@ function renderInvest() {
   document.getElementById('invAnnualDca').innerHTML = `一年累计定投 <span class="sensitive">${fmtMoney(activeMonthly * 12, 0)}</span>`;
 
   const tbody = document.getElementById('dcaTableBody'); tbody.innerHTML = '';
+  const mDcaList = document.getElementById('mobileDcaList');
+  if (mDcaList) mDcaList.innerHTML = '';
   state.dca.forEach(d => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
@@ -9474,6 +9535,22 @@ function renderInvest() {
       <td class="num"><button class="del-btn" onclick="deleteDca(${d.id})">✕</button></td>
     `;
     tbody.appendChild(tr);
+    if (mDcaList) {
+      const row = document.createElement('div');
+      row.className = 'm-dca-row' + (d.active ? '' : ' inactive');
+      row.innerHTML = `
+        <div class="m-dca-left">
+          <div class="m-dca-name">${escapeHtml(d.name)}</div>
+          <div class="m-dca-chan">${escapeHtml(d.channel || '未填渠道')}</div>
+        </div>
+        <div class="m-dca-right">
+          <input type="number" step="50" class="table-input m-dca-amt sensitive" value="${d.amount}" onchange="updateDcaAmt(${d.id}, this.value)" aria-label="每月定投金额" />
+          <input type="checkbox" ${d.active ? 'checked' : ''} onchange="toggleDca(${d.id})" aria-label="启用定投" />
+          <button class="del-btn" onclick="deleteDca(${d.id})" aria-label="删除">✕</button>
+        </div>
+      `;
+      mDcaList.appendChild(row);
+    }
   });
 
   document.getElementById('dcaSyncToggle').checked = state.dcaSim.sync;
@@ -13592,7 +13669,7 @@ function renderReportSlide() {
   }
 
   stage.classList.toggle('rep-blur', _reportPrivBlur);
-  if (privBtn) privBtn.textContent = _reportPrivBlur ? '显示明文' : '隐藏金额';
+  if (privBtn) privBtn.textContent = _reportPrivBlur ? '明文' : '隐藏';
   if (idxEl) idxEl.textContent = `${_reportSlide + 1} / 5`;
   if (prevBtn) prevBtn.disabled = _reportSlide === 0;
   if (nextBtn) nextBtn.disabled = _reportSlide === 4;
@@ -13962,18 +14039,26 @@ function runAthSweepOnEl(el) {
 
       const relX = e.clientX - layerRect.left;
       const rawX = relX - pillW / 2;
-      let clampedX = rawX;
+
+      // Smooth translucent magnification + velocity stretch, STRICTLY bounded inside capsule rim!
+      pill.classList.remove('settling');
+      const vStretch = Math.min(0.036, emaSpeed * 0.022);
+      const sxNum = 1.048 + vStretch;
+      const syNum = Math.min(1.032, 1.030 - vStretch * 0.28);
+      const halfExtraX = pillW * (sxNum - 1) * 0.5;
+      const minSafeX = halfExtraX;
+      const maxSafeX = Math.max(minSafeX, maxX - halfExtraX);
+
+      let clampedX = Math.max(minSafeX, Math.min(maxSafeX, rawX));
       let rubberX = 0;
       if (rawX < 0) {
-        clampedX = rawX * 0.14;
-        rubberX = Math.max(-4.2, rawX * 0.09);
+        rubberX = -4.6 * Math.tanh(Math.abs(rawX) / 52);
       } else if (rawX > maxX) {
-        clampedX = maxX + (rawX - maxX) * 0.14;
-        rubberX = Math.min(4.2, (rawX - maxX) * 0.09);
+        rubberX = 4.6 * Math.tanh((rawX - maxX) / 52);
       }
 
       if (capsuleWide) {
-        if (Math.abs(rubberX) > 0.15) {
+        if (Math.abs(rubberX) > 0.12) {
           capsuleWide.classList.add('is-rubbing');
           capsuleWide.style.transform = `translate3d(${rubberX.toFixed(2)}px, 0, 0)`;
         } else {
@@ -13982,19 +14067,17 @@ function runAthSweepOnEl(el) {
         }
       }
 
-      // Restrained liquid velocity stretch (sy <= 1.024 prevents capsule top/bottom clipping; settles smoothly when finger pauses)
-      pill.classList.remove('settling');
       lastClampedX = clampedX;
-      const vStretch = Math.min(0.042, emaSpeed * 0.024);
-      const sx = (1.035 + vStretch).toFixed(3);
-      const sy = Math.min(1.024, 1.022 - vStretch * 0.35).toFixed(3);
-      pill.style.transform = `translate3d(${clampedX.toFixed(1)}px, 0, 0) scale(${sx}, ${sy})`;
+      pill.style.transform = `translate3d(${clampedX.toFixed(1)}px, 0, 0) scale(${sxNum.toFixed(3)}, ${syNum.toFixed(3)})`;
       clearTimeout(settleTimer);
       settleTimer = setTimeout(() => {
         if (!isDragging) return;
         emaSpeed = 0;
+        const restSx = 1.046;
+        const restExtra = pillW * (restSx - 1) * 0.5;
+        const restX = Math.max(restExtra, Math.min(Math.max(restExtra, maxX - restExtra), lastClampedX));
         pill.classList.add('settling');
-        pill.style.transform = `translate3d(${lastClampedX.toFixed(1)}px, 0, 0) scale(1.032, 1.020)`;
+        pill.style.transform = `translate3d(${restX.toFixed(1)}px, 0, 0) scale(${restSx.toFixed(3)}, 1.028)`;
       }, 70);
 
       const nextIdx = Math.max(0, Math.min(tabs.length - 1, Math.floor((relX / layerRect.width) * tabs.length)));
@@ -15091,6 +15174,7 @@ function exportReportPosterPNG() {
       handle,
       box.querySelector('.modal-head'),
       box.querySelector('.report-top-bar'),
+      box.querySelector('.report-sub-bar'),
       box.querySelector('.rep-year-bar'),
       box.querySelector('.report-stage'),
       box.querySelector('.report-nav-bar')
