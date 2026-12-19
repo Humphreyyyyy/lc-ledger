@@ -1,11 +1,24 @@
-/* LC 资产管家 Service Worker (Network-First HTML Shell · V7.0.2)
- * 说明：直接覆盖 GitHub Pages 仓库根目录的原 sw.js 即可，后续只需更新 index.html 就会自动拿到新版。
- * 绝不拦截 GitHub Gist API，也绝不触碰 localStorage / sessionStorage / IndexedDB。
+/* LC 资产管家 Service Worker (Instant Cache-First + Silent Update · V7.0.2-fast)
+ * 策略：HTML 主文档走 Stale-While-Revalidate（本地秒开 + 后台静默拉新版）
+ * - 点开 App 直接读本机缓存，0 毫秒秒开，彻底告别白屏等网。
+ * - 同时后台静默向 GitHub Pages 拉最新 index.html 写入缓存，下次打开即新版；
+ *   想立刻拉新版也可在「系统设置 → 线上程序更新」点一键更新。
+ * - 绝不拦截 GitHub Gist API，也绝不触碰 localStorage / sessionStorage / IndexedDB。
  */
-const CACHE_NAME = 'lc-ledger-shell-v7.0.2';
+const CACHE_NAME = 'lc-ledger-shell-v7.0.2-fast';
+
+function getShellUrl() {
+  return new URL('./index.html', self.registration.scope).href;
+}
 
 self.addEventListener('install', event => {
-  self.skipWaiting();
+  const shellUrl = getShellUrl();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.add(new Request(shellUrl, { cache: 'no-cache' })))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', event => {
@@ -24,7 +37,7 @@ self.addEventListener('fetch', event => {
   // 放行跨域请求（如 GitHub Gist 云同步 API）
   if (url.origin !== self.location.origin) return;
 
-  // 带显式检查更新 / 防缓存参数时直连网络
+  // 带显式检查更新 / 强制刷新参数时直连网络
   if (url.searchParams.has('_t') || url.searchParams.has('_v')) return;
 
   const isHtmlNav = req.mode === 'navigate'
@@ -33,32 +46,48 @@ self.addEventListener('fetch', event => {
     || url.pathname.endsWith('.html');
 
   if (isHtmlNav) {
-    // Network-First：联网优先拿最新 index.html，断网再回退离线缓存
+    // Stale-While-Revalidate：有本机缓存直接秒返（零白屏），同时后台静默刷新缓存
+    const shellUrl = getShellUrl();
     event.respondWith(
-      fetch(req, { cache: 'no-cache' })
-        .then(resp => {
-          if (resp && resp.ok && resp.type === 'basic') {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+      caches.open(CACHE_NAME).then(cache =>
+        cache.match(shellUrl).then(cached => {
+          const bgUpdate = fetch(new Request(shellUrl, { cache: 'no-cache' }))
+            .then(resp => {
+              if (resp && resp.ok && resp.type === 'basic') {
+                return cache.put(shellUrl, resp.clone()).then(() => resp);
+              }
+              return resp;
+            })
+            .catch(() => cached);
+
+          if (cached) {
+            event.waitUntil(bgUpdate.catch(() => {}));
+            return cached;
           }
-          return resp;
+          return bgUpdate;
         })
-        .catch(() => caches.match(req).then(cached => cached || caches.match('./index.html') || caches.match('./')))
+      )
     );
     return;
   }
 
-  // 同源静态资源（图标、manifest）：Stale-While-Revalidate
+  // 同源静态资源（manifest / 图标）：同样秒读缓存 + 后台静默更新
   event.respondWith(
-    caches.match(req).then(cached => {
-      const netFetch = fetch(req).then(resp => {
-        if (resp && resp.ok && resp.type === 'basic') {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+    caches.open(CACHE_NAME).then(cache =>
+      cache.match(req).then(cached => {
+        const bgUpdate = fetch(req).then(resp => {
+          if (resp && resp.ok && resp.type === 'basic') {
+            cache.put(req, resp.clone()).catch(() => {});
+          }
+          return resp;
+        }).catch(() => cached);
+
+        if (cached) {
+          event.waitUntil(bgUpdate.catch(() => {}));
+          return cached;
         }
-        return resp;
-      }).catch(() => cached);
-      return cached || netFetch;
-    })
+        return bgUpdate;
+      })
+    )
   );
 });
