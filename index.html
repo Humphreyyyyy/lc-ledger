@@ -7165,8 +7165,8 @@ const DEFAULT_STATE = {
   logs: []
 };
 
-let state = loadState();
-let undoStack = loadUndoStack();
+var state = loadState();
+var undoStack = loadUndoStack();
 let hoveredCat = null;
 let donutMode = 'category'; // 'category' | 'currency'
 let histChartMode = 'net';  // 'net' | 'flow'
@@ -7573,8 +7573,8 @@ function toCNYCentsFor(st, acc) {
 function toCNYCents(acc) { return toCNYCentsFor(state, acc); }
 function toCNY(acc) { return fromCents(toCNYCents(acc)); }
 
-let _latestUndoActionId = 0;
-let _toastBoundActionId = 0;
+var _latestUndoActionId = 0;
+var _toastBoundActionId = 0;
 function pushUndo() {
   _latestUndoActionId += 1;
   const aid = _latestUndoActionId;
@@ -13049,8 +13049,7 @@ function cycleDatePillMode() {
   updateLiveDatePill(true);
   if (typeof triggerHaptic === 'function') triggerHaptic();
 }
-updateLiveDatePill();
-setInterval(updateLiveDatePill, 60000);
+// live date pill init deferred to FINAL BOOT SEQUENCE
 
 
 function syncSingleSliderFill(sl) {
@@ -13074,7 +13073,7 @@ document.addEventListener('input', e => {
 const CLOUD_STORAGE_KEY = 'lc_asset_manager_cloud_v1';
 const CLOUD_PRE_BACKUP_KEY = 'lc_asset_manager_pre_pull_backup';
 const CLOUD_GIST_FILENAME = 'lc-ledger-sync.json';
-let _pendingCloudPull = null;
+var _pendingCloudPull = null;
 
 function _fmtTs(ts) {
   if (!ts) return '暂无记录';
@@ -14994,8 +14993,8 @@ function renderSilentTodoBar() {
     items.map(it => `<button class="silent-todo-chip ${it.cls}" onclick="${it.act}">${escapeHtml(it.text)} →</button>`).join('')
   }</div>`;
 }
-let _silentTodoCollapsed = true;
-let _silentTodoUserToggled = false;
+var _silentTodoCollapsed = true;
+var _silentTodoUserToggled = false;
 function toggleSilentTodoBar() {
   _silentTodoUserToggled = true;
   _silentTodoCollapsed = !_silentTodoCollapsed;
@@ -16887,9 +16886,9 @@ function renderOpenedCapsuleHtml(msVal, cap, netVal) {
 function closeCapsuleOpenModal() { closeModal('capsuleOpenModal'); }
 
 // 11. One-Click Demo Sandbox Mode (Hard-Locked Isolated Mock Ledger)
-let _demoMode = false;
-let _realStateBackup = null;
-let _realUndoBackup = null;
+var _demoMode = false;
+var _realStateBackup = null;
+var _realUndoBackup = null;
 
 function buildDemoMockState() {
   const demo = mergeDefaults(structuredClone(DEFAULT_STATE));
@@ -17537,9 +17536,9 @@ function pickCheckinMilestone(tag) {
 }
 
 // 3. Time Travel Engine (Read-Only Historical Immersion via 420ms Long-Press on Date Pill)
-let _timeTravelIdx = -1;
-let _datePillLongPressTimer = 0;
-let _datePillDidLongPress = false;
+var _timeTravelIdx = -1;
+var _datePillLongPressTimer = 0;
+var _datePillDidLongPress = false;
 
 function initDatePillTimeTravelTrigger() {
   const pill = document.getElementById('liveDatePill');
@@ -17587,7 +17586,7 @@ function initDatePillTimeTravelTrigger() {
   });
 }
 
-let _ttPeekingToday = false;
+var _ttPeekingToday = false;
 function enterTimeTravel(monthStr = null) {
   const sorted = [...state.history].sort((a, b) => a.month.localeCompare(b.month));
   if (!sorted.length) {
@@ -17790,8 +17789,8 @@ function renderTimeTravelBar(ttCtx) {
 }
 
 // 4. Forecast Freeze Snapshot + History Dual-State Comparison
-let _histCompareActive = false;
-let _histCompareSnapId = '';
+var _histCompareActive = false;
+var _histCompareSnapId = '';
 
 function addMonthsYM(ym, addM) {
   const [y, m] = String(ym || getCurrentYM()).split('-').map(Number);
@@ -17930,19 +17929,19 @@ function onHistSnapSelectChange() {
 }
 
 // 5. Forecast What-If Temporary Trial Mode + Hold-to-Peek Original
-let _whatIfActive = false;
-let _whatIfOrig = null;
-let _whatIfOrigEnd = 0;
-let _whatIfDraft = null;
-let _whatIfPeeking = false;
+var _whatIfActive = false;
+var _whatIfOrig = null;
+var _whatIfOrigEnd = 0;
+var _whatIfDraft = null;
+var _whatIfPeeking = false;
 
 function toggleWhatIfMode() {
   if (_whatIfActive) cancelWhatIfMode(false);
   else enterWhatIfMode();
 }
 
-let _whatIfOrigHitGoal = null;
-let _whatIfOrigGoalAmt = null;
+var _whatIfOrigHitGoal = null;
+var _whatIfOrigGoalAmt = null;
 function enterWhatIfMode() {
   if (!lastForecastPoints || !lastForecastPoints.length) renderForecast();
   _whatIfOrig = structuredClone(state.forecast);
@@ -18083,7 +18082,7 @@ function applyDeviceHabitsOnBoot() {
 }
 
 // 2. Hero Delta Popover (较上期分类变动拆解)
-let _heroDeltaOpen = false;
+var _heroDeltaOpen = false;
 function toggleHeroDeltaPopover() {
   if (_timeTravelIdx >= 0) return;
   const pop = document.getElementById('heroDeltaPopover');
@@ -18152,7 +18151,7 @@ function jumpToNextUnverifiedBatchItem() {
 }
 
 // 4. Reverse Forecast Solver (Binary Search for Salary / Expense / Max Gap)
-let _forecastMode = 'forward';
+var _forecastMode = 'forward';
 function setForecastMode(mode) {
   if (mode === 'reverse' && _whatIfActive) cancelWhatIfMode(true);
   _forecastMode = mode;
@@ -18660,6 +18659,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+updateLiveDatePill();
+setInterval(updateLiveDatePill, 60000);
 initDatePillTimeTravelTrigger();
 requestAnimationFrame(() => syncAllDockPills(false));
 </script>
